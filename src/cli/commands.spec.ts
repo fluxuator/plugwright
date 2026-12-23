@@ -26,6 +26,16 @@ describe('pw commands', () => {
     })
   })
 
+  it('builds from an options file if there is no config', () => {
+    writeFileSync(join(cwd, '.pwrc'), '{}')
+
+    expect(resolveCommand('build', [], cwd)?.args.at(-1)).toMatch(/rc-config\.ts$/)
+
+    writeFileSync(join(cwd, 'plugwright.config.ts'), '')
+
+    expect(resolveCommand('build', [], cwd)?.args.at(-1)).toBe('plugwright.config.ts')
+  })
+
   it('keeps an explicit config', () => {
     writeFileSync(join(cwd, 'plugwright.config.ts'), '')
 

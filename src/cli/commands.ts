@@ -1,5 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, extname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { findRcFile } from './rc-file.ts'
 
 export interface Invocation {
   /** npm package that owns the tool. */
@@ -10,6 +13,9 @@ export interface Invocation {
 
 const CONFIG_EXTENSIONS = ['ts', 'mts', 'js', 'mjs']
 const CONFIG_FILES = CONFIG_EXTENSIONS.map((extension) => `plugwright.config.${extension}`)
+
+// The sibling of this module: a .ts file in the sources, a .js file in the package.
+const RC_CONFIG = join(dirname(fileURLToPath(import.meta.url)), `rc-config${extname(import.meta.url)}`)
 
 const BUILD_COMMANDS: Record<string, string[]> = {
   dev: [],
@@ -47,7 +53,11 @@ const configArgs = (cwd: string, args: string[]): string[] => {
 
   const file = CONFIG_FILES.find((name) => existsSync(join(cwd, name)))
 
-  return file ? ['--config', file] : []
+  if (file) {
+    return ['--config', file]
+  }
+
+  return findRcFile(cwd) ? ['--config', RC_CONFIG] : []
 }
 
 /** Maps a `pw` command to the tool that runs it, or returns undefined for an unknown command. */
