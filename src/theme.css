@@ -1,135 +1,171 @@
 /* Generic design tokens and components. Consumer CSS is unlayered and can override every rule. */
 @layer plugwright.tokens {
-/*
+  /*
  * Plugwright design tokens.
  *
  * Neutral surfaces. Accents come from the logo and each has one job (see the semantic roles below).
  * Components use only the semantic --color-* tokens, never a raw palette value.
  * Contrast targets: 4.5:1 for text, 3:1 for icons and other meaningful graphics. Checked by ui/contrast.spec.ts.
  */
-:root {
-  /* Neutral surfaces and text */
-  --bg: #f7f7f8;
-  --panel: #ffffff;
-  /* Popup background: clean white in light mode, #18181B in dark mode. */
-  --popup-surface: #ffffff;
-  --surface: #f4f4f5;
-  --fg: #18181b;
-  --muted: #62626c;
-  --help-icon: #52525b;
-  --help-icon-hover: #18181b;
-  --border: #e4e4e7;
-  --border-strong: #a1a1aa;
+  :root {
+    /* Neutral surfaces and text */
+    --bg: #f7f7f8;
+    --panel: #ffffff;
+    /* Popup background: clean white in light mode, #18181B in dark mode. */
+    --popup-surface: #ffffff;
+    --surface: #f4f4f5;
+    --fg: #18181b;
+    --muted: #62626c;
+    --help-icon: #52525b;
+    --help-icon-hover: #18181b;
+    --border: #e4e4e7;
+    --border-strong: #a1a1aa;
 
-  /* Interaction tokens. the UI specification, "Interaction". Every interactive control uses these names. */
-  --duration-standard: 150ms; /* colour, border and selection changes */
-  --duration-action: 180ms; /* the prominent circular Popup actions only */
-  --duration-layout: 250ms; /* layout changes that reshape a panel or list */
-  --duration-feedback: 2000ms; /* how long a clipboard result stays: the same as CONFIRMATION_MS in popup/app.tsx */
-  --ease-interact: ease-out;
-  --action-lift: -2px; /* circular action on hover */
-  --action-scale-hover: 1.07;
-  --action-scale-pressed: 0.97;
-  --surface-hover: color-mix(in srgb, var(--surface) 92%, var(--fg)); /* secondary and outline buttons */
-  --surface-pressed: color-mix(in srgb, var(--surface) 84%, var(--fg));
-  --ghost-hover: color-mix(in srgb, var(--fg) 7%, transparent); /* ghost buttons and circular icon buttons */
-  --ghost-pressed: color-mix(in srgb, var(--fg) 14%, transparent);
-  --primary-pressed: color-mix(in srgb, var(--primary) 84%, #000000);
+    /* Interaction tokens. the UI specification, "Interaction". Every interactive control uses these names. */
+    --duration-standard: 150ms; /* colour, border and selection changes */
+    --duration-action: 180ms; /* the prominent circular Popup actions only */
+    --duration-layout: 250ms; /* layout changes that reshape a panel or list */
+    --duration-feedback: 2000ms; /* how long a clipboard result stays: the same as CONFIRMATION_MS in popup/app.tsx */
+    --ease-interact: ease-out;
+    --action-lift: -2px; /* circular action on hover */
+    --action-scale-hover: 1.07;
+    --action-scale-pressed: 0.97;
+    --surface-hover: color-mix(in srgb, var(--surface) 92%, var(--fg)); /* secondary and outline buttons */
+    --surface-pressed: color-mix(in srgb, var(--surface) 84%, var(--fg));
+    --ghost-hover: color-mix(in srgb, var(--fg) 7%, transparent); /* ghost buttons and circular icon buttons */
+    --ghost-pressed: color-mix(in srgb, var(--fg) 14%, transparent);
+    --primary-pressed: color-mix(in srgb, var(--primary) 84%, #000000);
 
-  /* Corner radius scale. The one source of truth: components use these names, never a raw px value.
+    /* Corner radius scale. The one source of truth: components use these names, never a raw px value.
      Single-line controls are pills (9999px); icon-only buttons are circles (50%). the UI specification, "Corner radius". */
-  --radius-control: 9999px; /* buttons, single-line inputs, search fields, selects */
-  --radius-icon: 50%; /* icon-only buttons, radio buttons, status dots */
-  --radius-keycap: 6px; /* keyboard keycaps */
-  --radius-segment: 9999px; /* segmented control track */
-  --radius-segment-item: 9999px; /* segmented control item */
-  --radius-pill: 9999px; /* count and status badges, toggle tracks, chips */
-  --radius-editor: 12px; /* multiline textareas and editors */
-  --radius-token: 12px; /* token cards (multiline) */
-  --radius-section: 12px; /* inspector sections, diagnostics preview, site status */
-  --radius-popover: 12px; /* help popovers and dropdown panels */
-  --radius-card: 16px; /* Settings cards */
-  --radius-inline: 4px; /* inline code and text links (not in the table, kept small on purpose) */
+    --radius-control: 9999px; /* buttons, single-line inputs, search fields, selects */
+    --radius-icon: 50%; /* icon-only buttons, radio buttons, status dots */
+    --radius-keycap: 6px; /* keyboard keycaps */
+    --radius-segment: 9999px; /* segmented control track */
+    --radius-segment-item: 9999px; /* segmented control item */
+    --radius-pill: 9999px; /* count and status badges, toggle tracks, chips */
+    --radius-editor: 12px; /* multiline textareas and editors */
+    --radius-token: 12px; /* token cards (multiline) */
+    --radius-section: 12px; /* inspector sections, diagnostics preview, site status */
+    --radius-popover: 12px; /* help popovers and dropdown panels */
+    --radius-card: 16px; /* Settings cards */
+    --radius-inline: 4px; /* inline code and text links (not in the table, kept small on purpose) */
 
-  /* Graphite: primary controls and neutral branding */
-  --graphite: #1e293b;
-  --primary: var(--graphite);
-  --primary-fg: #ffffff;
-  --primary-hover: #334155;
+    /* Graphite: primary controls and neutral branding */
+    --graphite: #1e293b;
+    --primary: var(--graphite);
+    --primary-fg: #ffffff;
+    --primary-hover: #334155;
 
-  /* Accent palette, light theme */
-  --cyan: #0e7490;
-  --violet: #7c3aed;
-  --pink: #db2777;
-  --green: #15803d;
-  --amber: #b45309;
-  --red: #b91c1c;
+    /* Accent palette, light theme */
+    --cyan: #0e7490;
+    --violet: #7c3aed;
+    --pink: #db2777;
+    --green: #15803d;
+    --amber: #b45309;
+    --red: #b91c1c;
 
-  /* Semantic roles. Change a role here, not in components. */
-  --color-active: var(--cyan);
-  --color-inspect: var(--violet);
-  --color-privacy: var(--green);
-  --color-copy-success: var(--green);
-  --color-success: var(--green);
-  --color-expiring: var(--amber);
-  --color-expired: var(--red);
-  --color-error: var(--red);
-  --color-support: var(--pink);
-  --color-normal: var(--muted);
-  --focus-ring: var(--violet);
+    /* Semantic roles. Change a role here, not in components. */
+    --color-active: var(--cyan);
+    --color-inspect: var(--violet);
+    --color-privacy: var(--green);
+    --color-copy-success: var(--green);
+    --color-success: var(--green);
+    --color-expiring: var(--amber);
+    --color-expired: var(--red);
+    --color-error: var(--red);
+    --color-support: var(--pink);
+    --color-normal: var(--muted);
+    --focus-ring: var(--violet);
 
-  /* Status badges: size, and a soft tint with its text colour per tone. Text must read on its own tint (palette.spec). */
-  --badge-height: 22px;
-  --badge-font-size: 11px;
-  /* DevTools compact control: toolbar buttons and the countdown beside them. Both share this height. */
-  --control-compact: 28px;
-  --badge-neutral-bg: #f1f3f5;
-  --badge-neutral-fg: #52525b;
-  --badge-success-bg: #e7f4eb;
-  --badge-success-fg: #237343;
-  --badge-warning-bg: #fbf0df;
-  --badge-warning-fg: #9a570d;
-  --badge-error-bg: #fbe8e8;
-  --badge-error-fg: #b42323;
+    /* Status badges: size, and a soft tint with its text colour per tone. Text must read on its own tint (palette.spec). */
+    --badge-height: 22px;
+    --badge-font-size: 11px;
+    /* DevTools compact control: toolbar buttons and the countdown beside them. Both share this height. */
+    --control-compact: 28px;
+    --badge-neutral-bg: #f1f3f5;
+    --badge-neutral-fg: #52525b;
+    --badge-success-bg: #e7f4eb;
+    --badge-success-fg: #237343;
+    --badge-warning-bg: #fbf0df;
+    --badge-warning-fg: #9a570d;
+    --badge-error-bg: #fbe8e8;
+    --badge-error-fg: #b42323;
 
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.16);
-  --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.08);
-  --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.15);
-  /* State circle: the shared size for state visuals. */
-  --state-circle-size: 60px;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.16);
+    --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.08);
+    --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.15);
+    /* State circle: the shared size for state visuals. */
+    --state-circle-size: 60px;
 
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-  font-size: 13px;
-  color: var(--fg);
-  background: var(--bg);
-  color-scheme: light dark;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    font-size: 13px;
+    color: var(--fg);
+    background: var(--bg);
+    color-scheme: light dark;
 
-  /* Spacing scale shared by the popup, Settings and the DevTools panel. */
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 12px;
-  --space-lg: 16px;
-  /* Token card actions: the Copy button grows into the countdown pill over this long. */
-  --duration-expand: 200ms;
-}
+    /* Spacing scale shared by the popup, Settings and the DevTools panel. */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    /* Token card actions: the Copy button grows into the countdown pill over this long. */
+    --duration-expand: 200ms;
+  }
 
-/* Theme preference: data-theme on <html> wins. Without it the base `light dark` above lets the system decide, which
+  /* Theme preference: data-theme on <html> wins. Without it the base `light dark` above lets the system decide, which
    also sets the native scrollbar and form controls. */
-:root[data-theme='light'] {
-  color-scheme: light;
-}
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-}
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #18181b;
+      --popup-surface: #18181b;
+      --panel: #232327;
+      --surface: #27272a;
+      --fg: #fafafa;
+      --muted: #b0b0ba;
+      --help-icon: #a1a1aa;
+      --help-icon-hover: #e4e4e7;
+      --border: #3f3f46;
+      --border-strong: #71717a;
+      --graphite: #cbd5e1;
+      --primary: var(--graphite);
+      --primary-fg: #1e293b;
+      --primary-hover: #e2e8f0;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
+      --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
+      --badge-neutral-bg: #2c2e33;
+      --badge-neutral-fg: #c4c4cc;
+      --badge-success-bg: #20372b;
+      --badge-success-fg: #8bd5a6;
+      --badge-warning-bg: #3b3022;
+      --badge-warning-fg: #e5bc7b;
+      --badge-error-bg: #3d2528;
+      --badge-error-fg: #f0a0a0;
+    }
+  }
+
+  :root[data-theme='dark'] {
     --bg: #18181b;
     --popup-surface: #18181b;
     --panel: #232327;
@@ -150,10 +186,6 @@
     --green: #4ade80;
     --amber: #fbbf24;
     --red: #f87171;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
-    --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
-    --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
     --badge-neutral-bg: #2c2e33;
     --badge-neutral-fg: #c4c4cc;
     --badge-success-bg: #20372b;
@@ -162,1161 +194,1167 @@
     --badge-warning-fg: #e5bc7b;
     --badge-error-bg: #3d2528;
     --badge-error-fg: #f0a0a0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
+    --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
-}
 
-:root[data-theme='dark'] {
-  --bg: #18181b;
-  --popup-surface: #18181b;
-  --panel: #232327;
-  --surface: #27272a;
-  --fg: #fafafa;
-  --muted: #b0b0ba;
-  --help-icon: #a1a1aa;
-  --help-icon-hover: #e4e4e7;
-  --border: #3f3f46;
-  --border-strong: #71717a;
-  --graphite: #cbd5e1;
-  --primary: var(--graphite);
-  --primary-fg: #1e293b;
-  --primary-hover: #e2e8f0;
-  --cyan: #22d3ee;
-  --violet: #a78bfa;
-  --pink: #f472b6;
-  --green: #4ade80;
-  --amber: #fbbf24;
-  --red: #f87171;
-  --badge-neutral-bg: #2c2e33;
-  --badge-neutral-fg: #c4c4cc;
-  --badge-success-bg: #20372b;
-  --badge-success-fg: #8bd5a6;
-  --badge-warning-bg: #3b3022;
-  --badge-warning-fg: #e5bc7b;
-  --badge-error-bg: #3d2528;
-  --badge-error-fg: #f0a0a0;
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
-  --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
+  * {
+    box-sizing: border-box;
+  }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
+  body {
+    margin: 0;
+  }
 }
 
 @layer plugwright.components {
-/* No top or bottom padding here: the header and footer supply their own 12px, so nothing stacks up at the edges.
+  /* No top or bottom padding here: the header and footer supply their own 12px, so nothing stacks up at the edges.
    Grows with its content up to Chrome's 600px popup limit. Past that, only the token list shrinks and scrolls. */
-.popup {
-  display: flex;
-  flex-direction: column;
-  width: 320px;
-  max-height: 600px;
-  padding: 0 12px;
-}
+  .popup {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    max-height: 600px;
+    padding: 0 12px;
+  }
 
-/* Fills the native popup frame. Chrome draws the outer shape, so no radius, margin or shadow is added here. */
-body.popup,
-html:has(body.popup) {
-  background: var(--popup-surface);
-}
+  /* Fills the native popup frame. Chrome draws the outer shape, so no radius, margin or shadow is added here. */
+  body.popup,
+  html:has(body.popup) {
+    background: var(--popup-surface);
+  }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
 
-.title {
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0;
-}
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
 
-.muted {
-  color: var(--muted);
-}
+  .muted {
+    color: var(--muted);
+  }
 
-.hostname {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
+  .hostname {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
 
-.button {
-  font: inherit;
-  color: var(--fg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  /* Popup and DevTools controls: 32px high, 13px text, 6px corners. Settings has its own 36px scale. */
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 16px;
-  font-size: 13px;
-  cursor: pointer;
-}
+  .button {
+    font: inherit;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    /* Popup and DevTools controls: 32px high, 13px text, 6px corners. Settings has its own 36px scale. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 16px;
+    font-size: 13px;
+    cursor: pointer;
+  }
 
-/* Ordinary buttons keep still. Hover and press change colour only: secondary and outline get a surface tint and a
+  /* Ordinary buttons keep still. Hover and press change colour only: secondary and outline get a surface tint and a
    stronger border, ghost gets a neutral tint, primary deepens its fill. Disabled buttons do not react at all. */
-.button:not(:disabled) {
-  transition:
-    background-color var(--duration-standard) var(--ease-interact),
-    border-color var(--duration-standard) var(--ease-interact),
-    color var(--duration-standard) var(--ease-interact);
-}
+  .button:not(:disabled) {
+    transition:
+      background-color var(--duration-standard) var(--ease-interact),
+      border-color var(--duration-standard) var(--ease-interact),
+      color var(--duration-standard) var(--ease-interact);
+  }
 
-.button:not(:disabled):hover {
-  border-color: var(--border-strong);
-  background-color: var(--surface-hover);
-}
+  .button:not(:disabled):hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-hover);
+  }
 
-.button:not(:disabled):active {
-  background-color: var(--surface-pressed);
-}
+  .button:not(:disabled):active {
+    background-color: var(--surface-pressed);
+  }
 
-.button.primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-fg);
-  font-weight: 600;
-}
+  .button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-fg);
+    font-weight: 600;
+  }
 
-.button.primary:not(:disabled):hover {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
-}
+  .button.primary:not(:disabled):hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
 
-.button.primary:not(:disabled):active {
-  background: var(--primary-pressed);
-  border-color: var(--primary-pressed);
-}
+  .button.primary:not(:disabled):active {
+    background: var(--primary-pressed);
+    border-color: var(--primary-pressed);
+  }
 
-.button.icon {
-  width: 32px;
-  padding: 0;
-  border-radius: var(--radius-icon);
-}
+  .button.icon {
+    width: 32px;
+    padding: 0;
+    border-radius: var(--radius-icon);
+  }
 
-.button:disabled,
-.button.primary:disabled {
-  color: var(--muted);
-  background: var(--surface);
-  border-color: var(--border);
-  cursor: not-allowed;
-}
+  .button:disabled,
+  .button.primary:disabled {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
 
-.button:disabled:hover {
-  border-color: var(--border);
-}
+  .button:disabled:hover {
+    border-color: var(--border);
+  }
 
-/* Monitoring action: ghost button with no persistent background or border. Both states share one size. */
-.button.ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 180px;
-  min-height: 32px;
-  margin: 0;
-  padding: 6px 10px;
-  border-color: transparent;
-  background: transparent;
-}
+  /* Monitoring action: ghost button with no persistent background or border. Both states share one size. */
+  .button.ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 180px;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 10px;
+    border-color: transparent;
+    background: transparent;
+  }
 
-.button.ghost:not(:disabled):hover {
-  border-color: transparent;
-  background: var(--ghost-hover);
-}
+  .button.ghost:not(:disabled):hover {
+    border-color: transparent;
+    background: var(--ghost-hover);
+  }
 
-.button.ghost:not(:disabled):active {
-  border-color: transparent;
-  background: var(--ghost-pressed);
-}
+  .button.ghost:not(:disabled):active {
+    border-color: transparent;
+    background: var(--ghost-pressed);
+  }
 
-/* Compact toolbar button, the one DevTools size: Clear, Decode and Copy token share it. Only the variant changes the
+  /* Compact toolbar button, the one DevTools size: Clear, Decode and Copy token share it. Only the variant changes the
    look (ghost, primary, secondary). Icon and label spacing, weight, corners and border are the same in every variant. */
-.button.compact {
-  box-sizing: border-box;
-  width: auto;
-  height: var(--control-compact);
-  min-height: var(--control-compact);
-  padding: 0 10px;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: var(--radius-control);
-}
+  .button.compact {
+    box-sizing: border-box;
+    width: auto;
+    height: var(--control-compact);
+    min-height: var(--control-compact);
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--radius-control);
+  }
 
-.button.compact .button-icon {
-  width: 14px;
-  height: 14px;
-}
+  .button.compact .button-icon {
+    width: 14px;
+    height: 14px;
+  }
 
-/* A label that changes (Copy token, Copied, Copy failed) is laid out in one cell sized by the longest label, so the
+  /* A label that changes (Copy token, Copied, Copy failed) is laid out in one cell sized by the longest label, so the
    button never grows or shrinks. Only the visible label takes part in the accessible name. */
-.stable-label {
-  display: inline-grid;
-  justify-items: center;
-}
+  .stable-label {
+    display: inline-grid;
+    justify-items: center;
+  }
 
-.stable-label > * {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-}
+  .stable-label > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
 
-.stable-label-size {
-  visibility: hidden;
-}
+  .stable-label-size {
+    visibility: hidden;
+  }
 
-.link {
-  color: var(--fg);
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-}
+  .link {
+    color: var(--fg);
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
 
-
-
-/* Status badges: a soft tint with its text colour, no border and no shadow. They are informational, so no hover effect
+  /* Status badges: a soft tint with its text colour, no border and no shadow. They are informational, so no hover effect
    and no pointer cursor. Colour reinforces the icon and the words, it never carries the status alone. */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: var(--badge-height);
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
-  font-size: var(--badge-font-size);
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  background: var(--badge-neutral-bg);
-  color: var(--badge-neutral-fg);
-}
-
-.chip.tone-success {
-  background: var(--badge-success-bg);
-  color: var(--badge-success-fg);
-}
-
-.chip.tone-warning {
-  background: var(--badge-warning-bg);
-  color: var(--badge-warning-fg);
-}
-
-.chip.tone-error {
-  background: var(--badge-error-bg);
-  color: var(--badge-error-fg);
-}
-
-/* Reserves room for "Copied" or "Copy failed" so the row does not jump. */
-.feedback {
-  display: inline-block;
-  min-width: 4.5em;
-  font-size: 11px;
-}
-
-.icon,
-.button-icon {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-
-/* Visually hidden, still read by screen readers. Used for the live status region. */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.footer {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 12px;
-}
-
-td,
-th {
-  text-align: left;
-  padding: 3px 6px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-  overflow-wrap: anywhere;
-}
-
-textarea,
-input[type='text'],
-input[type='search'],
-input:not([type]) {
-  font: inherit;
-  color: var(--fg);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  padding: 0 14px;
-  width: 100%;
-  height: 32px;
-  font-size: 13px;
-}
-
-textarea {
-  height: auto;
-  border-radius: var(--radius-editor);
-  padding: 6px 12px;
-  font-size: 12px;
-  min-height: 70px;
-  font-family: ui-monospace, Menlo, monospace;
-}
-
-/* Form control states, shared by every input and textarea. Hover and focus change the border only, so nothing moves.
-   Focus uses the violet ring colour and no outline, so there is one indicator, not a border plus a ring. */
-textarea:hover:not(:disabled),
-input[type='text']:hover:not(:disabled),
-input[type='search']:hover:not(:disabled),
-input:not([type]):hover:not(:disabled) {
-  border-color: var(--border-strong);
-}
-
-textarea:focus-visible,
-input[type='text']:focus-visible,
-input[type='search']:focus-visible,
-input:not([type]):focus-visible {
-  outline: none;
-  border-color: var(--focus-ring);
-}
-
-textarea[aria-invalid='true'],
-input[aria-invalid='true'] {
-  border-color: var(--color-error);
-}
-
-textarea:disabled,
-input:disabled {
-  color: var(--muted);
-  background: var(--surface);
-  border-color: var(--border);
-  cursor: not-allowed;
-}
-
-/* Validation message under a field: a plain line with an icon, no fill and no border. Not a status badge. */
-.field-error {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 6px 0 0;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--color-error);
-}
-
-.field-error-icon {
-  width: 14px;
-  height: 14px;
-  flex: none;
-  margin-top: 1px;
-}
-
-.danger {
-  color: var(--color-error);
-}
-
-/* Keyboard focus: one violet ring for every control, set by the --focus-ring token. Mouse clicks draw no ring.
-   Components do not override it; the form controls below show focus with their border instead. */
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 1px;
-}
-
-/* After a mouse, pen or touch press (see input-modality.ts) no ring is drawn, also on the elements that draw it on a
-   child. Any key press switches back at once, so keyboard users always see it. Focus is never moved. */
-html[data-input='pointer'] :focus-visible,
-html[data-input='pointer'] :focus-visible * {
-  outline: none !important;
-}
-
-/* Reduced motion: no transitions or animations from the UI. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-    animation: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Forced colors (Windows High Contrast): keep outlines and text, let the system colours apply. */
-@media (forced-colors: active) {
-  .chip,
-  .button,
-  .appearance-select {
-    border-color: CanvasText;
-    color: CanvasText;
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--badge-height);
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--badge-font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--badge-neutral-bg);
+    color: var(--badge-neutral-fg);
   }
 
-  .chip-icon,
+  .chip-icon {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+
+  .chip.tone-success {
+    background: var(--badge-success-bg);
+    color: var(--badge-success-fg);
+  }
+
+  .chip.tone-warning {
+    background: var(--badge-warning-bg);
+    color: var(--badge-warning-fg);
+  }
+
+  .chip.tone-error {
+    background: var(--badge-error-bg);
+    color: var(--badge-error-fg);
+  }
+
+  /* Reserves room for "Copied" or "Copy failed" so the row does not jump. */
+  .feedback {
+    display: inline-block;
+    min-width: 4.5em;
+    font-size: 11px;
+  }
+
   .icon,
-  .devtools-info-icon,
   .button-icon {
-    forced-color-adjust: auto;
+    width: 14px;
+    height: 14px;
+    flex: none;
   }
-}
 
-/* One empty state for every popup view without a token list. Only the icon tone and the actions vary by state. */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 0 0;
-  text-align: center;
-}
+  /* Visually hidden, still read by screen readers. Used for the live status region. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
-.empty-icon {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 12px;
-  color: var(--muted);
-}
+  .footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+  }
 
-.empty-icon-neutral {
-  color: var(--muted);
-}
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+  }
 
-.empty-icon-paused {
-  color: var(--color-expiring);
-}
+  td,
+  th {
+    text-align: left;
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
 
-.empty-icon-active {
-  color: var(--color-active);
-}
+  textarea,
+  input[type='text'],
+  input[type='search'],
+  input:not([type]) {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 0 14px;
+    width: 100%;
+    height: 32px;
+    font-size: 13px;
+  }
 
-.empty-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-}
+  textarea {
+    height: auto;
+    border-radius: var(--radius-editor);
+    padding: 6px 12px;
+    font-size: 12px;
+    min-height: 70px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
 
-.empty-description {
-  margin: 6px 0 0;
-  max-width: 260px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--muted);
-}
+  /* Form control states, shared by every input and textarea. Hover and focus change the border only, so nothing moves.
+   Focus uses the violet ring colour and no outline, so there is one indicator, not a border plus a ring. */
+  textarea:hover:not(:disabled),
+  input[type='text']:hover:not(:disabled),
+  input[type='search']:hover:not(:disabled),
+  input:not([type]):hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
 
-/* A 44px badge with a 22px icon shared by every popup state. Only the tone changes the colour: amber for setup and
+  textarea:focus-visible,
+  input[type='text']:focus-visible,
+  input[type='search']:focus-visible,
+  input:not([type]):focus-visible {
+    outline: none;
+    border-color: var(--focus-ring);
+  }
+
+  textarea[aria-invalid='true'],
+  input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  textarea:disabled,
+  input:disabled {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+
+  /* Validation message under a field: a plain line with an icon, no fill and no border. Not a status badge. */
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-error);
+  }
+
+  .field-error-icon {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    margin-top: 1px;
+  }
+
+  .danger {
+    color: var(--color-error);
+  }
+
+  /* Keyboard focus: one violet ring for every control, set by the --focus-ring token. Mouse clicks draw no ring.
+   Components do not override it; the form controls below show focus with their border instead. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* After a mouse, pen or touch press (see input-modality.ts) no ring is drawn, also on the elements that draw it on a
+   child. Any key press switches back at once, so keyboard users always see it. Focus is never moved. */
+  html[data-input='pointer'] :focus-visible,
+  html[data-input='pointer'] :focus-visible * {
+    outline: none !important;
+  }
+
+  /* Reduced motion: no transitions or animations from the UI. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Forced colors (Windows High Contrast): keep outlines and text, let the system colours apply. */
+  @media (forced-colors: active) {
+    .chip,
+    .button,
+    .appearance-select {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    .chip-icon,
+    .icon,
+    .devtools-info-icon,
+    .button-icon {
+      forced-color-adjust: auto;
+    }
+  }
+
+  /* One empty state for every popup view without a token list. Only the icon tone and the actions vary by state. */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 0;
+    text-align: center;
+  }
+
+  .empty-icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: var(--muted);
+  }
+
+  .empty-icon-neutral {
+    color: var(--muted);
+  }
+
+  .empty-icon-paused {
+    color: var(--color-expiring);
+  }
+
+  .empty-icon-active {
+    color: var(--color-active);
+  }
+
+  .empty-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .empty-description {
+    margin: 6px 0 0;
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  /* A 44px badge with a 22px icon shared by every popup state. Only the tone changes the colour: amber for setup and
    paused, cyan for monitoring, grey for unsupported pages. */
-.empty-badge {
-  --badge-color: var(--color-expiring);
+  .empty-badge {
+    --badge-color: var(--color-expiring);
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 12px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--badge-color) 16%, transparent);
-}
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--badge-color) 16%, transparent);
+  }
 
-.empty-badge .empty-icon {
-  width: 22px;
-  height: 22px;
-  margin-bottom: 0;
-  color: var(--badge-color);
-}
+  .empty-badge .empty-icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0;
+    color: var(--badge-color);
+  }
 
-.empty-badge-active {
-  --badge-color: var(--color-active);
-}
+  .empty-badge-active {
+    --badge-color: var(--color-active);
+  }
 
-/* Unsupported page: the same badge in neutral grey, with a grey icon. No amber. */
-.empty-badge-inactive {
-  --badge-color: var(--muted);
-  background: var(--surface);
-}
+  /* Unsupported page: the same badge in neutral grey, with a grey icon. No amber. */
+  .empty-badge-inactive {
+    --badge-color: var(--muted);
+    background: var(--surface);
+  }
 
-/* DevTools panel variant of the empty state. One 80px visual (an icon in a circle or a consumer-supplied visual), 20px
+  /* DevTools panel variant of the empty state. One 80px visual (an icon in a circle or a consumer-supplied visual), 20px
    below it the heading, then compact text. The state centres itself with auto margins inside the scrolling detail
    area (flex), so a short panel scrolls and keeps its padding instead of clipping. */
-.empty-state.is-panel {
-  margin: auto;
-  padding: 0;
-}
+  .empty-state.is-panel {
+    margin: auto;
+    padding: 0;
+  }
 
-.empty-visual {
-  --visual-color: var(--color-expiring);
+  .empty-visual {
+    --visual-color: var(--color-expiring);
 
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  margin-bottom: 20px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--visual-color) 16%, transparent);
-  color: var(--visual-color);
-}
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--visual-color) 16%, transparent);
+    color: var(--visual-color);
+  }
 
-.empty-visual-icon {
-  width: 48px;
-  height: 48px;
-  flex: none;
-}
+  .empty-visual-icon {
+    width: 48px;
+    height: 48px;
+    flex: none;
+  }
 
-.empty-visual-neutral,
-.empty-visual-inactive {
-  --visual-color: var(--muted);
-  background: var(--surface);
-}
+  .empty-visual-neutral,
+  .empty-visual-inactive {
+    --visual-color: var(--muted);
+    background: var(--surface);
+  }
 
-.empty-visual-active {
-  --visual-color: var(--color-active);
-}
+  .empty-visual-active {
+    --visual-color: var(--color-active);
+  }
 
-.empty-visual-paused,
-.empty-visual-attention {
-  --visual-color: var(--color-expiring);
-}
+  .empty-visual-paused,
+  .empty-visual-attention {
+    --visual-color: var(--color-expiring);
+  }
 
-.is-panel .empty-description {
-  max-width: 340px;
-  text-wrap: balance;
-}
+  .is-panel .empty-description {
+    max-width: 340px;
+    text-wrap: balance;
+  }
 
-.is-panel .empty-actions {
-  margin-top: 16px;
-}
+  .is-panel .empty-actions {
+    margin-top: 16px;
+  }
 
-.is-panel .empty-hint {
-  max-width: 340px;
-  margin-top: 12px;
-  text-wrap: balance;
-}
+  .is-panel .empty-hint {
+    max-width: 340px;
+    margin-top: 12px;
+    text-wrap: balance;
+  }
 
-/* Count badges: a neutral pill beside a title, for ordinary counts only. Status colours stay on status badges. */
-.count-badge,
-.section-title .count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 22px;
-  height: 20px;
-  padding: 0 7px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
+  /* Count badges: a neutral pill beside a title, for ordinary counts only. Status colours stay on status badges. */
+  .count-badge,
+  .section-title .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
 
-.scroll-frame {
-  position: relative;
-}
+  .scroll-frame {
+    position: relative;
+  }
 
-/* Scroll-edge fades. Each one is shown only while cards are hidden on that side: the scroll handler sets the
+  /* Scroll-edge fades. Each one is shown only while cards are hidden on that side: the scroll handler sets the
    fade-top and fade-bottom attributes on the frame. They fade into the popup surface, never into black, and sit
    beside the scrollbar (right: 6px), not over it. pointer-events: none keeps them from blocking clicks. */
-.scroll-frame::before,
-.scroll-frame::after {
-  content: '';
-  position: absolute;
-  right: 6px;
-  left: 0;
-  height: 12px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-.scroll-frame::before {
-  top: 0;
-  background: linear-gradient(var(--fade-surface, var(--popup-surface)), transparent);
-}
-
-.scroll-frame::after {
-  bottom: 0;
-  background: linear-gradient(transparent, var(--fade-surface, var(--popup-surface)));
-}
-
-.scroll-frame[data-fade-top]::before,
-.scroll-frame[data-fade-bottom]::after {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .scroll-frame::before,
   .scroll-frame::after {
-    transition: none;
+    content: '';
+    position: absolute;
+    right: 6px;
+    left: 0;
+    height: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
   }
-}
 
-@media (forced-colors: active) {
-  .scroll-frame::before,
+  .scroll-frame::before {
+    top: 0;
+    background: linear-gradient(var(--fade-surface, var(--popup-surface)), transparent);
+  }
+
   .scroll-frame::after {
+    bottom: 0;
+    background: linear-gradient(transparent, var(--fade-surface, var(--popup-surface)));
+  }
 
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-}
+  .scroll-frame[data-fade-top]::before,
+  .scroll-frame[data-fade-bottom]::after {
+    opacity: 1;
+  }
 
-.footer-privacy {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-frame::before,
+    .scroll-frame::after {
+      transition: none;
+    }
+  }
 
-.footer-icon {
-  width: 16px;
-  height: 16px;
-}
+  @media (forced-colors: active) {
+    .scroll-frame::before,
+    .scroll-frame::after {
+      display: none;
+    }
+  }
 
-.footer {
-  margin-top: var(--space-xs);
-  padding: var(--space-md) 0;
-}
+  /* Thin, transparent track, neutral rounded thumb. Chrome 120 has no scrollbar-width, so the WebKit pseudo-elements
+   set the 6px size. Hover raises the thumb contrast. Forced colours use the system colour instead. */
+  .scroll-list::-webkit-scrollbar {
+    width: 6px;
+    height: 0;
+  }
 
-  padding: 12px 0;
-}
+  .scroll-list::-webkit-scrollbar-track {
+    background: transparent;
+    border: 0;
+  }
 
-/* Popup states: one circular visual with its label under it. Interactive circles share the 60px size, the elevation and
+  .scroll-list::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border: 0;
+    border-radius: 3px;
+  }
+
+  .scroll-list::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+
+  .scroll-list::-webkit-scrollbar-button,
+  .scroll-list::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .scroll-list::-webkit-scrollbar-thumb {
+      background: CanvasText;
+    }
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .footer-privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer {
+    margin-top: var(--space-xs);
+    padding: var(--space-md) 0;
+  }
+
+  /* Popup states: one circular visual with its label under it. Interactive circles share the 60px size, the elevation and
    the hover and pressed states. Passive circles (Unsupported) have no elevation and no hover. */
-.popup-state-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Keeps the 18px gap between the onboarding progress indicator and the first popup-state-stack. */
-.setup-progress ~ .popup-state-stack {
-  margin-top: 6px;
-}
-
-/* Inside popup state stacks: description sits 8px below the action label (stack gap, no extra margin).
-   The element after it (extra link) gets 4px extra to reach 12px total. */
-.popup-state-stack .empty-description {
-  margin-top: 0;
-}
-
-.popup-state-stack .empty-description + * {
-  margin-top: 4px;
-}
-
-.popup-state-action {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: none;
-  color: var(--fg);
-  font: inherit;
-  cursor: pointer;
-}
-
-.popup-state-circle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: var(--state-circle-size);
-  height: var(--state-circle-size);
-  border-radius: var(--radius-pill);
-  background: var(--primary);
-  color: var(--primary-fg);
-  overflow: hidden;
-}
-
-.popup-state-action .popup-state-circle {
-  box-shadow: var(--elevation-action);
-  transform: translateY(0) scale(1);
-  transition:
-    transform var(--duration-action) var(--ease-interact),
-    box-shadow var(--duration-action) var(--ease-interact);
-}
-
-/* Hover lifts and grows the visual surface only. Keyboard focus shows the shadow but does not move the circle. */
-.popup-state-action:hover .popup-state-circle {
-  transform: translateY(var(--action-lift)) scale(var(--action-scale-hover));
-  box-shadow: var(--elevation-action-hover);
-}
-
-.popup-state-action.is-engaged .popup-state-circle {
-  box-shadow: var(--elevation-action-hover);
-}
-
-/* Pressed: the circle sinks to 0.97 scale and the smallest shadow. */
-.popup-state-action:active .popup-state-circle {
-  transform: translateY(0) scale(var(--action-scale-pressed));
-  box-shadow: var(--elevation-action-pressed);
-}
-
-.popup-state-action:disabled .popup-state-circle {
-  background: var(--surface);
-  color: var(--muted);
-  box-shadow: none;
-  transform: none;
-}
-
-.popup-state-action:disabled {
-  cursor: not-allowed;
-}
-.popup-state-passive {
-  background: var(--surface);
-  color: var(--muted);
-}
-
-.popup-state-icon {
-  width: 24px;
-  height: 24px;
-}
-
-/* Shield plus, Reload and Globe draw 18px inside a 24px box. A 36px box draws them at 27px on the 60px circle. */
-.popup-state-action .popup-state-icon,
-.popup-state-info .popup-state-icon {
-  width: 36px;
-  height: 36px;
-}
-
-/* Passive informational state: same layout as the interactive actions but no interaction at all.
-   Circle to label: 16px. Label to description: 8px. No gap shorthand (each gap differs). */
-.popup-state-info {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.popup-state-info-label {
-  /* Inherits font-size, font-weight and line-height from .popup-state-label. */
-  margin: 16px 0 0;
-  text-align: center;
-}
-
-.popup-state-info-desc {
-  margin: 8px 0 0;
-  max-width: 260px;
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.popup-state-label {
-  display: grid;
-  justify-items: center;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-}
-
-/* Both label texts share one grid cell, so the area is the size of the longer one and nothing moves on hover. */
-.popup-state-label > span {
-  grid-area: 1 / 1;
-}
-
-.popup-state-label-action {
-  visibility: hidden;
-}
-
-/* Only the large state controls add swap-label: they swap the status label for the action label
-   on hover. The other states have no action label to swap in. */
-.popup-state-action.swap-label.is-engaged .popup-state-label-text {
-  visibility: hidden;
-}
-
-.popup-state-action.swap-label.is-engaged .popup-state-label-action {
-  visibility: visible;
-}
-
-/* Pause or Play drawn over the visual while hovered or focused. The glyph is 30.8% of the circle: about 18.5px on the 60px circle. */
-.popup-state-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  color: #ffffff;
-  pointer-events: none;
-  transition: opacity var(--duration-standard) ease;
-}
-
-.popup-state-overlay-icon {
-  display: block;
-  height: 30.8%;
-  overflow: visible;
-}
-
-.popup-state-overlay-pause {
-  width: 21.15%;
-}
-
-.popup-state-overlay-play {
-  width: 25.96%;
-}
-
-.popup-state-action.is-engaged .popup-state-overlay {
-  opacity: 1;
-}
-
-/* Reduced motion: no lift and no scaling. Hover and press still change the shadow, so the feedback stays. */
-@media (prefers-reduced-motion: reduce) {
-  .popup-state-action:hover .popup-state-circle,
-  .popup-state-action:active .popup-state-circle {
-    transform: translateY(0) scale(1);
+  .popup-state-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
   }
-}
 
-/* Focus follows the circle: the ring goes round the circle, not round the circle and its label. */
-.popup-state-action:focus-visible {
-  outline: none;
-}
+  /* Keeps the 18px gap between the onboarding progress indicator and the first popup-state-stack. */
+  .setup-progress ~ .popup-state-stack {
+    margin-top: 6px;
+  }
 
-.popup-state-action:focus-visible .popup-state-circle {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
+  /* Inside popup state stacks: description sits 8px below the action label (stack gap, no extra margin).
+   The element after it (extra link) gets 4px extra to reach 12px total. */
+  .popup-state-stack .empty-description {
+    margin-top: 0;
+  }
 
-.popup-state-action.has-overlay .popup-state-circle::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: rgba(0, 0, 0, 0.18);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 150ms ease;
-}
+  .popup-state-stack .empty-description + * {
+    margin-top: 4px;
+  }
 
-.popup-state-action.has-overlay.is-engaged .popup-state-circle::after {
-  opacity: 1;
-}
+  .popup-state-action {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+  }
 
-/* Shared bottom action area: the primary action of a state (and at most one secondary) directly above the footer. */
-.popup-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-}
+  .popup-state-circle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--state-circle-size);
+    height: var(--state-circle-size);
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--primary-fg);
+    overflow: hidden;
+  }
 
-.popup-actions .button {
-  width: 100%;
-  justify-content: center;
-}
+  .popup-state-action .popup-state-circle {
+    box-shadow: var(--elevation-action);
+    transform: translateY(0) scale(1);
+    transition:
+      transform var(--duration-action) var(--ease-interact),
+      box-shadow var(--duration-action) var(--ease-interact);
+  }
 
-.button.primary.centered {
-  justify-content: center;
-  width: 100%;
-}
+  /* Hover lifts and grows the visual surface only. Keyboard focus shows the shadow but does not move the circle. */
+  .popup-state-action:hover .popup-state-circle {
+    transform: translateY(var(--action-lift)) scale(var(--action-scale-hover));
+    box-shadow: var(--elevation-action-hover);
+  }
 
-.row.center {
-  justify-content: center;
-}
+  .popup-state-action.is-engaged .popup-state-circle {
+    box-shadow: var(--elevation-action-hover);
+  }
 
-.link.secondary {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
+  /* Pressed: the circle sinks to 0.97 scale and the smallest shadow. */
+  .popup-state-action:active .popup-state-circle {
+    transform: translateY(0) scale(var(--action-scale-pressed));
+    box-shadow: var(--elevation-action-pressed);
+  }
 
-.link.secondary:hover:not(:disabled) {
-  color: var(--fg);
-}
+  .popup-state-action:disabled .popup-state-circle {
+    background: var(--surface);
+    color: var(--muted);
+    box-shadow: none;
+    transform: none;
+  }
 
-/* A link button with nothing to act on: same place and size, dimmed, no underline, no pointer. Same 0.45 as the
+  .popup-state-action:disabled {
+    cursor: not-allowed;
+  }
+  .popup-state-passive {
+    background: var(--surface);
+    color: var(--muted);
+  }
+
+  .popup-state-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Shield plus, Reload and Globe draw 18px inside a 24px box. A 36px box draws them at 27px on the 60px circle. */
+  .popup-state-action .popup-state-icon,
+  .popup-state-info .popup-state-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Passive informational state: same layout as the interactive actions but no interaction at all.
+   Circle to label: 16px. Label to description: 8px. No gap shorthand (each gap differs). */
+  .popup-state-info {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .popup-state-info-label {
+    /* Inherits font-size, font-weight and line-height from .popup-state-label. */
+    margin: 16px 0 0;
+    text-align: center;
+  }
+
+  .popup-state-info-desc {
+    margin: 8px 0 0;
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .popup-state-label {
+    display: grid;
+    justify-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  /* Both label texts share one grid cell, so the area is the size of the longer one and nothing moves on hover. */
+  .popup-state-label > span {
+    grid-area: 1 / 1;
+  }
+
+  .popup-state-label-action {
+    visibility: hidden;
+  }
+
+  /* Only the large state controls add swap-label: they swap the status label for the action label
+   on hover. The other states have no action label to swap in. */
+  .popup-state-action.swap-label.is-engaged .popup-state-label-text {
+    visibility: hidden;
+  }
+
+  .popup-state-action.swap-label.is-engaged .popup-state-label-action {
+    visibility: visible;
+  }
+
+  /* Pause or Play drawn over the visual while hovered or focused. The glyph is 30.8% of the circle: about 18.5px on the 60px circle. */
+  .popup-state-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    color: #ffffff;
+    pointer-events: none;
+    transition: opacity var(--duration-standard) ease;
+  }
+
+  .popup-state-overlay-icon {
+    display: block;
+    height: 30.8%;
+    overflow: visible;
+  }
+
+  .popup-state-overlay-pause {
+    width: 21.15%;
+  }
+
+  .popup-state-overlay-play {
+    width: 25.96%;
+  }
+
+  .popup-state-action.is-engaged .popup-state-overlay {
+    opacity: 1;
+  }
+
+  /* Reduced motion: no lift and no scaling. Hover and press still change the shadow, so the feedback stays. */
+  @media (prefers-reduced-motion: reduce) {
+    .popup-state-action:hover .popup-state-circle,
+    .popup-state-action:active .popup-state-circle {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Focus follows the circle: the ring goes round the circle, not round the circle and its label. */
+  .popup-state-action:focus-visible {
+    outline: none;
+  }
+
+  .popup-state-action:focus-visible .popup-state-circle {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .popup-state-action.has-overlay .popup-state-circle::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  .popup-state-action.has-overlay.is-engaged .popup-state-circle::after {
+    opacity: 1;
+  }
+
+  /* Shared bottom action area: the primary action of a state (and at most one secondary) directly above the footer. */
+  .popup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .popup-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .button.primary.centered {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .row.center {
+    justify-content: center;
+  }
+
+  .link.secondary {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link.secondary:hover:not(:disabled) {
+    color: var(--fg);
+  }
+
+  /* A link button with nothing to act on: same place and size, dimmed, no underline, no pointer. Same 0.45 as the
    disabled Add button in Settings. */
-.link:disabled {
-  opacity: 0.45;
-  text-decoration: none;
-  cursor: not-allowed;
-}
+  .link:disabled {
+    opacity: 0.45;
+    text-decoration: none;
+    cursor: not-allowed;
+  }
 
-.status-label.status-not-allowed {
-  color: var(--color-expiring);
-}
+  .status-label.status-not-allowed {
+    color: var(--color-expiring);
+  }
 
-/* Footer: installed version as plain text, next to the GitHub icon link. */
-.footer-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+  /* Footer: installed version as plain text, next to the GitHub icon link. */
+  .footer-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-/* Shared GitHub mark link (src/ui/github-link.tsx): muted, no border or background, subtle hover, violet focus ring. */
-.github-link {
-  display: inline-flex;
-  align-items: center;
-  color: var(--muted);
-  border-radius: var(--radius-inline);
-  border: 0;
-  background: none;
-  text-decoration: none;
-}
+  /* Shared GitHub mark link (src/ui/github-link.tsx): muted, no border or background, subtle hover, violet focus ring. */
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    border-radius: var(--radius-inline);
+    border: 0;
+    background: none;
+    text-decoration: none;
+  }
 
-.github-link:hover {
-  color: var(--fg);
-}
+  .github-link:hover {
+    color: var(--fg);
+  }
 
-.copy-status-ok,
-.copy-status-error {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+  .copy-status-ok,
+  .copy-status-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-.copy-status-ok {
-  color: var(--color-copy-success);
-}
+  .copy-status-ok {
+    color: var(--color-copy-success);
+  }
 
-.copy-status-icon {
-  width: 14px;
-  height: 14px;
-}
+  .copy-status-icon {
+    width: 14px;
+    height: 14px;
+  }
 
-.copy-status-error {
-  color: var(--color-error);
-}
+  .copy-status-error {
+    color: var(--color-error);
+  }
 
-/* ---- match pattern help popover ---- */
+  /* ---- match pattern help popover ---- */
 
-.help {
-  position: relative;
-  display: inline-flex;
-}
+  .help {
+    position: relative;
+    display: inline-flex;
+  }
 
-.help-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  /* Minimum 24px hit area for both icon sizes. The icon keeps its own size inside it. */
-  min-width: 24px;
-  min-height: 24px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-icon);
-  background: none;
-  color: var(--help-icon);
-  cursor: pointer;
-}
+  .help-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    /* Minimum 24px hit area for both icon sizes. The icon keeps its own size inside it. */
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: none;
+    color: var(--help-icon);
+    cursor: pointer;
+  }
 
-.help-trigger:hover,
-.help-trigger[aria-expanded='true'] {
-  color: var(--help-icon-hover);
-  background: var(--ghost-hover);
-}
+  .help-trigger:hover,
+  .help-trigger[aria-expanded='true'] {
+    color: var(--help-icon-hover);
+    background: var(--ghost-hover);
+  }
 
-.help-trigger:active {
-  background: var(--ghost-pressed);
-}
+  .help-trigger:active {
+    background: var(--ghost-pressed);
+  }
 
-/* Section help (18px) and inline help (16px) share one trigger. */
-.help-icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
+  /* Section help (18px) and inline help (16px) share one trigger. */
+  .help-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
 
-.help-icon-inline {
-  width: 16px;
-  height: 16px;
-}
+  .help-icon-inline {
+    width: 16px;
+    height: 16px;
+  }
 
-.help-popover {
-  position: absolute;
-  top: 28px;
-  right: 0;
-  z-index: 10;
-  /* Matches SETTINGS_POPOVER_WIDTH in help-popover.tsx. */
-  width: 320px;
-  max-width: calc(100vw - 16px);
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-popover);
-  background: var(--panel);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  /* The trigger sits in the card heading, so the popover must reset the heading's bold weight. */
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--fg);
-  text-align: left;
-}
+  .help-popover {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    z-index: 10;
+    /* Matches SETTINGS_POPOVER_WIDTH in help-popover.tsx. */
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-popover);
+    background: var(--panel);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    /* The trigger sits in the card heading, so the popover must reset the heading's bold weight. */
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--fg);
+    text-align: left;
+  }
 
-.help-popover[hidden] {
-  display: none;
-}
+  .help-popover[hidden] {
+    display: none;
+  }
 
-.help-popover p {
-  margin: 8px 0 0;
-  color: var(--muted);
-}
+  .help-popover p {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
 
-.help-examples {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
+  .help-examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
 
-.help-examples code {
-  font-family: ui-monospace, Menlo, monospace;
-  padding: 1px 4px;
-  border-radius: var(--radius-inline);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--fg);
-}
+  .help-examples code {
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 1px 4px;
+    border-radius: var(--radius-inline);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
 
-.help-popover a {
-  display: inline-block;
-  margin-top: 10px;
-  color: var(--fg);
-  text-underline-offset: 3px;
-}
+  .help-popover a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--fg);
+    text-underline-offset: 3px;
+  }
 
-/* Help popover, shared by Settings (icon trigger) and the popup (text link). The popup shows it as a sheet anchored to
+  /* Help popover, shared by Settings (icon trigger) and the popup (text link). The popup shows it as a sheet anchored to
    the popup itself: its top is 53px down, just below the logo of the header, and it grows downward by its content.
    The popup height follows the state's content, so the sheet may cover the hint block under it, divider included. It
    adds no height and needs no scrollbar. */
-body.popup > #app {
-  position: relative;
-}
+  body.popup > #app {
+    position: relative;
+  }
 
-.help:has(> .help-popover-sheet) {
-  position: static;
-}
+  .help:has(> .help-popover-sheet) {
+    position: static;
+  }
 
-.help-popover.help-popover-sheet {
-  position: absolute;
-  top: 53px;
-  right: 0;
-  bottom: auto;
-  left: 0;
-  width: auto;
-  padding: var(--space-md);
-}
+  .help-popover.help-popover-sheet {
+    position: absolute;
+    top: 53px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    padding: var(--space-md);
+  }
 
-.help-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
+  .help-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
 
-.help-popover .help-title {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  color: var(--fg);
-}
+  .help-popover .help-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--fg);
+  }
 
-.help-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin-right: -4px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-icon);
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-}
+  .help-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
 
-.help-close:hover {
-  background: var(--ghost-hover);
-  color: var(--fg);
-}
+  .help-close:hover {
+    background: var(--ghost-hover);
+    color: var(--fg);
+  }
 
-.help-close:active {
-  background: var(--ghost-pressed);
-}
+  .help-close:active {
+    background: var(--ghost-pressed);
+  }
 
-.help-close-icon {
-  width: 14px;
-  height: 14px;
-}
+  .help-close-icon {
+    width: 14px;
+    height: 14px;
+  }
 
-.help-steps {
-  margin: var(--space-sm) 0 0;
-  padding-left: 18px;
-  display: grid;
-  gap: var(--space-xs);
-  color: var(--fg);
-  font-size: 12px;
-  line-height: 16px;
-}
+  .help-steps {
+    margin: var(--space-sm) 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: var(--space-xs);
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 16px;
+  }
 
-.help-label {
-  font-weight: 500;
-}
+  .help-label {
+    font-weight: 500;
+  }
 
-.help-popover .help-note {
-  margin: var(--space-sm) 0 0;
-  font-size: 11px;
-  line-height: 15px;
-}
+  .help-popover .help-note {
+    margin: var(--space-sm) 0 0;
+    font-size: 11px;
+    line-height: 15px;
+  }
 
-.help-action {
-  width: 100%;
-  min-height: 28px;
-  margin-top: var(--space-sm);
-  justify-content: center;
-}
+  .help-action {
+    width: 100%;
+    min-height: 28px;
+    margin-top: var(--space-sm);
+    justify-content: center;
+  }
 }
