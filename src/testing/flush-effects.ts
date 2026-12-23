@@ -1,0 +1,23 @@
+import { cleanup } from '@testing-library/preact'
+import { act } from 'preact/test-utils'
+
+/**
+ * Registers the Preact cleanup hook. Preact runs effect cleanups after paint, so unmount components and flush
+ * pending work while the test still has its Chrome and DOM globals. Call from a Vitest setup file with
+ * `sequence.hooks: 'list'`.
+ */
+export function installFlushEffects(): void {
+  afterEach(async () => {
+    void act(() => {
+      cleanup()
+    })
+
+    if (vi.isFakeTimers()) {
+      vi.runOnlyPendingTimers()
+    } else {
+      await new Promise<void>((resolve) => {
+        setTimeout(resolve, 0)
+      })
+    }
+  })
+}
