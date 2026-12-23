@@ -48,7 +48,7 @@ const meta = {
         support: 'mailto:help@example.com',
         website: 'https://example.com',
         privacy: 'https://example.com/privacy',
-        kofi: 'https://ko-fi.com/fluxuator',
+        kofi: 'https://ko-fi.com/example',
       },
       trust: {
         title: 'Your data stays private.',

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Build setup, pw command, Preact UI kit and Settings page for browser extensions",
   "license": "MIT",
-  "author": "Andrii Shkodiak",
+  "author": "Plugwright contributors",
   "type": "module",
   "repository": {
     "type": "git",
