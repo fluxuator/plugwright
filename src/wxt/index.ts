@@ -69,6 +69,8 @@ export function defineExtension({
     srcDir: 'src',
     outDir: 'dist',
     manifestVersion: 3,
+    // Explicit imports only, so editors, ESLint and tests see the same names as the build.
+    imports: false,
     ...wxt,
     // The manifest version is the released one, package.json may have none.
     zip: { artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip', ...wxt.zip },

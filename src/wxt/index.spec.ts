@@ -33,6 +33,7 @@ describe('defineExtension', () => {
     const firefox = await config.vite?.(env('firefox'))
 
     expect(config.outDir).toBe('out')
+    expect(config.imports).toBe(false)
     expect(chrome).toMatchObject({ define: { FLAG: 'true' }, build: { target: 'chrome120' } })
     expect(firefox).toMatchObject({ build: { target: 'firefox128' } })
   })
