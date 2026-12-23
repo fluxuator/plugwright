@@ -1,5 +1,6 @@
 /* Generic Settings page rules. Consumer CSS is unlayered and can override every rule. */
-@layer plugwright.settings {
+/* Same layer as the components, so a state such as .button:disabled still beats a plain .button here. */
+@layer plugwright.components {
   /* Settings page. Shared tokens come from theme.css. */
 
   .settings {

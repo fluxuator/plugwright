@@ -16,4 +16,14 @@ describe('stylesheets', () => {
 
     expect(nested).toEqual([])
   })
+
+  it('keeps settings in the component layer, so disabled states win over plain rules', () => {
+    const layers: string[] = []
+
+    parse(read('settings.css')).walkAtRules('layer', (rule) => {
+      layers.push(rule.params)
+    })
+
+    expect(layers).toEqual(['plugwright.components'])
+  })
 })
