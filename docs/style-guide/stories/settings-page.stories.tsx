@@ -4,6 +4,8 @@ import { SettingsApp } from '#settings/settings-app.tsx'
 import { SettingsCard, SettingsColumn } from '#settings/settings-shell.tsx'
 
 const GITHUB = 'https://github.com/fluxuator/plugwright'
+// The Ko-fi row shows only if the environment names an account.
+const KOFI_ACCOUNT = import.meta.env.STORYBOOK_KOFI_ACCOUNT as string | undefined
 
 const meta = {
   title: 'Settings/Page',
@@ -48,7 +50,7 @@ const meta = {
         support: 'mailto:help@example.com',
         website: 'https://example.com',
         privacy: 'https://example.com/privacy',
-        kofi: 'https://ko-fi.com/example',
+        kofi: KOFI_ACCOUNT && `https://ko-fi.com/${KOFI_ACCOUNT}`,
       },
       trust: {
         title: 'Your data stays private.',

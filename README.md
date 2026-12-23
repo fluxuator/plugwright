@@ -81,7 +81,7 @@ mountSettings({
       support: 'mailto:help@example.com',
       website: 'https://example.com',
       privacy: 'https://example.com/privacy',
-      kofi: 'https://ko-fi.com/me',
+      kofi: import.meta.env.WXT_KOFI_ACCOUNT && `https://ko-fi.com/${import.meta.env.WXT_KOFI_ACCOUNT}`,
     },
     trust: { title: 'Your data stays private.', text: 'Nothing leaves this browser.', checks: ['No tracking'] },
   },
@@ -89,6 +89,9 @@ mountSettings({
   diagnostics: () => 'Text of the report',
 })
 ```
+
+The page shows each link only if you pass it. For example, the Ko-fi row appears only in a build that has
+`WXT_KOFI_ACCOUNT` set.
 
 You write `ProductCards`, for example:
 
