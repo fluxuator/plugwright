@@ -30,6 +30,16 @@ Entrypoints live in `src/entrypoints/`: `background.ts`, `popup/index.html`, `op
 the [WXT entrypoint rules](https://wxt.dev/guide/essentials/entrypoints.html). The manifest entries come from these files.
 Pass any other WXT option in `bundler`.
 
+The options are plain data, so they can live in a JSON file, also one that a shared package publishes:
+
+```ts
+import { defineExtension } from '@fluxuator/plugwright/bundler'
+
+import options from './.plugwrightrc.json'
+
+export default defineExtension(options)
+```
+
 ## Commands
 
 | Command                                  | Result                               |

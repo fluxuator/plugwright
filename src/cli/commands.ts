@@ -8,7 +8,8 @@ export interface Invocation {
   args: string[]
 }
 
-const CONFIG_FILES = ['plugwright.config.ts', 'plugwright.config.mts', 'plugwright.config.js', 'plugwright.config.mjs']
+const CONFIG_EXTENSIONS = ['ts', 'mts', 'js', 'mjs']
+const CONFIG_FILES = CONFIG_EXTENSIONS.map((extension) => `plugwright.config.${extension}`)
 
 const BUILD_COMMANDS: Record<string, string[]> = {
   dev: [],
