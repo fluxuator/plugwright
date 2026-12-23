@@ -21,5 +21,5 @@
     "jsxImportSource": "preact",
     "types": ["chrome", "node", "vitest/globals"]
   },
-  "include": ["src", "docs/style-guide", "vitest.config.ts", "eslint.config.mjs"]
+  "include": ["src", "docs/style-guide", ".prettierrc.ts", "vitest.config.ts", "eslint.config.mjs"]
 }
