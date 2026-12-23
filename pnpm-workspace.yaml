@@ -8,4 +8,5 @@ minimumReleaseAgeExclude:
 
 # Install scripts that never run. The build works without them.
 allowBuilds:
+  "@parcel/watcher": false
   esbuild: false

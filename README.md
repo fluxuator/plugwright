@@ -60,6 +60,7 @@ adds a build number.
 
 ```tsx
 import '@fluxuator/plugwright/theme.css'
+import '@fluxuator/plugwright/components.css'
 import '@fluxuator/plugwright/settings.css'
 
 import { mountSettings } from '@fluxuator/plugwright/settings'
@@ -113,6 +114,19 @@ function ProductCards() {
 
 The header, support card, privacy block, Ko-fi button and footer come from the package. A widget
 without its link or text is not shown.
+
+## SCSS
+
+Component classes are SCSS modules with hashed names, already compiled into `components.css`. To write your own styles
+with the same patterns, add `sass-embedded` to your extension and use the mixins:
+
+```scss
+@use '@fluxuator/plugwright/scss' as pw;
+
+.tag {
+  @include pw.count-pill;
+}
+```
 
 ## Style guide
 

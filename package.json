@@ -17,6 +17,7 @@
     "dist",
     "src/theme.css",
     "src/settings.css",
+    "src/styles",
     "LICENSE",
     "README.md",
     "src/assets"
@@ -54,11 +55,16 @@
       "import": "./dist/testing/index.js"
     },
     "./theme.css": "./src/theme.css",
+    "./components.css": "./dist/components.css",
+    "./scss": {
+      "sass": "./src/styles/_mixins.scss",
+      "default": "./src/styles/_mixins.scss"
+    },
     "./settings.css": "./src/settings.css"
   },
   "scripts": {
     "styleguide": "storybook dev -c docs/style-guide -p 6006",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "vite build --config vite.build.config.ts && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint . --max-warnings 0",
@@ -66,7 +72,7 @@
     "format:check": "prettier --check .",
     "format:fix": "prettier --write .",
     "prepare": "husky",
-    "prepack": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "rm -rf dist && pnpm build",
     "prepublishOnly": "tsc --noEmit && eslint . && vitest run"
   },
   "packageManager": "pnpm@12.30.1",
@@ -123,6 +129,7 @@
     "postcss": "8.5.35",
     "preact": "11.3.0",
     "prettier": "3.10.3",
+    "sass-embedded": "1.109.0",
     "storybook": "11.0.6",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",

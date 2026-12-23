@@ -1,3 +1,5 @@
+import styles from './count-badge.module.scss'
+
 interface CountBadgeProps {
   count: number
 }
@@ -7,5 +9,5 @@ interface CountBadgeProps {
  * readers; the title says what is counted, so the number is read as part of the heading.
  */
 export function CountBadge({ count }: CountBadgeProps) {
-  return <span className="count-badge">{count}</span>
+  return <span className={styles['count-badge']}>{count}</span>
 }

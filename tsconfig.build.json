@@ -6,6 +6,7 @@
     "rootDir": "src",
     "declaration": true,
     "sourceMap": false,
+    "emitDeclarationOnly": true,
     "allowImportingTsExtensions": false,
     "rewriteRelativeImportExtensions": true
   },

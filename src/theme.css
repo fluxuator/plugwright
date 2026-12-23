@@ -734,26 +734,6 @@
     text-wrap: balance;
   }
 
-  /* Count badges: a neutral pill beside a title, for ordinary counts only. Status colours stay on status badges. */
-  .count-badge,
-  .section-title .count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-width: 22px;
-    height: 20px;
-    padding: 0 7px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
   .scroll-frame {
     position: relative;
   }

@@ -9,6 +9,9 @@ export default defineConfig({
     },
   },
   test: {
+    css: {
+      include: /\.module\.scss$/,
+    },
     environment: 'node',
     globals: true,
     setupFiles: ['src/testing/jest-dom-setup.ts', 'src/testing/flush-effects-setup.ts'],
