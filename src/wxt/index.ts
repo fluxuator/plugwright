@@ -85,6 +85,8 @@ export function defineExtension({
           build: {
             target: env.browser === 'firefox' ? `firefox${minimumFirefoxVersion}` : `chrome${minimumChromeVersion}`,
           },
+          // Without this the dev server also scans built pages in dist/ and test reports, and gives up.
+          optimizeDeps: { entries: [`${wxt.srcDir ?? 'src'}/${wxt.entrypointsDir ?? 'entrypoints'}/**/*.html`] },
           oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
           // A linked plugwright brings its own Preact. Two copies break hooks.
           resolve: { dedupe: ['preact'] },

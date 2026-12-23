@@ -35,6 +35,7 @@ describe('defineExtension', () => {
     expect(config.outDir).toBe('out')
     expect(config.imports).toBe(false)
     expect(chrome).toMatchObject({ define: { FLAG: 'true' }, build: { target: 'chrome120' } })
+    expect(chrome).toMatchObject({ optimizeDeps: { entries: ['src/entrypoints/**/*.html'] } })
     expect(firefox).toMatchObject({ build: { target: 'firefox128' } })
   })
 
