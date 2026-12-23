@@ -57,8 +57,7 @@
     "check-types": "tsc --noEmit",
     "format:check": "prettier --check .",
     "format:fix": "prettier --write .",
-    "prepare": "husky",
-    "publish:build": "node scripts/publish-build.ts"
+    "prepare": "husky"
   },
   "packageManager": "pnpm@12.29.0",
   "engines": {

@@ -5,15 +5,12 @@ on [WXT](https://wxt.dev), and your project only sees Plugwright.
 
 ## Install
 
-The package is not on npm. The `build` branch holds the compiled package, and an extension installs one commit of it:
+The package is not published yet. Build it with `pnpm build`, then link it from the extension:
 
 ```sh
-pnpm add -D "git+ssh://git@github.com/fluxuator/plugwright.git#<commit>" wxt
+pnpm add -D link:../plugwright wxt
 pnpm add preact
 ```
-
-After a change in Plugwright, commit it, run `pnpm publish:build --push` and install the commit it prints. To try local
-changes first, run `pnpm link ../plugwright` in the extension and do not commit the result.
 
 ## Configure
 
