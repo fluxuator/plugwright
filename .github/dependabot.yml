@@ -27,9 +27,6 @@ updates:
       # typescript-eslint does not support the next TypeScript major yet. Lift this when it does.
       - dependency-name: typescript
         update-types: [version-update:semver-major]
-      # semantic-release cannot write release notes with the next major of this preset. Lift this when it can.
-      - dependency-name: conventional-changelog-conventionalcommits
-        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
