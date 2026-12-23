@@ -36,8 +36,8 @@ export interface MirrorSystemThemeOptions {
 }
 
 /**
- * Extension pages report the OS dark-mode and reduced-motion flags, including live changes, so a service worker
- * can pick matching icons and visuals. The worker cannot read prefers-color-scheme itself.
+ * Extension pages report the OS dark-mode and reduced-motion flags and their changes. A service worker then picks the
+ * matching icons and visuals. The worker cannot read prefers-color-scheme itself.
  */
 export const mirrorSystemTheme = (options: MirrorSystemThemeOptions = {}): (() => void) => {
   const adapter = options.adapter ?? defaultChromeAdapter()

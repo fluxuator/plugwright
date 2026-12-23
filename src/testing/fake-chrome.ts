@@ -14,7 +14,7 @@ interface State {
 
 /**
  * A small in-memory `chrome` for specs of background and page modules. Storage areas keep real values and fire
- * onChanged, permissions answer `contains` from the granted patterns, and tabs are a plain list. Everything else is
+ * onChanged. Permissions answer `contains` from the granted patterns. Tabs are a plain list. Everything else is
  * a spy that does nothing. Install it with `vi.stubGlobal('chrome', fake.chrome)`.
  */
 export interface FakeChrome extends State {

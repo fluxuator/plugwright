@@ -117,7 +117,8 @@ without its link or text is not shown.
 
 ## SCSS
 
-Component classes are SCSS modules with hashed names, already compiled into `components.css`. To write your own styles
+Component classes are SCSS modules with hashed names. The package compiles them into `components.css`. To write your
+own styles
 with the same patterns, add `sass-embedded` to your extension and use the mixins:
 
 ```scss
@@ -128,7 +129,7 @@ with the same patterns, add `sass-embedded` to your extension and use the mixins
 }
 ```
 
-Class names of the components are hashed. To restyle or find a part, use its `data-pw` attribute, for example
+Each component class name has a hash. To restyle or find a part, use its `data-pw` attribute, for example
 `[data-pw='popup-state-circle']`. The engaged state of the popup action is `[data-pw-engaged]`. Classes that your own
 markup writes, such as `button` and `card`, stay global.
 

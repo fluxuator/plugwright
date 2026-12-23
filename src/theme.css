@@ -1,4 +1,4 @@
-/* Generic design tokens and components. Consumer CSS is unlayered and can override every rule. */
+/* Generic design tokens and components. Consumer CSS has no layer and overrides every rule. */
 @layer plugwright.tokens {
   /*
  * Plugwright design tokens.
@@ -37,7 +37,8 @@
     --primary-pressed: color-mix(in srgb, var(--primary) 84%, #000000);
 
     /* Corner radius scale. The one source of truth: components use these names, never a raw px value.
-     Single-line controls are pills (9999px); icon-only buttons are circles (50%). the UI specification, "Corner radius". */
+     Single-line controls are pills (9999px). Icon-only buttons are circles (50%). the UI specification, "Corner
+     radius". */
     --radius-control: 9999px; /* buttons, single-line inputs, search fields, selects */
     --radius-icon: 50%; /* icon-only buttons, radio buttons, status dots */
     --radius-keycap: 6px; /* keyboard keycaps */
@@ -220,7 +221,7 @@
     padding: 0 12px;
   }
 
-  /* Fills the native popup frame. Chrome draws the outer shape, so no radius, margin or shadow is added here. */
+  /* Fills the native popup frame. Chrome draws the outer shape, so add no radius, margin or shadow here. */
   body.popup,
   html:has(body.popup) {
     background: var(--popup-surface);
@@ -367,8 +368,8 @@
     height: 14px;
   }
 
-  /* A label that changes (Copy token, Copied, Copy failed) is laid out in one cell sized by the longest label, so the
-   button never grows or shrinks. Only the visible label takes part in the accessible name. */
+  /* A label can change (Copy token, Copied, Copy failed). One cell holds all labels and takes the size of the longest
+     one. The button keeps its size. Only the visible label takes part in the accessible name. */
   .stable-label {
     display: inline-grid;
     justify-items: center;
@@ -552,14 +553,14 @@
   }
 
   /* Keyboard focus: one violet ring for every control, set by the --focus-ring token. Mouse clicks draw no ring.
-   Components do not override it; the form controls below show focus with their border instead. */
+   Components do not override it. The form controls below show focus with their border. */
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 1px;
   }
 
-  /* After a mouse, pen or touch press (see input-modality.ts) no ring is drawn, also on the elements that draw it on a
-   child. Any key press switches back at once, so keyboard users always see it. Focus is never moved. */
+  /* A mouse, pen or touch press draws no ring (see input-modality.ts). This includes elements that draw the ring on a
+     child. Any key press switches back at once, so keyboard users always see it. Focus is never moved. */
   html[data-input='pointer'] :focus-visible,
   html[data-input='pointer'] :focus-visible * {
     outline: none !important;
@@ -607,7 +608,7 @@
     position: relative;
   }
 
-  /* Scroll-edge fades. Each one is shown only while cards are hidden on that side: the scroll handler sets the
+  /* Scroll-edge fades. Each one shows only while that side hides cards: the scroll handler sets the
    fade-top and fade-bottom attributes on the frame. They fade into the popup surface, never into black, and sit
    beside the scrollbar (right: 6px), not over it. pointer-events: none keeps them from blocking clicks. */
   .scroll-frame::before,

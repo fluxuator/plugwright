@@ -80,7 +80,7 @@
     outline-offset: 2px;
   }
 
-  /* Rounded select. The native arrow is replaced by a mask, so the chevron takes the theme's muted colour. */
+  /* Rounded select. A mask replaces the native arrow, so the chevron takes the muted colour of the theme. */
   .select-wrap {
     position: relative;
     display: inline-flex;

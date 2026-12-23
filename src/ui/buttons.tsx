@@ -49,7 +49,8 @@ interface StateCircleProps {
 }
 
 /**
- * A circular popup state visual: an illustration or an icon in one circle. Interactive states are buttons around it. Passive
+ * A circular popup state visual: an illustration or an icon in one circle. Interactive states are buttons around it.
+ * Passive
  * states (Unsupported, Not allowed, Reload) use the same circle without elevation or hover.
  */
 export const StateCircle = ({ children, passive = false }: PropsWithChildren<StateCircleProps>) => (
@@ -62,17 +63,17 @@ export const StateCircle = ({ children, passive = false }: PropsWithChildren<Sta
 )
 
 /**
- * The one circular action of a popup state. The circle and the label are one button, so a click on either runs it and
- * one Tab stop covers both.
+ * The one circular action of a popup state. The circle and the label are one button. A click on each of them runs it,
+ * and it has one Tab stop.
  *
- * `label` is the state's own text. `actionLabel` is what the click does; when it is given, hovering or focusing the
- * control swaps the label for it (the label area keeps its size) and shows the pause or play glyph over the visual. The
+ * `label` is the state's own text. `actionLabel` names the result of a click. On hover or focus it takes the place of
+ * the label, and the label area keeps its size. The pause or play glyph shows over the visual. The
  * accessible name is "label: actionLabel", so the visible text is part of the name.
  */
 /**
- * Solid pause bars and play triangle, each on a viewBox cropped to its own visible shape, so the drawn glyph and its
- * box are the same size. On the 52px circle the glyph is 16px high: 11 x 16 for the pause bars (two 3.5px bars, a 4px
- * gap, 1.2px corners) and 13.5 x 16 for the play triangle (stroke-rounded, so its visible edge reaches the box).
+ * Solid pause bars and play triangle. Each viewBox fits its visible shape, so the glyph and its box have the same
+ * size. On the 52px circle the glyph is 16px high: Pause bars are 11 x 16: two 3.5px bars, a 4px gap and 1.2px
+ * corners. The play triangle is 13.5 x 16, and its round stroke reaches the box.
  */
 export type OverlayGlyph = 'pause' | 'play'
 
@@ -118,8 +119,8 @@ interface PopupStateActionProps {
   overlay?: OverlayGlyph
   /**
    * When true, hovering or focusing the button swaps the status label for the action label.
-   * States that show a status label instead of a list can opt in. The label never disappears: it is
-   * replaced by the action wording and keeps its place.
+   * States that show a status label instead of a list can opt in. The label never disappears: the action text takes
+   * its place.
    */
   swapLabel?: boolean
   /**
@@ -134,7 +135,8 @@ interface PopupStateActionProps {
    */
   adaptive?: boolean
   compact?: boolean
-  /** The other wording the label takes (Pause or Resume). The compact layout reserves room for the longer of the two, so the visual stays put when the label changes. */
+  /** The other wording the label takes (Pause or Resume). The compact layout reserves room for the longer of the two,
+   * so the visual stays put when the label changes. */
   reserveLabel?: string
   onClick?: () => void
 }
@@ -152,8 +154,8 @@ export const PopupStateAction = ({
   reserveLabel,
   onClick,
 }: PopupStateActionProps) => {
-  // Hover and keyboard focus show the action. A mouse click leaves focus on the button without a ring, and that
-  // alone must not keep the action on show after the pointer leaves.
+  // Hover and keyboard focus show the action. A mouse click leaves focus on the button without a ring. This focus must
+  // not keep the action visible after the pointer leaves.
   const [hovered, setHovered] = useState(false)
   const [keyboardFocus, setKeyboardFocus] = useState(false)
   const engaged = hovered || keyboardFocus
@@ -163,7 +165,7 @@ export const PopupStateAction = ({
   const reserveRef = useRef<HTMLSpanElement>(null)
   const [labelWidths, setLabelWidths] = useState<{ own: number; max: number }>()
 
-  // The adaptive layout places the label with CSS, so it needs the width of its text and of the longer wording.
+  // CSS places the label in the adaptive layout. It needs the width of the current text and of the longer text.
   useLayoutEffect(() => {
     if (adaptive && labelRef.current) {
       const own = labelRef.current.offsetWidth

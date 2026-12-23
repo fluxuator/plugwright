@@ -1,4 +1,4 @@
-/** Narrow Chrome API surface used by the runtime helpers. Everything can be replaced in tests. */
+/** Narrow Chrome API surface used by the runtime helpers. Tests can replace each part. */
 
 export type StorageAreaName = 'local' | 'session' | 'sync'
 

@@ -46,7 +46,7 @@ export const createAnnouncer = (regionId = 'plugwright-live'): Announcer => {
 
 let defaultAnnouncer: Announcer | undefined
 
-/** Replaces the message so a repeated result is announced again. */
+/** Replaces the message, so the screen reader reads a repeated result again. */
 export const announce = (message: string): void => {
   defaultAnnouncer ??= createAnnouncer()
   defaultAnnouncer.announce(message)

@@ -6,7 +6,7 @@ import { UserConfig, UserManifest, WxtHooks } from 'wxt'
 import { isChromeVersion, nextDevVersion } from './version.ts'
 
 export interface ExtensionOptions {
-  /** Product manifest fields. Entrypoints such as the background, popup and options page are added by the build. */
+  /** Product manifest fields. The build adds the entrypoints, for example the background, popup and options page. */
   manifest: UserManifest
   /** Lowest supported Chrome version. Sets the manifest field and the JavaScript target. */
   minimumChromeVersion?: string

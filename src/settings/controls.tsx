@@ -10,7 +10,7 @@ interface ToggleProps {
   inputRef?: Ref<HTMLInputElement>
 }
 
-/** Compact on/off switch. The label is announced to assistive technology. */
+/** Compact on/off switch. Assistive technology reads the label. */
 export const Toggle = ({ label, checked, onChange, inputRef }: ToggleProps) => (
   <label className={styles['switch']}>
     <input
@@ -55,7 +55,8 @@ interface SelectFieldProps<T extends string | number | null> {
   onChange: (value: T) => void
 }
 
-/** Rounded select with the chevron from theme CSS. The value is matched as text, since option values are strings. */
+/** Rounded select with the chevron from theme CSS. The component compares values as text, because option values are
+ * strings. */
 export const SelectField = <T extends string | number | null>({
   label,
   options,

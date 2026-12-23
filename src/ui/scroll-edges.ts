@@ -1,6 +1,6 @@
 /**
- * Scroll-edge fades for a scrollable list inside a `.scroll-frame`. The CSS draws the fades. This only sets the
- * data-fade-top and data-fade-bottom attributes on the frame while cards are hidden on that side.
+ * Scroll-edge fades for a scrollable list inside a `.scroll-frame`. The CSS draws the fades. This only sets
+ * data-fade-top or data-fade-bottom on the frame while that side hides cards.
  */
 export const syncScrollEdges = (list: HTMLElement): void => {
   const frame = list.parentElement

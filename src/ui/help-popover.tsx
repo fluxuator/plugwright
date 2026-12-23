@@ -16,7 +16,7 @@ const EDGE = 8
 export interface HelpPopoverProps {
   /** Id of the popover. The trigger points to it with aria-controls. */
   id: string
-  /** Accessible name of the dialog. Ignored when a heading is given: the heading names the dialog. */
+  /** Accessible name of the dialog. The component ignores it if there is a heading: the heading names the dialog. */
   dialogLabel: string
   /** Class of the trigger button: the Settings icon or a popup text link. */
   triggerClassName: string
@@ -24,8 +24,8 @@ export interface HelpPopoverProps {
   triggerLabel?: string
   triggerContent: ComponentChildren
   /**
-   * A visible heading with a Close button. With it the popover also moves focus to Close when it opens, and gives
-   * focus back to the trigger when it is dismissed with Escape or Close.
+   * A visible heading with a Close button. With a heading, the popover moves focus to Close when it opens. Escape or
+   * Close returns focus to the trigger.
    */
   heading?: string
   /** Fills the popup width and sits at its top (popup). Without it the popover opens below its trigger (Settings). */
@@ -50,7 +50,7 @@ export const HelpPopover = ({
   const containerRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  /** Where a Settings popover sits on the page. It is fixed to the viewport, so no scroll box can clip it. */
+  /** Where a Settings popover sits on the page. Its position is fixed to the viewport, so no scroll box can cut it. */
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const titleId = `${id}-title`
@@ -186,7 +186,7 @@ export const HelpPopover = ({
       >
         {triggerContent}
       </button>
-      {/* The Settings popover is rendered in the body: an overflow box (a scrolling list) would clip it. */}
+      {/* The Settings popover renders in the body: an overflow box (a scrolling list) would clip it. */}
       {sheet ? popover : createPortal(popover, document.body)}
     </div>
   )

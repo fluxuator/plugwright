@@ -104,7 +104,7 @@
     line-height: 18px;
   }
 
-  /* Both label texts share one grid cell, so the area is the size of the longer one and nothing moves on hover. */
+  /* Both label texts share one grid cell. The area has the size of the longer one, so nothing moves on hover. */
   .popup-state-label > span {
     grid-area: 1 / 1;
   }

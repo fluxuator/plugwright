@@ -111,7 +111,7 @@ interface SettingsFooterProps {
   navLabel?: string
 }
 
-/** Footer links are listed only when their real destination is configured. */
+/** The footer shows a link only if it has a destination. */
 export const SettingsFooter = ({ links, navLabel = 'Project links' }: SettingsFooterProps) => {
   const present = links.filter((link): link is PresentLink => link.href !== null)
 

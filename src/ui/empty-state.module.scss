@@ -58,8 +58,8 @@
   }
 
   /* DevTools panel variant of the empty state. One 80px visual (an icon in a circle or a consumer-supplied visual), 20px
-   below it the heading, then compact text. The state centres itself with auto margins inside the scrolling detail
-   area (flex), so a short panel scrolls and keeps its padding instead of clipping. */
+   below it the heading, then compact text. Auto margins centre the state in the flex detail area. A short panel then
+   scrolls, keeps its padding and cuts nothing. */
   :global(.empty-state).is-panel {
     margin: auto;
     padding: 0;

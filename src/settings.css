@@ -1,4 +1,4 @@
-/* Generic Settings page rules. Consumer CSS is unlayered and can override every rule. */
+/* Generic Settings page rules. Consumer CSS has no layer and overrides every rule. */
 /* Same layer as the components, so a state such as .button:disabled still beats a plain .button here. */
 @layer plugwright.components {
   /* Settings page. Shared tokens come from theme.css. */
@@ -185,7 +185,7 @@
     text-decoration: none;
   }
 
-  /* The three main actions are centred in the card. The title, hints, report and privacy line stay left. */
+  /* The card centres its three main actions. The title, hints, report and privacy line stay left. */
   .support-actions-main {
     justify-content: center;
   }

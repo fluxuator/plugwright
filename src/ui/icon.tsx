@@ -7,7 +7,7 @@ interface IconProps {
   className?: string
   /** Defaults to the shared 2px stroke. Help icons use 1.75px. */
   strokeWidth?: number
-  /** Styling hook for an extension, since class names are hashed. */
+  /** Styling hook for an extension, because class names have a hash. */
   // eslint-disable-next-line @typescript-eslint/naming-convention -- a data attribute name
   'data-pw'?: string
 }

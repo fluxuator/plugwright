@@ -36,7 +36,7 @@ export const asStringArray = (value: unknown, fallback: string[] = []): string[]
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-/** The first default item sets the item type. An empty default array holds strings; use `parse` for other types. */
+/** The first default item sets the item type. An empty default array holds strings. Use `parse` for other types. */
 const coerceArray = (fallback: unknown[], value: unknown): unknown[] => {
   const itemType = fallback.length > 0 ? typeof fallback[0] : 'string'
 
