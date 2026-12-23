@@ -6,6 +6,7 @@ coverage/
 .DS_Store
 
 .output/
+storybook-static/
 .wxt/
 
 # AI & Agents

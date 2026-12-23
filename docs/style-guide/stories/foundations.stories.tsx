@@ -52,7 +52,5 @@ export const Colors: Story = {
 }
 
 export const PopupFooter: Story = {
-  render: () => (
-    <Footer version="1.0.0" githubHref="https://github.com/fluxuator" privacyText="Local processing only." />
-  ),
+  render: () => <Footer version="1.0.0" githubHref="https://github.com/example" privacyText="Local processing only." />,
 }

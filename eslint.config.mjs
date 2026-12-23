@@ -6,6 +6,9 @@ import reactTestingLibraryConfig from 'eslint-config-fluxuator/react-testing-lib
 import vitestConfig from 'eslint-config-fluxuator/vitest'
 
 export default [
+  {
+    ignores: ['storybook-static/**'],
+  },
   ...reactConfig,
   ...reactTypedConfig,
   ...reactTestingLibraryConfig,

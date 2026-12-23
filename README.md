@@ -1,6 +1,7 @@
 # Plugwright
 
 [![CI](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml/badge.svg)](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxuator/plugwright/badge)](https://securityscorecards.dev/viewer/?uri=github.com/fluxuator/plugwright)
 [![npm version](https://img.shields.io/npm/v/%40fluxuator%2Fplugwright)](https://www.npmjs.com/package/@fluxuator/plugwright)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 26 or later](https://img.shields.io/badge/node-%3E%3D26-brightgreen.svg)](.nvmrc)
@@ -80,7 +81,7 @@ mountSettings({
       support: 'mailto:help@example.com',
       website: 'https://example.com',
       privacy: 'https://example.com/privacy',
-      kofi: 'https://ko-fi.com/me',
+      kofi: import.meta.env.WXT_KOFI_ACCOUNT && `https://ko-fi.com/${import.meta.env.WXT_KOFI_ACCOUNT}`,
     },
     trust: { title: 'Your data stays private.', text: 'Nothing leaves this browser.', checks: ['No tracking'] },
   },
@@ -88,6 +89,9 @@ mountSettings({
   diagnostics: () => 'Text of the report',
 })
 ```
+
+The page shows each link only if you pass it. For example, the Ko-fi row appears only in a build that has
+`WXT_KOFI_ACCOUNT` set.
 
 You write `ProductCards`, for example:
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Build setup, pw command, Preact UI kit and Settings page for browser extensions",
   "license": "MIT",
-  "author": "Andrii Shkodiak",
+  "author": "Plugwright contributors",
   "type": "module",
   "repository": {
     "type": "git",
@@ -64,6 +64,7 @@
   },
   "scripts": {
     "styleguide": "storybook dev -c docs/style-guide -p 6006",
+    "styleguide:build": "storybook build -c docs/style-guide -o storybook-static",
     "build": "vite build --config vite.build.config.ts && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
