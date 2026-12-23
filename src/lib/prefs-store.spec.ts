@@ -64,13 +64,19 @@ describe('createPrefStore', () => {
     const stored = {
       sizes: [4, 8],
       limit: 30,
-      nested: { count: 'bad', extra: true },
+      nested: {
+        count: 'bad',
+        extra: true,
+      },
     }
     const store = createPrefStore({
       defaults: {
         sizes: [1],
         limit: null as number | null,
-        nested: { count: 1, label: 'a' },
+        nested: {
+          count: 1,
+          label: 'a',
+        },
       },
       adapter: createChromeAdapter(fakeChrome({ local: stored }).chrome),
     })
@@ -87,7 +93,9 @@ describe('createPrefStore', () => {
   })
 
   it('uses a custom parser when given and writes patches through storage', async () => {
-    const fake = fakeChrome({ local: { custom: 2 } })
+    const fake = fakeChrome({
+      local: { custom: 2 },
+    })
     const store = createPrefStore<{ custom: number }>({
       defaults: { custom: 1 },
       parse: (stored) => ({ custom: typeof stored.custom === 'number' ? stored.custom : 0 }),
@@ -101,7 +109,12 @@ describe('createPrefStore', () => {
   })
 
   it('notifies subscribers only for the watched area and keys, and unsubscribes', async () => {
-    const fake = fakeChrome({ local: { enabled: false, theme: 'light' } })
+    const fake = fakeChrome({
+      local: {
+        enabled: false,
+        theme: 'light',
+      },
+    })
     const store = createPrefStore<Prefs>({
       defaults,
       adapter: createChromeAdapter(fake.chrome),

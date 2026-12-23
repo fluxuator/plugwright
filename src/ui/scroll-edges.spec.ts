@@ -15,8 +15,14 @@ function setLayout(
       configurable: true,
       writable: true,
     },
-    clientHeight: { value: values.clientHeight, configurable: true },
-    scrollHeight: { value: values.scrollHeight, configurable: true },
+    clientHeight: {
+      value: values.clientHeight,
+      configurable: true,
+    },
+    scrollHeight: {
+      value: values.scrollHeight,
+      configurable: true,
+    },
   })
 }
 

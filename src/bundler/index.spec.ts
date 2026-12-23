@@ -31,23 +31,42 @@ describe('defineExtension', () => {
   it('merges custom Vite options with the defaults and lets WXT options win', async () => {
     const config = defineExtension({
       manifest,
-      bundler: { outDir: 'out', vite: () => ({ define: { FLAG: 'true' } }) },
+      bundler: {
+        outDir: 'out',
+        vite: () => ({
+          define: { FLAG: 'true' },
+        }),
+      },
     })
     const chrome = await config.vite?.(env('chrome'))
     const firefox = await config.vite?.(env('firefox'))
 
     expect(config.outDir).toBe('out')
     expect(config.imports).toBe(false)
-    expect(chrome).toMatchObject({ define: { FLAG: 'true' }, build: { target: 'chrome120' } })
-    expect(chrome).toMatchObject({ optimizeDeps: { entries: ['src/entrypoints/**/*.html'] } })
-    expect(firefox).toMatchObject({ build: { target: 'firefox128' } })
+    expect(chrome).toMatchObject({
+      define: { FLAG: 'true' },
+      build: { target: 'chrome120' },
+    })
+    expect(chrome).toMatchObject({
+      optimizeDeps: { entries: ['src/entrypoints/**/*.html'] },
+    })
+    expect(firefox).toMatchObject({
+      build: { target: 'firefox128' },
+    })
   })
 
   it('runs a custom manifest hook after its own', async () => {
     const custom = vi.fn()
-    const config = defineExtension({ manifest, bundler: { hooks: { 'build:manifestGenerated': custom } } })
+    const config = defineExtension({
+      manifest,
+      bundler: {
+        hooks: { 'build:manifestGenerated': custom },
+      },
+    })
     const hook = (config.hooks as Record<string, (...args: unknown[]) => Promise<void>>)['build:manifestGenerated']
-    const wxt = { config: { root: tmpdir() } } as unknown as Wxt
+    const wxt = {
+      config: { root: tmpdir() },
+    } as unknown as Wxt
 
     await hook(wxt, manifest)
     expect(custom).toHaveBeenCalledWith(wxt, manifest)

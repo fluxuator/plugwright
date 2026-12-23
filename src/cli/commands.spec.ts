@@ -48,7 +48,12 @@ describe('pw commands', () => {
 
     mkdirSync(tool, { recursive: true })
     mkdirSync(nested, { recursive: true })
-    writeFileSync(join(tool, 'package.json'), JSON.stringify({ bin: { tool: 'bin/tool.js' } }))
+    writeFileSync(
+      join(tool, 'package.json'),
+      JSON.stringify({
+        bin: { tool: 'bin/tool.js' },
+      })
+    )
 
     expect(findBin('tool', 'tool', nested)).toBe(join(tool, 'bin/tool.js'))
     expect(() => findBin('missing-tool', 'missing-tool', nested)).toThrow('pnpm add -D missing-tool')

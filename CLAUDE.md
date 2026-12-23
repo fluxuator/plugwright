@@ -1,0 +1,6 @@
+# Plugwright
+
+- Write an object with one property per line when it has three or more properties, contains another object, or is a
+  nested object with two or more properties. `expand-objects` in `eslint-rules/` checks and fixes this.
+- After a change run `pnpm lint --fix`, `pnpm format:fix`, `pnpm check-types` and `pnpm test`.
+- Look at UI changes with `pnpm demo`, in both themes.

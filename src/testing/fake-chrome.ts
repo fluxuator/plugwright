@@ -206,7 +206,10 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
       create: resolves(),
       clear: resolves(true),
     },
-    commands: { getAll: resolves([] as chrome.commands.Command[]), onCommand: event() },
+    commands: {
+      getAll: resolves([] as chrome.commands.Command[]),
+      onCommand: event(),
+    },
     devtools: {
       inspectedWindow: { tabId: state.tabs[0]?.id ?? 1 },
       panels: { create: resolves({}) },

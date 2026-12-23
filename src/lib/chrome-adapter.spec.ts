@@ -24,7 +24,10 @@ describe('createChromeAdapter', () => {
           set,
           remove,
         },
-        onChanged: { addListener, removeListener },
+        onChanged: {
+          addListener,
+          removeListener,
+        },
       },
     }
     const adapter = createChromeAdapter(api)

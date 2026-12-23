@@ -87,7 +87,9 @@ describe('mirrorSystemTheme', () => {
 
 describe('followThemePreference', () => {
   it('applies theme changes from local storage and stops listening', async () => {
-    const fake = fakeChrome({ local: { theme: 'system' } })
+    const fake = fakeChrome({
+      local: { theme: 'system' },
+    })
     const adapter = createChromeAdapter(fake.chrome)
     const root = document.createElement('div')
     const stop = followThemePreference({ adapter, root })

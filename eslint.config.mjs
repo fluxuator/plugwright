@@ -4,9 +4,11 @@ import reactTypedConfig from 'eslint-config-fluxuator/react/typed'
 import reactTestingLibraryConfig from 'eslint-config-fluxuator/react-testing-library'
 import vitestConfig from 'eslint-config-fluxuator/vitest'
 
+import expandObjects from './eslint-rules/expand-objects.mjs'
+
 export default [
   {
-    ignores: ['**/dist/**', '**/.wxt/**', 'coverage/**', 'node_modules/**', 'eslint.config.mjs'],
+    ignores: ['**/dist/**', '**/.wxt/**', 'coverage/**', 'node_modules/**', 'eslint.config.mjs', 'eslint-rules/**'],
   },
   ...reactConfig,
   ...reactTypedConfig,
@@ -14,18 +16,12 @@ export default [
   ...a11yConfig,
   ...vitestConfig,
   {
-    // Prettier keeps an object open once it is, so three or more properties always get a line each.
     files: ['**/*.{ts,tsx,mjs}'],
     ignores: ['src/ui/icons.ts'],
-    rules: {
-      '@stylistic/object-curly-newline': [
-        'warn',
-        {
-          ObjectExpression: { minProperties: 3, multiline: true, consistent: true },
-          TSTypeLiteral: { minProperties: 3, multiline: true, consistent: true },
-        },
-      ],
+    plugins: {
+      local: { rules: { 'expand-objects': expandObjects } },
     },
+    rules: { 'local/expand-objects': 'warn' },
   },
   {
     // Hook names of the build tool contain a colon.
@@ -38,7 +34,7 @@ export default [
     rules: { 'testing-library/no-container': 'off', 'testing-library/no-node-access': 'off' },
   },
   {
-    files: ['src/**/*.tsx'],
+    files: ['{src,demo}/**/*.tsx'],
     rules: { 'react/dom-no-unknown-property': 'off' },
   },
 ]

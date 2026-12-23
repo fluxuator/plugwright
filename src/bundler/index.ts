@@ -72,7 +72,10 @@ export function defineExtension({
     imports: false,
     ...bundler,
     // The manifest version is the released one, package.json may have none.
-    zip: { artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip', ...bundler.zip },
+    zip: {
+      artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip',
+      ...bundler.zip,
+    },
     manifest: ({ browser }) => ({
       ...(browser === 'firefox' || browser === 'safari' ? {} : { minimum_chrome_version: minimumChromeVersion }),
       ...manifest,
@@ -88,7 +91,12 @@ export function defineExtension({
           optimizeDeps: {
             entries: [`${bundler.srcDir ?? 'src'}/${bundler.entrypointsDir ?? 'entrypoints'}/**/*.html`],
           },
-          oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
+          oxc: {
+            jsx: {
+              runtime: 'automatic',
+              importSource: 'preact',
+            },
+          },
           // A linked plugwright brings its own Preact. Two copies break hooks.
           resolve: { dedupe: ['preact'] },
         },

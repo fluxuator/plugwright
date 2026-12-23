@@ -87,8 +87,15 @@ describe('SupportCard', () => {
 
 describe('mountSettings', () => {
   it('renders the page with the stored theme, follows preferences and cleans up', async () => {
-    const adapter = createChromeAdapter(fakeChrome({ local: { theme: 'dark' } }).chrome)
-    const store = createPrefStore({ defaults: { count: 1 }, adapter })
+    const adapter = createChromeAdapter(
+      fakeChrome({
+        local: { theme: 'dark' },
+      }).chrome
+    )
+    const store = createPrefStore({
+      defaults: { count: 1 },
+      adapter,
+    })
     const target = document.createElement('div')
     const Content = () => <p>Count {usePrefs(store)?.count}</p>
 
