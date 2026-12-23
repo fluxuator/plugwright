@@ -1,6 +1,11 @@
+import { defaultClientConditions, defaultServerConditions } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  resolve: { conditions: ['plugwright-source', ...defaultClientConditions] },
+  ssr: {
+    resolve: { conditions: ['plugwright-source', ...defaultServerConditions] },
+  },
   test: {
     environment: 'node',
     globals: true,

@@ -1,11 +1,11 @@
 import { render } from 'preact'
 
-import { trackInputModality } from '../src/lib/input-modality.ts'
+import { trackInputModality } from '#lib/input-modality.ts'
 
 import { StyleGuide } from './style-guide.tsx'
 
-import '../src/theme.css'
-import '../src/settings.css'
+import '#theme.css'
+import '#settings.css'
 import './demo.css'
 
 trackInputModality()

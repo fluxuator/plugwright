@@ -1,8 +1,8 @@
 import { ComponentType, render } from 'preact'
 
-import { applyTheme, followThemePreference, isTheme, THEME_KEY } from '../lib/appearance.ts'
-import { ChromeAdapter, defaultChromeAdapter } from '../lib/chrome-adapter.ts'
-import { trackInputModality } from '../lib/input-modality.ts'
+import { applyTheme, followThemePreference, isTheme, THEME_KEY } from '#lib/appearance.ts'
+import { ChromeAdapter, defaultChromeAdapter } from '#lib/chrome-adapter.ts'
+import { trackInputModality } from '#lib/input-modality.ts'
 
 import { AppInfo } from './app-info.ts'
 import { SettingsApp } from './settings-app.tsx'

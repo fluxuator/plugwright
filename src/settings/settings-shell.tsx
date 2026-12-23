@@ -1,8 +1,8 @@
 import { ComponentChildren } from 'preact'
 
-import { GitHubLink } from '../ui/github-link.tsx'
-import { Icon } from '../ui/icon.tsx'
-import { IconName } from '../ui/icons.ts'
+import { GitHubLink } from '#ui/github-link.tsx'
+import { Icon } from '#ui/icon.tsx'
+import { IconName } from '#ui/icons.ts'
 
 export interface SettingsHeaderProps {
   title: string

@@ -1,7 +1,7 @@
 import { ComponentChildren } from 'preact'
 import { useState } from 'preact/hooks'
 
-import { applyTheme, Theme } from '../src/lib/appearance.ts'
+import { applyTheme, Theme } from '#lib/appearance.ts'
 import {
   AppearanceControl,
   PrefItem,
@@ -10,8 +10,8 @@ import {
   SettingsCard,
   SettingsColumn,
   Toggle,
-} from '../src/settings/index.ts'
-import { IconName, SHAPES } from '../src/ui/icons.ts'
+} from '#settings/index.ts'
+import { IconName, SHAPES } from '#ui/icons.ts'
 import {
   ActionButton,
   CountBadge,
@@ -25,7 +25,7 @@ import {
   InfoChip,
   PopupStateAction,
   SuccessStatus,
-} from '../src/ui/index.ts'
+} from '#ui/index.ts'
 
 const ICONS = Object.keys(SHAPES) as IconName[]
 const COLORS = [

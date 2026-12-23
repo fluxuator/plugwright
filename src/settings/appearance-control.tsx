@@ -1,4 +1,4 @@
-import { Theme } from '../lib/appearance.ts'
+import { Theme } from '#lib/appearance.ts'
 
 export interface SegmentedOption<T extends string> {
   value: T

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fakeChrome } from '../testing/fake-chrome.ts'
+import { fakeChrome } from '#testing/fake-chrome.ts'
 
 import {
   applyTheme,

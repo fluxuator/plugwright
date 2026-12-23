@@ -1,4 +1,4 @@
-import { Icon } from '../ui/icon.tsx'
+import { Icon } from '#ui/icon.tsx'
 
 /** Ko-fi row. A plain link with a bundled cup image: nothing loads from ko-fi.com. */
 export function KofiLine({ appName, href }: { appName: string; href: string }) {

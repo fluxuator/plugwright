@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 
-import { PrefStore } from '../lib/prefs-store.ts'
+import { PrefStore } from '#lib/prefs-store.ts'
 
 /** Current preferences, or null until the first read. Follows changes made in any extension page. */
 export function usePrefs<T extends object>(store: PrefStore<T>): T | null {

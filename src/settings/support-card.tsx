@@ -1,9 +1,9 @@
 import { useId, useState } from 'preact/hooks'
 
-import { announce } from '../ui/announce.ts'
-import { copyText } from '../ui/copy-text.ts'
-import { SuccessStatus } from '../ui/feedback-status.tsx'
-import { Icon } from '../ui/icon.tsx'
+import { announce } from '#ui/announce.ts'
+import { copyText } from '#ui/copy-text.ts'
+import { SuccessStatus } from '#ui/feedback-status.tsx'
+import { Icon } from '#ui/icon.tsx'
 
 type Outcome = 'idle' | 'copied' | 'failed'
 

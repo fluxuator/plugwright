@@ -1,4 +1,4 @@
-import { fakeChrome } from '../testing/fake-chrome.ts'
+import { fakeChrome } from '#testing/fake-chrome.ts'
 
 import { createChromeAdapter } from './chrome-adapter.ts'
 import { asBoolean, asEnum, asStringArray, createPrefStore, isBoolean, isStringArray } from './prefs-store.ts'

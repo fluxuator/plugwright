@@ -2,9 +2,9 @@
 import { act, render, screen, waitFor } from '@testing-library/preact'
 import userEvent from '@testing-library/user-event'
 
-import { createChromeAdapter } from '../lib/chrome-adapter.ts'
-import { createPrefStore } from '../lib/prefs-store.ts'
-import { fakeChrome } from '../testing/fake-chrome.ts'
+import { createChromeAdapter } from '#lib/chrome-adapter.ts'
+import { createPrefStore } from '#lib/prefs-store.ts'
+import { fakeChrome } from '#testing/fake-chrome.ts'
 
 import { mountSettings } from './mount-settings.tsx'
 import { SettingsApp } from './settings-app.tsx'

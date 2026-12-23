@@ -21,6 +21,17 @@
     "README.md",
     "src/assets"
   ],
+  "imports": {
+    "#*.ts": {
+      "plugwright-source": "./src/*.ts",
+      "default": "./dist/*.js"
+    },
+    "#*.tsx": {
+      "plugwright-source": "./src/*.tsx",
+      "default": "./dist/*.js"
+    },
+    "#*.css": "./src/*.css"
+  },
   "exports": {
     "./bundler": {
       "types": "./dist/bundler/index.d.ts",
