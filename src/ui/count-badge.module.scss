@@ -1,0 +1,8 @@
+@use '../styles/mixins';
+
+@layer plugwright.components {
+  .count-badge,
+  :global(.section-title .count) {
+    @include mixins.count-pill;
+  }
+}

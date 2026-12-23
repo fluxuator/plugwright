@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.dev-build-number
+.DS_Store
+
+.output/
+.wxt/
+
+# AI & Agents
+.claude/*.local.*
+.claude/worktrees
+.superpowers
+docs/superpowers
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Editor, logs and local environment
+.idea
+*.log
+.env
+.env.*

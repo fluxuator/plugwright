@@ -1,0 +1,21 @@
+// Patterns that the components and an extension share. They read the CSS tokens of theme.css, so themes keep working.
+// This file emits no CSS: `@use` it as often as needed.
+
+/// A neutral pill for an ordinary count. Status colours belong to status badges.
+@mixin count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}

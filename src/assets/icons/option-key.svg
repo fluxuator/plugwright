@@ -1,0 +1,5 @@
+<!-- Modifier keys drawn as outlines, so they match the weight of the letter next to them in a keycap. Option: the two-stroke glyph. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="4 7 9 7 15 17 20 17" />
+  <line x1="14" y1="7" x2="20" y2="7" />
+</svg>

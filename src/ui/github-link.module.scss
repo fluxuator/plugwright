@@ -1,0 +1,16 @@
+@layer plugwright.components {
+  /* Shared GitHub mark link (src/ui/github-link.tsx): muted, no border or background, subtle hover, violet focus ring. */
+  .github-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    border-radius: var(--radius-inline);
+    border: 0;
+    background: none;
+    text-decoration: none;
+  }
+
+  .github-link:hover {
+    color: var(--fg);
+  }
+}

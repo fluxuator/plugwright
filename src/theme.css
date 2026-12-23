@@ -1,0 +1,890 @@
+/* Generic design tokens and components. Consumer CSS has no layer and overrides every rule. */
+@layer plugwright.tokens {
+  /*
+ * Plugwright design tokens.
+ *
+ * Neutral surfaces. Accents come from the logo and each has one job (see the semantic roles below).
+ * Components use only the semantic --color-* tokens, never a raw palette value.
+ * Contrast targets: 4.5:1 for text, 3:1 for icons and other meaningful graphics. Checked by ui/contrast.spec.ts.
+ */
+  :root {
+    /* Neutral surfaces and text */
+    --bg: #f7f7f8;
+    --panel: #ffffff;
+    /* Popup background: clean white in light mode, #18181B in dark mode. */
+    --popup-surface: #ffffff;
+    --surface: #f4f4f5;
+    --fg: #18181b;
+    --muted: #62626c;
+    --help-icon: #52525b;
+    --help-icon-hover: #18181b;
+    --border: #e4e4e7;
+    --border-strong: #a1a1aa;
+
+    /* Interaction tokens. the UI specification, "Interaction". Every interactive control uses these names. */
+    --duration-standard: 150ms; /* colour, border and selection changes */
+    --duration-action: 180ms; /* the prominent circular Popup actions only */
+    --duration-layout: 250ms; /* layout changes that reshape a panel or list */
+    --duration-feedback: 2000ms; /* how long a clipboard result stays: the same as CONFIRMATION_MS in popup/app.tsx */
+    --ease-interact: ease-out;
+    --action-lift: -2px; /* circular action on hover */
+    --action-scale-hover: 1.07;
+    --action-scale-pressed: 0.97;
+    --surface-hover: color-mix(in srgb, var(--surface) 92%, var(--fg)); /* secondary and outline buttons */
+    --surface-pressed: color-mix(in srgb, var(--surface) 84%, var(--fg));
+    --ghost-hover: color-mix(in srgb, var(--fg) 7%, transparent); /* ghost buttons and circular icon buttons */
+    --ghost-pressed: color-mix(in srgb, var(--fg) 14%, transparent);
+    --primary-pressed: color-mix(in srgb, var(--primary) 84%, #000000);
+
+    /* Corner radius scale. The one source of truth: components use these names, never a raw px value.
+     Single-line controls are pills (9999px). Icon-only buttons are circles (50%). the UI specification, "Corner
+     radius". */
+    --radius-control: 9999px; /* buttons, single-line inputs, search fields, selects */
+    --radius-icon: 50%; /* icon-only buttons, radio buttons, status dots */
+    --radius-keycap: 6px; /* keyboard keycaps */
+    --radius-segment: 9999px; /* segmented control track */
+    --radius-segment-item: 9999px; /* segmented control item */
+    --radius-pill: 9999px; /* count and status badges, toggle tracks, chips */
+    --radius-editor: 12px; /* multiline textareas and editors */
+    --radius-token: 12px; /* token cards (multiline) */
+    --radius-section: 12px; /* inspector sections, diagnostics preview, site status */
+    --radius-popover: 12px; /* help popovers and dropdown panels */
+    --radius-card: 16px; /* Settings cards */
+    --radius-inline: 4px; /* inline code and text links (not in the table, kept small on purpose) */
+
+    /* Graphite: primary controls and neutral branding */
+    --graphite: #1e293b;
+    --primary: var(--graphite);
+    --primary-fg: #ffffff;
+    --primary-hover: #334155;
+
+    /* Accent palette, light theme */
+    --cyan: #0e7490;
+    --violet: #7c3aed;
+    --pink: #db2777;
+    --green: #15803d;
+    --amber: #b45309;
+    --red: #b91c1c;
+
+    /* Semantic roles. Change a role here, not in components. */
+    --color-active: var(--cyan);
+    --color-inspect: var(--violet);
+    --color-privacy: var(--green);
+    --color-copy-success: var(--green);
+    --color-success: var(--green);
+    --color-expiring: var(--amber);
+    --color-expired: var(--red);
+    --color-error: var(--red);
+    --color-support: var(--pink);
+    --color-normal: var(--muted);
+    --focus-ring: var(--violet);
+
+    /* Status badges: size, and a soft tint with its text colour per tone. Text must read on its own tint (palette.spec). */
+    --badge-height: 22px;
+    --badge-font-size: 11px;
+    /* DevTools compact control: toolbar buttons and the countdown beside them. Both share this height. */
+    --control-compact: 28px;
+    --badge-neutral-bg: #f1f3f5;
+    --badge-neutral-fg: #52525b;
+    --badge-success-bg: #e7f4eb;
+    --badge-success-fg: #237343;
+    --badge-warning-bg: #fbf0df;
+    --badge-warning-fg: #9a570d;
+    --badge-error-bg: #fbe8e8;
+    --badge-error-fg: #b42323;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.16);
+    --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.08);
+    --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.15);
+    /* State circle: the shared size for state visuals. */
+    --state-circle-size: 60px;
+
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      sans-serif;
+    font-size: 13px;
+    color: var(--fg);
+    background: var(--bg);
+    color-scheme: light dark;
+
+    /* Spacing scale shared by the popup, Settings and the DevTools panel. */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    /* Token card actions: the Copy button grows into the countdown pill over this long. */
+    --duration-expand: 200ms;
+  }
+
+  /* Theme preference: data-theme on <html> wins. Without it the base `light dark` above lets the system decide, which
+   also sets the native scrollbar and form controls. */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #18181b;
+      --popup-surface: #18181b;
+      --panel: #232327;
+      --surface: #27272a;
+      --fg: #fafafa;
+      --muted: #b0b0ba;
+      --help-icon: #a1a1aa;
+      --help-icon-hover: #e4e4e7;
+      --border: #3f3f46;
+      --border-strong: #71717a;
+      --graphite: #cbd5e1;
+      --primary: var(--graphite);
+      --primary-fg: #1e293b;
+      --primary-hover: #e2e8f0;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
+      --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
+      --badge-neutral-bg: #2c2e33;
+      --badge-neutral-fg: #c4c4cc;
+      --badge-success-bg: #20372b;
+      --badge-success-fg: #8bd5a6;
+      --badge-warning-bg: #3b3022;
+      --badge-warning-fg: #e5bc7b;
+      --badge-error-bg: #3d2528;
+      --badge-error-fg: #f0a0a0;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    --bg: #18181b;
+    --popup-surface: #18181b;
+    --panel: #232327;
+    --surface: #27272a;
+    --fg: #fafafa;
+    --muted: #b0b0ba;
+    --help-icon: #a1a1aa;
+    --help-icon-hover: #e4e4e7;
+    --border: #3f3f46;
+    --border-strong: #71717a;
+    --graphite: #cbd5e1;
+    --primary: var(--graphite);
+    --primary-fg: #1e293b;
+    --primary-hover: #e2e8f0;
+    --cyan: #22d3ee;
+    --violet: #a78bfa;
+    --pink: #f472b6;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --badge-neutral-bg: #2c2e33;
+    --badge-neutral-fg: #c4c4cc;
+    --badge-success-bg: #20372b;
+    --badge-success-fg: #8bd5a6;
+    --badge-warning-bg: #3b3022;
+    --badge-warning-fg: #e5bc7b;
+    --badge-error-bg: #3d2528;
+    --badge-error-fg: #f0a0a0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --elevation-action: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --elevation-action-hover: 0 7px 16px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.16);
+    --elevation-action-pressed: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+@layer plugwright.components {
+  /* No top or bottom padding here: the header and footer supply their own 12px, so nothing stacks up at the edges.
+   Grows with its content up to Chrome's 600px popup limit. Past that, only the token list shrinks and scrolls. */
+  .popup {
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    max-height: 600px;
+    padding: 0 12px;
+  }
+
+  /* Fills the native popup frame. Chrome draws the outer shape, so add no radius, margin or shadow here. */
+  body.popup,
+  html:has(body.popup) {
+    background: var(--popup-surface);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .hostname {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    font: inherit;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    /* Popup and DevTools controls: 32px high, 13px text, 6px corners. Settings has its own 36px scale. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 16px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* Ordinary buttons keep still. Hover and press change colour only: secondary and outline get a surface tint and a
+   stronger border, ghost gets a neutral tint, primary deepens its fill. Disabled buttons do not react at all. */
+  .button:not(:disabled) {
+    transition:
+      background-color var(--duration-standard) var(--ease-interact),
+      border-color var(--duration-standard) var(--ease-interact),
+      color var(--duration-standard) var(--ease-interact);
+  }
+
+  .button:not(:disabled):hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-hover);
+  }
+
+  .button:not(:disabled):active {
+    background-color: var(--surface-pressed);
+  }
+
+  .button.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-fg);
+    font-weight: 600;
+  }
+
+  .button.primary:not(:disabled):hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  .button.primary:not(:disabled):active {
+    background: var(--primary-pressed);
+    border-color: var(--primary-pressed);
+  }
+
+  .button.icon {
+    width: 32px;
+    padding: 0;
+    border-radius: var(--radius-icon);
+  }
+
+  .button:disabled,
+  .button.primary:disabled {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+
+  .button:disabled:hover {
+    border-color: var(--border);
+  }
+
+  /* Monitoring action: ghost button with no persistent background or border. Both states share one size. */
+  .button.ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 180px;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 10px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .button.ghost:not(:disabled):hover {
+    border-color: transparent;
+    background: var(--ghost-hover);
+  }
+
+  .button.ghost:not(:disabled):active {
+    border-color: transparent;
+    background: var(--ghost-pressed);
+  }
+
+  /* Compact toolbar button, the one DevTools size: Clear, Decode and Copy token share it. Only the variant changes the
+   look (ghost, primary, secondary). Icon and label spacing, weight, corners and border are the same in every variant. */
+  .button.compact {
+    box-sizing: border-box;
+    width: auto;
+    height: var(--control-compact);
+    min-height: var(--control-compact);
+    padding: 0 10px;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--radius-control);
+  }
+
+  .button.compact .button-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* A label can change (Copy token, Copied, Copy failed). One cell holds all labels and takes the size of the longest
+     one. The button keeps its size. Only the visible label takes part in the accessible name. */
+  .stable-label {
+    display: inline-grid;
+    justify-items: center;
+  }
+
+  .stable-label > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .stable-label-size {
+    visibility: hidden;
+  }
+
+  .link {
+    color: var(--fg);
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Status badges: a soft tint with its text colour, no border and no shadow. They are informational, so no hover effect
+   and no pointer cursor. Colour reinforces the icon and the words, it never carries the status alone. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: var(--badge-height);
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    font-size: var(--badge-font-size);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    background: var(--badge-neutral-bg);
+    color: var(--badge-neutral-fg);
+  }
+
+  .chip-icon {
+    width: 12px;
+    height: 12px;
+    flex: none;
+  }
+
+  .chip.tone-success {
+    background: var(--badge-success-bg);
+    color: var(--badge-success-fg);
+  }
+
+  .chip.tone-warning {
+    background: var(--badge-warning-bg);
+    color: var(--badge-warning-fg);
+  }
+
+  .chip.tone-error {
+    background: var(--badge-error-bg);
+    color: var(--badge-error-fg);
+  }
+
+  /* Reserves room for "Copied" or "Copy failed" so the row does not jump. */
+  .feedback {
+    display: inline-block;
+    min-width: 4.5em;
+    font-size: 11px;
+  }
+
+  .icon,
+  .button-icon {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+
+  /* Visually hidden, still read by screen readers. Used for the live status region. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+  }
+
+  td,
+  th {
+    text-align: left;
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  textarea,
+  input[type='text'],
+  input[type='search'],
+  input:not([type]) {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 0 14px;
+    width: 100%;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  textarea {
+    height: auto;
+    border-radius: var(--radius-editor);
+    padding: 6px 12px;
+    font-size: 12px;
+    min-height: 70px;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+
+  /* Form control states, shared by every input and textarea. Hover and focus change the border only, so nothing moves.
+   Focus uses the violet ring colour and no outline, so there is one indicator, not a border plus a ring. */
+  textarea:hover:not(:disabled),
+  input[type='text']:hover:not(:disabled),
+  input[type='search']:hover:not(:disabled),
+  input:not([type]):hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+
+  textarea:focus-visible,
+  input[type='text']:focus-visible,
+  input[type='search']:focus-visible,
+  input:not([type]):focus-visible {
+    outline: none;
+    border-color: var(--focus-ring);
+  }
+
+  textarea[aria-invalid='true'],
+  input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  textarea:disabled,
+  input:disabled {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+
+  /* Validation message under a field: a plain line with an icon, no fill and no border. Not a status badge. */
+  .field-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-error);
+  }
+
+  .danger {
+    color: var(--color-error);
+  }
+
+  /* Keyboard focus: one violet ring for every control, set by the --focus-ring token. Mouse clicks draw no ring.
+   Components do not override it. The form controls below show focus with their border. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* A mouse, pen or touch press draws no ring (see input-modality.ts). This includes elements that draw the ring on a
+     child. Any key press switches back at once, so keyboard users always see it. Focus is never moved. */
+  html[data-input='pointer'] :focus-visible,
+  html[data-input='pointer'] :focus-visible * {
+    outline: none !important;
+  }
+
+  /* Reduced motion: no transitions or animations from the UI. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Forced colors (Windows High Contrast): keep outlines and text, let the system colours apply. */
+  @media (forced-colors: active) {
+    .chip-icon,
+    .icon,
+    .devtools-info-icon,
+    .button-icon {
+      forced-color-adjust: auto;
+    }
+  }
+
+  /* One empty state for every popup view without a token list. Only the icon tone and the actions vary by state. */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0 0;
+    text-align: center;
+  }
+
+  .empty-description {
+    margin: 6px 0 0;
+    max-width: 260px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .scroll-frame {
+    position: relative;
+  }
+
+  /* Scroll-edge fades. Each one shows only while that side hides cards: the scroll handler sets the
+   fade-top and fade-bottom attributes on the frame. They fade into the popup surface, never into black, and sit
+   beside the scrollbar (right: 6px), not over it. pointer-events: none keeps them from blocking clicks. */
+  .scroll-frame::before,
+  .scroll-frame::after {
+    content: '';
+    position: absolute;
+    right: 6px;
+    left: 0;
+    height: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .scroll-frame::before {
+    top: 0;
+    background: linear-gradient(var(--fade-surface, var(--popup-surface)), transparent);
+  }
+
+  .scroll-frame::after {
+    bottom: 0;
+    background: linear-gradient(transparent, var(--fade-surface, var(--popup-surface)));
+  }
+
+  .scroll-frame[data-fade-top]::before,
+  .scroll-frame[data-fade-bottom]::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-frame::before,
+    .scroll-frame::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .scroll-frame::before,
+    .scroll-frame::after {
+      display: none;
+    }
+  }
+
+  /* Thin, transparent track, neutral rounded thumb. Chrome 120 has no scrollbar-width, so the WebKit pseudo-elements
+   set the 6px size. Hover raises the thumb contrast. Forced colours use the system colour instead. */
+  .scroll-list::-webkit-scrollbar {
+    width: 6px;
+    height: 0;
+  }
+
+  .scroll-list::-webkit-scrollbar-track {
+    background: transparent;
+    border: 0;
+  }
+
+  .scroll-list::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border: 0;
+    border-radius: 3px;
+  }
+
+  .scroll-list::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+
+  .scroll-list::-webkit-scrollbar-button,
+  .scroll-list::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .scroll-list::-webkit-scrollbar-thumb {
+      background: CanvasText;
+    }
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .footer {
+    margin-top: var(--space-xs);
+    padding: var(--space-md) 0;
+  }
+
+  /* Popup states: one circular visual with its label under it. Interactive circles share the 60px size, the elevation and
+   the hover and pressed states. Passive circles (Unsupported) have no elevation and no hover. */
+  .popup-state-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Keeps the 18px gap between the onboarding progress indicator and the first popup-state-stack. */
+  .setup-progress ~ .popup-state-stack {
+    margin-top: 6px;
+  }
+
+  /* Inside popup state stacks: description sits 8px below the action label (stack gap, no extra margin).
+   The element after it (extra link) gets 4px extra to reach 12px total. */
+  .popup-state-stack .empty-description {
+    margin-top: 0;
+  }
+
+  .popup-state-stack .empty-description + * {
+    margin-top: 4px;
+  }
+
+  .popup-state-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .row.center {
+    justify-content: center;
+  }
+
+  .link.secondary {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link.secondary:hover:not(:disabled) {
+    color: var(--fg);
+  }
+
+  /* A link button with nothing to act on: same place and size, dimmed, no underline, no pointer. Same 0.45 as the
+   disabled Add button in Settings. */
+  .link:disabled {
+    opacity: 0.45;
+    text-decoration: none;
+    cursor: not-allowed;
+  }
+
+  .status-label.status-not-allowed {
+    color: var(--color-expiring);
+  }
+
+  /* ---- match pattern help popover ---- */
+
+  .help {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .help-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    /* Minimum 24px hit area for both icon sizes. The icon keeps its own size inside it. */
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: none;
+    color: var(--help-icon);
+    cursor: pointer;
+  }
+
+  .help-trigger:hover,
+  .help-trigger[aria-expanded='true'] {
+    color: var(--help-icon-hover);
+    background: var(--ghost-hover);
+  }
+
+  .help-trigger:active {
+    background: var(--ghost-pressed);
+  }
+
+  /* Section help (18px) and inline help (16px) share one trigger. */
+  .help-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  .help-icon-inline {
+    width: 16px;
+    height: 16px;
+  }
+
+  .help-popover {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    z-index: 10;
+    /* Matches SETTINGS_POPOVER_WIDTH in help-popover.tsx. */
+    width: 320px;
+    max-width: calc(100vw - 16px);
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-popover);
+    background: var(--panel);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    /* The trigger sits in the card heading, so the popover must reset the heading's bold weight. */
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--fg);
+    text-align: left;
+  }
+
+  .help-popover[hidden] {
+    display: none;
+  }
+
+  .help-popover p {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+
+  .help-examples {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .help-examples code {
+    font-family: ui-monospace, Menlo, monospace;
+    padding: 1px 4px;
+    border-radius: var(--radius-inline);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+  }
+
+  .help-popover a {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--fg);
+    text-underline-offset: 3px;
+  }
+
+  /* Help popover, shared by Settings (icon trigger) and the popup (text link). The popup shows it as a sheet anchored to
+   the popup itself: its top is 53px down, just below the logo of the header, and it grows downward by its content.
+   The popup height follows the state's content, so the sheet may cover the hint block under it, divider included. It
+   adds no height and needs no scrollbar. */
+  body.popup > #app {
+    position: relative;
+  }
+
+  .help-steps {
+    margin: var(--space-sm) 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: var(--space-xs);
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .help-label {
+    font-weight: 500;
+  }
+
+  .help-popover .help-note {
+    margin: var(--space-sm) 0 0;
+    font-size: 11px;
+    line-height: 15px;
+  }
+
+  .help-action {
+    width: 100%;
+    min-height: 28px;
+    margin-top: var(--space-sm);
+    justify-content: center;
+  }
+}

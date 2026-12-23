@@ -1,0 +1,60 @@
+@layer plugwright.components {
+  :global(.help):has(> .help-popover-sheet) {
+    position: static;
+  }
+
+  :global(.help-popover).help-popover-sheet {
+    position: absolute;
+    top: 53px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    padding: var(--space-md);
+  }
+
+  .help-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+
+  :global(.help-popover) .help-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--fg);
+  }
+
+  .help-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .help-close:hover {
+    background: var(--ghost-hover);
+    color: var(--fg);
+  }
+
+  .help-close:active {
+    background: var(--ghost-pressed);
+  }
+
+  .help-close-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
