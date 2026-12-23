@@ -1,6 +1,6 @@
 /** Narrow Chrome API surface used by the runtime helpers. Everything can be replaced in tests. */
 
-export type StorageAreaName = 'local' | 'session'
+export type StorageAreaName = 'local' | 'session' | 'sync'
 
 export interface StorageChange {
   oldValue?: unknown
@@ -22,6 +22,7 @@ export interface ChromeAdapter {
   storage: {
     local: StorageAreaLike
     session: StorageAreaLike
+    sync: StorageAreaLike
     onChanged: StorageChangedEvent
   }
   permissions?: typeof chrome.permissions
@@ -43,6 +44,11 @@ export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chr
         get: (keys) => storage?.session?.get(keys) ?? Promise.resolve({}),
         set: (items) => storage?.session?.set(items) ?? Promise.resolve(),
         remove: storage?.session?.remove ? (keys) => storage.session.remove!(keys) : undefined,
+      },
+      sync: {
+        get: (keys) => storage?.sync?.get(keys) ?? Promise.resolve({}),
+        set: (items) => storage?.sync?.set(items) ?? Promise.resolve(),
+        remove: storage?.sync?.remove ? (keys) => storage.sync.remove!(keys) : undefined,
       },
       onChanged: {
         addListener: (listener) => storage?.onChanged?.addListener(listener),

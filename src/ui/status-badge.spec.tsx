@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { InfoChip, StatusBadge } from './status-badge'
+import { InfoChip, StatusBadge } from './status-badge.tsx'
 
 describe('status badges', () => {
   it('renders a tone class, icon and text', () => {

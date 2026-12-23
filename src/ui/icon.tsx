@@ -1,4 +1,4 @@
-import { IconName, Shape, SHAPES } from './icons'
+import { IconName, Shape, SHAPES } from './icons.ts'
 
 interface IconProps {
   name: IconName

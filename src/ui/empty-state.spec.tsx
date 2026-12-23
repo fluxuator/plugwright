@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { EmptyState } from './empty-state'
+import { EmptyState } from './empty-state.tsx'
 
 describe('EmptyState', () => {
   it('renders the popup variant with badge, title, description, actions and hint', () => {

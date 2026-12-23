@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { FieldError } from './field-error'
+import { FieldError } from './field-error.tsx'
 
 describe('FieldError', () => {
   it('renders an alert line with the id and icon', () => {

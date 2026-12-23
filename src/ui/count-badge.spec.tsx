@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { CountBadge } from './count-badge'
+import { CountBadge } from './count-badge.tsx'
 
 describe('CountBadge', () => {
   it('renders the count in a neutral badge', () => {

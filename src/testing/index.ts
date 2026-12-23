@@ -1,2 +1,2 @@
-export * from './fake-chrome'
-export * from './flush-effects'
+export * from './fake-chrome.ts'
+export * from './flush-effects.ts'

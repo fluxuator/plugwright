@@ -1,8 +1,8 @@
 import { ComponentChildren } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
-import { Icon } from './icon'
-import { IconName } from './icons'
+import { Icon } from './icon.tsx'
+import { IconName } from './icons.ts'
 
 /** Each tone maps to the classes that style it. Add a tone here, not as a new component. */
 const TONE_CLASSES = {

@@ -1,6 +1,6 @@
-import { createChromeAdapter } from './chrome-adapter'
-import { asBoolean, asEnum, asStringArray, createPrefStore, isBoolean, isStringArray } from './prefs-store'
-import { fakeChrome } from '../testing/fake-chrome'
+import { createChromeAdapter } from './chrome-adapter.ts'
+import { asBoolean, asEnum, asStringArray, createPrefStore, isBoolean, isStringArray } from './prefs-store.ts'
+import { fakeChrome } from '../testing/fake-chrome.ts'
 
 describe('preference coercion helpers', () => {
   it('checks booleans and string arrays', () => {

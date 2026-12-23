@@ -1,4 +1,4 @@
-import { ChromeAdapter, defaultChromeAdapter, StorageAreaName, StorageChange } from './chrome-adapter'
+import { ChromeAdapter, defaultChromeAdapter, StorageAreaName, StorageChange } from './chrome-adapter.ts'
 
 export type PrefListener<T> = (prefs: T) => void
 

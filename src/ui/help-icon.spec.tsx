@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render } from '@testing-library/preact'
 
-import { HelpIcon } from './help-icon'
+import { HelpIcon } from './help-icon.tsx'
 
 describe('HelpIcon', () => {
   it('renders the help glyph at the lighter stroke with a size class', () => {

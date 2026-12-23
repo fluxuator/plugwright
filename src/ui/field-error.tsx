@@ -1,6 +1,6 @@
 import { ComponentChildren } from 'preact'
 
-import { Icon } from './icon'
+import { Icon } from './icon.tsx'
 
 /**
  * The validation message under a field. A plain line with an icon, never a status badge: no fill, no border, no pill.

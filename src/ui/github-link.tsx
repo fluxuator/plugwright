@@ -1,4 +1,4 @@
-import { Icon } from './icon'
+import { Icon } from './icon.tsx'
 
 /** Link to a public source repository. The label is both the tooltip and the accessible name. */
 export function GitHubLink({

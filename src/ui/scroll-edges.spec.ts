@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { syncScrollEdges } from './scroll-edges'
+import { syncScrollEdges } from './scroll-edges.ts'
 
 function setLayout(element: HTMLElement, values: { scrollTop: number; clientHeight: number; scrollHeight: number }) {
   Object.defineProperties(element, {

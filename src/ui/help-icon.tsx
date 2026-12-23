@@ -1,4 +1,4 @@
-import { Icon } from './icon'
+import { Icon } from './icon.tsx'
 
 /** Section help sits beside a section heading. Inline help sits right after a label or count badge. */
 export type HelpIconSize = 'section' | 'inline'

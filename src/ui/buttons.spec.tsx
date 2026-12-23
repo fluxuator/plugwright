@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/preact'
 
-import { ActionButton, BottomActions, PopupStateAction, StateCircle } from './buttons'
+import { ActionButton, BottomActions, PopupStateAction, StateCircle } from './buttons.tsx'
 
 describe('ActionButton and layout helpers', () => {
   it('renders the action label, icon and tone class and runs the handler', () => {

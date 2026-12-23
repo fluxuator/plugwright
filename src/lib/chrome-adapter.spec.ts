@@ -1,4 +1,4 @@
-import { createChromeAdapter, defaultChromeAdapter, resetDefaultChromeAdapter } from './chrome-adapter'
+import { createChromeAdapter, defaultChromeAdapter, resetDefaultChromeAdapter } from './chrome-adapter.ts'
 
 describe('createChromeAdapter', () => {
   it('forwards storage calls to local and session areas', async () => {
@@ -11,6 +11,7 @@ describe('createChromeAdapter', () => {
       storage: {
         local: { get, set, remove },
         session: { get, set, remove },
+        sync: { get, set, remove },
         onChanged: { addListener, removeListener },
       },
     }

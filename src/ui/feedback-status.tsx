@@ -1,7 +1,7 @@
 import { ComponentChildren } from 'preact'
 
-import { Icon } from './icon'
-import { IconName } from './icons'
+import { Icon } from './icon.tsx'
+import { IconName } from './icons.ts'
 
 /**
  * A short result line with an icon and text, so the outcome never depends on colour. Shared by the popup (copy

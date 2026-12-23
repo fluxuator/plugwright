@@ -9,6 +9,7 @@ export interface FakeChrome {
   spies: FakeApi
   local: Record<string, unknown>
   session: Record<string, unknown>
+  sync: Record<string, unknown>
   grants: string[]
   tabs: chrome.tabs.Tab[]
 }
@@ -29,6 +30,7 @@ function event() {
 interface State {
   local: Record<string, unknown>
   session: Record<string, unknown>
+  sync: Record<string, unknown>
   grants: string[]
   tabs: chrome.tabs.Tab[]
 }
@@ -36,6 +38,7 @@ interface State {
 export interface FakeChromeInit {
   local?: Record<string, unknown>
   session?: Record<string, unknown>
+  sync?: Record<string, unknown>
   grants?: string[]
   tabs?: chrome.tabs.Tab[]
   /** Returns true when `target` is fully covered by `grant`. Defaults to a basic host-pattern check. */
@@ -85,7 +88,7 @@ export function defaultPatternMatches(target: string, grant: string): boolean {
 function buildApi(state: State, matches: (target: string, grant: string) => boolean) {
   const onChanged = event()
 
-  const area = (name: 'local' | 'session') => {
+  const area = (name: 'local' | 'session' | 'sync') => {
     const data = () => state[name]
 
     return {
@@ -134,7 +137,7 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
   const covered = (origin: string): boolean => state.grants.some((grant) => grant === origin || matches(origin, grant))
 
   const api = {
-    storage: { local: area('local'), session: area('session'), onChanged },
+    storage: { local: area('local'), session: area('session'), sync: area('sync'), onChanged },
     permissions: {
       contains: vi.fn(({ origins = [] }: { origins?: string[] }) => Promise.resolve(origins.every(covered))),
       getAll: vi.fn(() => Promise.resolve({ origins: [...state.grants] })),
@@ -201,6 +204,7 @@ export function fakeChrome(init: FakeChromeInit = {}): FakeChrome {
   const state: State = {
     local: init.local ?? {},
     session: init.session ?? {},
+    sync: init.sync ?? {},
     grants: init.grants ?? [],
     tabs: init.tabs ?? [],
   }

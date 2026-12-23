@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { Footer } from './footer'
-import { GitHubLink } from './github-link'
+import { Footer } from './footer.tsx'
+import { GitHubLink } from './github-link.tsx'
 
 describe('GitHubLink', () => {
   it('opens the repository in a new tab with an accessible name', () => {

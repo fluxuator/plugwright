@@ -1,3 +1,3 @@
-import { installFlushEffects } from './flush-effects'
+import { installFlushEffects } from './flush-effects.ts'
 
 installFlushEffects()

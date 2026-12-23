@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/preact'
 
-import { ErrorStatus, SuccessStatus } from './feedback-status'
+import { ErrorStatus, SuccessStatus } from './feedback-status.tsx'
 
 describe('feedback status lines', () => {
   it('renders success with a check icon by default and supports another icon', () => {

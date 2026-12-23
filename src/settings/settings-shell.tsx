@@ -1,14 +1,15 @@
 import { ComponentChildren } from 'preact'
 
-import { GitHubLink } from '../ui/github-link'
-import { Icon } from '../ui/icon'
-import { IconName } from '../ui/icons'
+import { GitHubLink } from '../ui/github-link.tsx'
+import { Icon } from '../ui/icon.tsx'
+import { IconName } from '../ui/icons.ts'
 
 export interface SettingsHeaderProps {
   title: string
   tagline: string
   version: string
-  githubHref: string
+  /** Without it the header shows no source link. */
+  githubHref?: string | null
   logo?: ComponentChildren
   githubLabel?: string
   githubLinkClassName?: string
@@ -37,12 +38,14 @@ export function SettingsHeader({
         <span className="version" title="Installed extension version">
           v{version}
         </span>
-        <GitHubLink
-          href={githubHref}
-          label={githubLabel}
-          className={githubLinkClassName}
-          iconClassName={githubIconClassName}
-        />
+        {githubHref && (
+          <GitHubLink
+            href={githubHref}
+            label={githubLabel}
+            className={githubLinkClassName}
+            iconClassName={githubIconClassName}
+          />
+        )}
       </div>
     </header>
   )
@@ -118,7 +121,7 @@ export function SettingsFooter({ links, navLabel = 'Project links' }: { links: F
   const present = links.filter((link): link is { href: string; text: string } => link.href !== null)
 
   if (present.length === 0) {
-    return <div />
+    return null
   }
 
   return (

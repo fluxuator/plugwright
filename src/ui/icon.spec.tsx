@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { render } from '@testing-library/preact'
 
-import { Icon } from './icon'
-import { SHAPES } from './icons'
+import { Icon } from './icon.tsx'
+import { SHAPES } from './icons.ts'
 
 describe('Icon', () => {
   it('draws a decorative inline svg using the named shapes', () => {

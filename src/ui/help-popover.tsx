@@ -1,7 +1,7 @@
 import { ComponentChildren, createPortal } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 
-import { Icon } from './icon'
+import { Icon } from './icon.tsx'
 
 /** Width of the Settings popover in theme.css. Used to place it so its right edge lines up with the trigger. */
 const SETTINGS_POPOVER_WIDTH = 320

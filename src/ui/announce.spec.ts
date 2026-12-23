@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { announce, createAnnouncer } from './announce'
+import { announce, createAnnouncer } from './announce.ts'
 
 describe('screen reader announcements', () => {
   beforeEach(() => {

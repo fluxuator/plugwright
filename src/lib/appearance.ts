@@ -1,4 +1,4 @@
-import { ChromeAdapter, defaultChromeAdapter } from './chrome-adapter'
+import { ChromeAdapter, defaultChromeAdapter } from './chrome-adapter.ts'
 
 export type Theme = 'system' | 'light' | 'dark'
 export type IconTheme = 'light' | 'dark'

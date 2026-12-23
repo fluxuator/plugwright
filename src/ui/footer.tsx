@@ -1,5 +1,5 @@
-import { GitHubLink } from './github-link'
-import { Icon } from './icon'
+import { GitHubLink } from './github-link.tsx'
+import { Icon } from './icon.tsx'
 
 /** Shared privacy line, installed version and source link used by popup and panel footers. */
 export function Footer({

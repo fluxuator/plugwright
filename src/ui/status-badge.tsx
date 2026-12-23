@@ -1,7 +1,7 @@
 import { ComponentChildren } from 'preact'
 
-import { Icon } from './icon'
-import { IconName } from './icons'
+import { Icon } from './icon.tsx'
+import { IconName } from './icons.ts'
 
 export type BadgeTone = 'neutral' | 'success' | 'warning' | 'error'
 

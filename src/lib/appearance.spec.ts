@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createChromeAdapter } from './chrome-adapter'
+import { createChromeAdapter } from './chrome-adapter.ts'
 import {
   applyTheme,
   FALLBACK_ICON_THEME,
@@ -9,8 +9,8 @@ import {
   mirrorSystemTheme,
   REDUCED_MOTION_KEY,
   SYSTEM_DARK_KEY,
-} from './appearance'
-import { fakeChrome } from '../testing/fake-chrome'
+} from './appearance.ts'
+import { fakeChrome } from '../testing/fake-chrome.ts'
 
 describe('appearance helpers', () => {
   it('maps the stored theme and system flag to an icon theme', () => {

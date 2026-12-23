@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { trackInputModality } from './input-modality'
+import { trackInputModality } from './input-modality.ts'
 
 describe('trackInputModality', () => {
   it('marks pointer and keyboard input on the root and removes listeners on cleanup', () => {

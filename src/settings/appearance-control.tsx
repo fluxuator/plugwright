@@ -1,4 +1,4 @@
-import { Theme } from '../lib/appearance'
+import { Theme } from '../lib/appearance.ts'
 
 const APPEARANCE: { value: Theme; label: string }[] = [
   { value: 'system', label: 'System' },

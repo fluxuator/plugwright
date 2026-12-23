@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/preact'
 
-import { HelpPopover } from './help-popover'
+import { HelpPopover } from './help-popover.tsx'
 
 function renderPopover(props: { heading?: string; sheet?: boolean } = {}) {
   return render(
