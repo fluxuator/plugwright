@@ -57,7 +57,7 @@
     "./settings.css": "./src/settings.css"
   },
   "scripts": {
-    "styleguide": "vite docs/style-guide --config docs/style-guide/vite.config.ts --open",
+    "styleguide": "storybook dev -c docs/style-guide -p 6006",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -96,6 +96,8 @@
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "5.30.9",
+    "@storybook/addon-docs": "11.0.6",
+    "@storybook/preact-vite": "11.0.6",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/preact": "3.2.6",
@@ -121,6 +123,7 @@
     "postcss": "8.5.35",
     "preact": "11.3.0",
     "prettier": "3.10.3",
+    "storybook": "11.0.6",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vite": "8.4.4",

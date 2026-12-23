@@ -23,11 +23,15 @@ describe('preference coercion helpers', () => {
   })
 })
 
+interface Counter {
+  count: number
+}
+
 interface Prefs {
   enabled: boolean
   theme: 'system' | 'light' | 'dark'
   ids: string[]
-  nested: { count: number }
+  nested: Counter
 }
 
 const defaults: Prefs = {

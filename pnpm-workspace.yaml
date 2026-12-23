@@ -5,3 +5,7 @@ minimumReleaseAge: 10080 # 7 days
 minimumReleaseAgeExclude:
   # Owner-maintained package, exempt from the release-age wait by decision of its maintainer.
   - eslint-config-fluxuator
+
+# Install scripts that never run. The build works without them.
+allowBuilds:
+  esbuild: false

@@ -1,4 +1,4 @@
-import { ComponentChildren } from 'preact'
+import { PropsWithChildren } from '#ui/props.ts'
 
 import { AppInfo } from './app-info.ts'
 import { KofiLine } from './kofi-line.tsx'
@@ -10,12 +10,16 @@ export interface SettingsAppProps {
   version: string
   diagnostics?: () => string | Promise<string>
   diagnosticsNote?: string
-  /** The product cards, usually one or two `SettingsColumn` elements. */
-  children: ComponentChildren
 }
 
 /** The standard Settings page: header, product cards, support, privacy promise, Ko-fi and footer links. */
-export function SettingsApp({ app, version, diagnostics, diagnosticsNote, children }: SettingsAppProps) {
+export function SettingsApp({
+  app,
+  version,
+  diagnostics,
+  diagnosticsNote,
+  children,
+}: PropsWithChildren<SettingsAppProps>) {
   const { github, issues, support, website, privacy, kofi } = app.links ?? {}
 
   return (

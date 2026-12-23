@@ -5,20 +5,16 @@ export interface SegmentedOption<T extends string> {
   label: string
 }
 
-/** Generic segmented radio group for settings cards. */
-export function Segmented<T extends string>({
-  label,
-  name,
-  value,
-  options,
-  onChange,
-}: {
+interface SegmentedProps<T extends string> {
   label: string
   name: string
   value: T
   options: SegmentedOption<T>[]
   onChange: (value: T) => void
-}) {
+}
+
+/** Generic segmented radio group for settings cards. */
+export function Segmented<T extends string>({ label, name, value, options, onChange }: SegmentedProps<T>) {
   return (
     <div className="segmented" role="radiogroup" aria-label={label}>
       {options.map((option) => (
@@ -43,7 +39,12 @@ const APPEARANCE: SegmentedOption<Theme>[] = [
   { value: 'dark', label: 'Dark' },
 ]
 
+interface AppearanceControlProps {
+  current: Theme
+  onChange: (theme: Theme) => void
+}
+
 /** Appearance as a segmented radio group. Presentation and change notification only. */
-export function AppearanceControl({ current, onChange }: { current: Theme; onChange: (theme: Theme) => void }) {
+export function AppearanceControl({ current, onChange }: AppearanceControlProps) {
   return <Segmented label="Appearance" name="appearance" value={current} options={APPEARANCE} onChange={onChange} />
 }

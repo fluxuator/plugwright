@@ -5,7 +5,12 @@ import { fireEvent, render, screen } from '@testing-library/preact'
 
 import { HelpPopover } from './help-popover.tsx'
 
-function renderPopover(props: { heading?: string; sheet?: boolean } = {}) {
+interface PopoverOptions {
+  heading?: string
+  sheet?: boolean
+}
+
+function renderPopover(props: PopoverOptions = {}) {
   return render(
     <HelpPopover
       id="sample-help"

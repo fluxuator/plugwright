@@ -1,5 +1,9 @@
 import { Mock } from 'vitest'
 
+interface OriginsQuery {
+  origins?: string[]
+}
+
 interface State {
   local: Record<string, unknown>
   session: Record<string, unknown>
@@ -157,7 +161,7 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
       onChanged,
     },
     permissions: {
-      contains: vi.fn(({ origins = [] }: { origins?: string[] }) => Promise.resolve(origins.every(covered))),
+      contains: vi.fn(({ origins = [] }: OriginsQuery) => Promise.resolve(origins.every(covered))),
       getAll: vi.fn(() => Promise.resolve({ origins: [...state.grants] })),
       request: resolves(true),
       remove: resolves(true),

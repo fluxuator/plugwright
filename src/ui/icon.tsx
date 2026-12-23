@@ -30,7 +30,11 @@ export function Icon({ name, className = 'icon', strokeWidth = 2 }: IconProps) {
   )
 }
 
-function ShapeNode({ shape }: { shape: Shape }) {
+interface ShapeNodeProps {
+  shape: Shape
+}
+
+function ShapeNode({ shape }: ShapeNodeProps) {
   switch (shape.tag) {
     case 'path':
       return <path {...shape.attrs} />

@@ -8,17 +8,7 @@ export type EmptyVariant = 'popup' | 'panel'
 /** Shared empty state: one icon, a heading, a description and optional actions, centred. Popup and panel use it. */
 export type EmptyTone = 'neutral' | 'active' | 'paused' | 'attention' | 'inactive'
 
-export function EmptyState({
-  icon,
-  tone = 'neutral',
-  title,
-  description,
-  lead,
-  actions,
-  hint,
-  variant = 'popup',
-  visual,
-}: {
+interface EmptyStateProps {
   icon: IconName
   tone?: EmptyTone
   title: string
@@ -32,7 +22,19 @@ export function EmptyState({
   variant?: EmptyVariant
   /** Panel only: a ready visual, such as an animated or branded mark, instead of the icon in a circle. */
   visual?: ComponentChildren
-}) {
+}
+
+export function EmptyState({
+  icon,
+  tone = 'neutral',
+  title,
+  description,
+  lead,
+  actions,
+  hint,
+  variant = 'popup',
+  visual,
+}: EmptyStateProps) {
   const content = (
     <>
       <p className="empty-title">{title}</p>

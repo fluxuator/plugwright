@@ -18,13 +18,15 @@ export interface StorageChangedEvent {
   removeListener: (listener: (changes: Record<string, StorageChange>, area: string) => void) => void
 }
 
+export interface ChromeStorage {
+  local: StorageAreaLike
+  session: StorageAreaLike
+  sync: StorageAreaLike
+  onChanged: StorageChangedEvent
+}
+
 export interface ChromeAdapter {
-  storage: {
-    local: StorageAreaLike
-    session: StorageAreaLike
-    sync: StorageAreaLike
-    onChanged: StorageChangedEvent
-  }
+  storage: ChromeStorage
   permissions?: typeof chrome.permissions
   runtime?: typeof chrome.runtime
 }

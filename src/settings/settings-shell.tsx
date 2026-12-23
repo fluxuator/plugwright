@@ -3,6 +3,7 @@ import { ComponentChildren } from 'preact'
 import { GitHubLink } from '#ui/github-link.tsx'
 import { Icon } from '#ui/icon.tsx'
 import { IconName } from '#ui/icons.ts'
+import { PropsWithChildren } from '#ui/props.ts'
 
 export interface SettingsHeaderProps {
   title: string
@@ -51,25 +52,21 @@ export function SettingsHeader({
   )
 }
 
-export function SettingsPage({ children }: { children: ComponentChildren }) {
+export function SettingsPage({ children }: PropsWithChildren) {
   return <main className="settings">{children}</main>
 }
 
-export function SettingsColumn({ children }: { children: ComponentChildren }) {
+export function SettingsColumn({ children }: PropsWithChildren) {
   return <div className="column">{children}</div>
 }
 
-export function SettingsCard({
-  title,
-  icon,
-  iconTone = 'muted',
-  children,
-}: {
+interface SettingsCardProps {
   title: string
   icon?: IconName
   iconTone?: 'muted' | 'active' | 'inspect' | 'privacy'
-  children: ComponentChildren
-}) {
+}
+
+export function SettingsCard({ title, icon, iconTone = 'muted', children }: PropsWithChildren<SettingsCardProps>) {
   return (
     <section className="card">
       <div className="card-title">
@@ -81,17 +78,14 @@ export function SettingsCard({
   )
 }
 
-export function TrustBlock({
-  title,
-  text,
-  checks,
-  icon = 'shieldCheck',
-}: {
+interface TrustBlockProps {
   title: string
   text: string
   checks: string[]
   icon?: IconName
-}) {
+}
+
+export function TrustBlock({ title, text, checks, icon = 'shieldCheck' }: TrustBlockProps) {
   return (
     <section className="trust">
       <div className="trust-heading">
@@ -116,9 +110,18 @@ export interface FooterLink {
   text: string
 }
 
+interface PresentLink extends FooterLink {
+  href: string
+}
+
+interface SettingsFooterProps {
+  links: FooterLink[]
+  navLabel?: string
+}
+
 /** Footer links are listed only when their real destination is configured. */
-export function SettingsFooter({ links, navLabel = 'Project links' }: { links: FooterLink[]; navLabel?: string }) {
-  const present = links.filter((link): link is { href: string; text: string } => link.href !== null)
+export function SettingsFooter({ links, navLabel = 'Project links' }: SettingsFooterProps) {
+  const present = links.filter((link): link is PresentLink => link.href !== null)
 
   if (present.length === 0) {
     return null

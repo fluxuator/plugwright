@@ -2,6 +2,7 @@ import { ComponentChildren, createPortal } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { Icon } from './icon.tsx'
+import { PropsWithChildren } from './props.ts'
 
 /** Width of the Settings popover in theme.css. Used to place it so its right edge lines up with the trigger. */
 const SETTINGS_POPOVER_WIDTH = 320
@@ -26,7 +27,6 @@ export interface HelpPopoverProps {
   heading?: string
   /** Fills the popup width and sits at its top (popup). Without it the popover opens below its trigger (Settings). */
   sheet?: boolean
-  children: ComponentChildren
 }
 
 /**
@@ -42,7 +42,7 @@ export function HelpPopover({
   heading,
   sheet = false,
   children,
-}: HelpPopoverProps) {
+}: PropsWithChildren<HelpPopoverProps>) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)

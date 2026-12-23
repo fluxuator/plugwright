@@ -19,4 +19,18 @@ export default [
     ignores: ['src/ui/icons.ts'],
     rules: { 'fluxuator/expand-objects': 'warn' },
   },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      // The list replaces the one of the shared config, so it repeats its WithStatement
+      'no-restricted-syntax': [
+        'warn',
+        'WithStatement',
+        {
+          selector: 'TSTypeAnnotation > TSTypeLiteral',
+          message: 'Name this object type: move it to an interface.',
+        },
+      ],
+    },
+  },
 ]

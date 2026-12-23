@@ -1,17 +1,14 @@
 import { ComponentChildren, Ref } from 'preact'
 
-/** Compact on/off switch. The label is announced to assistive technology. */
-export function Toggle({
-  label,
-  checked,
-  onChange,
-  inputRef,
-}: {
+interface ToggleProps {
   label: string
   checked: boolean
   onChange: (value: boolean) => void
   inputRef?: Ref<HTMLInputElement>
-}) {
+}
+
+/** Compact on/off switch. The label is announced to assistive technology. */
+export function Toggle({ label, checked, onChange, inputRef }: ToggleProps) {
   return (
     <label className="switch">
       <input
@@ -26,16 +23,14 @@ export function Toggle({
   )
 }
 
-/** One preference row: title and hint on the left, the control on the right. */
-export function PrefItem({
-  title,
-  hint,
-  control,
-}: {
+interface PrefItemProps {
   title: ComponentChildren
   hint: string
   control: ComponentChildren
-}) {
+}
+
+/** One preference row: title and hint on the left, the control on the right. */
+export function PrefItem({ title, hint, control }: PrefItemProps) {
   return (
     <div className="pref-item">
       <div>
@@ -52,6 +47,15 @@ export interface SelectOption<T extends string | number | null> {
   label: string
 }
 
+interface SelectFieldProps<T extends string | number | null> {
+  label: string
+  options: SelectOption<T>[]
+  value: T
+  disabled?: boolean
+  wide?: boolean
+  onChange: (value: T) => void
+}
+
 /** Rounded select with the chevron from theme CSS. The value is matched as text, since option values are strings. */
 export function SelectField<T extends string | number | null>({
   label,
@@ -60,14 +64,7 @@ export function SelectField<T extends string | number | null>({
   disabled = false,
   wide = false,
   onChange,
-}: {
-  label: string
-  options: SelectOption<T>[]
-  value: T
-  disabled?: boolean
-  wide?: boolean
-  onChange: (value: T) => void
-}) {
+}: SelectFieldProps<T>) {
   return (
     <span className="select-wrap">
       <select

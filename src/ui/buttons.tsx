@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
+import { PropsWithChildren } from './props.ts'
 
 /** Each tone maps to the classes that style it. Add a tone here, not as a new component. */
 const TONE_CLASSES = {
@@ -15,18 +16,15 @@ const TONE_CLASSES = {
 
 export type ActionTone = keyof typeof TONE_CLASSES
 
-/** The one popup action button: an icon, a label and a tone. Every state builds its actions from this. */
-export function ActionButton({
-  tone,
-  icon,
-  label,
-  onClick,
-}: {
+interface ActionButtonProps {
   tone: ActionTone
   icon: IconName
   label: string
   onClick: () => void
-}) {
+}
+
+/** The one popup action button: an icon, a label and a tone. Every state builds its actions from this. */
+export function ActionButton({ tone, icon, label, onClick }: ActionButtonProps) {
   return (
     <button type="button" className={`button ${TONE_CLASSES[tone]}`} onClick={onClick}>
       <Icon name={icon} className="button-icon" />
@@ -39,15 +37,19 @@ export function ActionButton({
  * The shared bottom action area of the popup: the primary action a state needs (and at most one secondary action),
  * directly above the footer. Buttons fill the width. It sits outside any scrolling content and has no fixed height.
  */
-export function BottomActions({ children }: { children: ComponentChildren }) {
+export function BottomActions({ children }: PropsWithChildren) {
   return <div className="popup-actions">{children}</div>
+}
+
+interface StateCircleProps {
+  passive?: boolean
 }
 
 /**
  * A circular popup state visual: an illustration or an icon in one circle. Interactive states are buttons around it. Passive
  * states (Unsupported, Not allowed, Reload) use the same circle without elevation or hover.
  */
-export function StateCircle({ children, passive = false }: { children: ComponentChildren; passive?: boolean }) {
+export function StateCircle({ children, passive = false }: PropsWithChildren<StateCircleProps>) {
   return <span className={`popup-state-circle${passive ? ' popup-state-passive' : ''}`}>{children}</span>
 }
 
@@ -99,19 +101,7 @@ function showsFocusRing(element: HTMLElement): boolean {
   }
 }
 
-export function PopupStateAction({
-  visual,
-  label,
-  description,
-  actionLabel,
-  overlay,
-  swapLabel = false,
-  passive = false,
-  adaptive = false,
-  compact = false,
-  reserveLabel,
-  onClick,
-}: {
+interface PopupStateActionProps {
   visual: ComponentChildren
   label: string
   /** Optional second line. Only used by passive informational states (Unsupported page). */
@@ -139,7 +129,21 @@ export function PopupStateAction({
   /** The other wording the label takes (Pause or Resume). The compact layout reserves room for the longer of the two, so the visual stays put when the label changes. */
   reserveLabel?: string
   onClick?: () => void
-}) {
+}
+
+export function PopupStateAction({
+  visual,
+  label,
+  description,
+  actionLabel,
+  overlay,
+  swapLabel = false,
+  passive = false,
+  adaptive = false,
+  compact = false,
+  reserveLabel,
+  onClick,
+}: PopupStateActionProps) {
   // Hover and keyboard focus show the action. A mouse click leaves focus on the button without a ring, and that
   // alone must not keep the action on show after the pointer leaves.
   const [hovered, setHovered] = useState(false)

@@ -116,7 +116,8 @@ without its link or text is not shown.
 
 ## Style guide
 
-`pnpm styleguide` (after `pnpm install`) opens a page from `docs/style-guide/` with every component, icon and color, in the light and dark themes.
+`pnpm styleguide` (after `pnpm install`) starts Storybook from `docs/style-guide/` on port 6006: every component with its
+parameters, documentation and a theme switch.
 
 ## Exports
 
