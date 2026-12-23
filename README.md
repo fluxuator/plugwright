@@ -104,6 +104,10 @@ function ProductCards() {
 The header, support card, privacy block, Ko-fi button and footer come from the package. A widget
 without its link or text is not shown.
 
+## Style guide
+
+`pnpm demo` opens a page with every component, icon and color, in the light and dark themes.
+
 ## Exports
 
 | Path                          | Content                                                     |
