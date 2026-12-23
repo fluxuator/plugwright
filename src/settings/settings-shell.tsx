@@ -37,7 +37,12 @@ export function SettingsHeader({
         <span className="version" title="Installed extension version">
           v{version}
         </span>
-        <GitHubLink href={githubHref} label={githubLabel} className={githubLinkClassName} iconClassName={githubIconClassName} />
+        <GitHubLink
+          href={githubHref}
+          label={githubLabel}
+          className={githubLinkClassName}
+          iconClassName={githubIconClassName}
+        />
       </div>
     </header>
   )

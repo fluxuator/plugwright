@@ -94,7 +94,7 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
           return Promise.resolve({ ...data() })
         }
         if (typeof keys === 'object' && !Array.isArray(keys)) {
-          const defaults = keys as Record<string, unknown>
+          const defaults = keys
 
           return Promise.resolve(
             Object.fromEntries(
@@ -131,8 +131,7 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
     }
   }
 
-  const covered = (origin: string): boolean =>
-    state.grants.some((grant) => grant === origin || matches(origin, grant))
+  const covered = (origin: string): boolean => state.grants.some((grant) => grant === origin || matches(origin, grant))
 
   const api = {
     storage: { local: area('local'), session: area('session'), onChanged },

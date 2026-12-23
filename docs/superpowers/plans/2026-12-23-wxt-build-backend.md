@@ -36,10 +36,12 @@ Each line above gets its test in the owning task (Tasks 3 and 4).
 No product change. Output is a diff report.
 
 **Files:**
+
 - Create: `$TMPDIR/wxt-spike/` (copy of JWT-Radar, not the real checkout)
 - Create: `docs/superpowers/plans/spike-report-wxt.md` (in plugwright)
 
 **Interfaces:**
+
 - Consumes: JWT-Radar `vite.config.ts`, `public/manifest.json`, `src/**` entry paths.
 - Produces: `spike-report-wxt.md` listing, for each question below, yes/no and evidence.
 
@@ -77,11 +79,13 @@ Write `docs/superpowers/plans/spike-report-wxt.md` answering the four "Open, to 
 Blocked until the user approves the Task 1 report.
 
 **Files:**
+
 - Create: `src/build/wxt-backend.ts`
 - Create: `src/build/wxt-backend.spec.ts`
 - Modify: `package.json` (add `wxt` exact dependency)
 
 **Interfaces:**
+
 - Consumes: spike report decisions (srcDir, entrypointsDir, manifest source).
 - Produces: `runBuild(options: BuildOptions): Promise<void>`, `runDev(options: BuildOptions): Promise<void>`, `runZip(options: BuildOptions): Promise<void>`, where `BuildOptions = { root: string; dev: boolean }`.
 
@@ -100,10 +104,12 @@ Test asserts: `toWxtConfig({ root: '/x', dev: false })` returns `{ root: '/x', s
 ### Task 3: CLI commands and error cases
 
 **Files:**
+
 - Modify: `src/cli.ts`
 - Test: `src/cli.spec.ts`
 
 **Interfaces:**
+
 - Consumes: `runBuild`, `runDev`, `runZip` from Task 2.
 - Produces: bin commands `plugwright build`, `plugwright build --dev`, `plugwright dev`, `plugwright zip`.
 
@@ -116,10 +122,12 @@ Test asserts: `toWxtConfig({ root: '/x', dev: false })` returns `{ root: '/x', s
 ### Task 4: Version override and license copy as hooks
 
 **Files:**
+
 - Modify: `src/build/wxt-backend.ts`
 - Test: `src/build/version.spec.ts`
 
 **Interfaces:**
+
 - Consumes: existing `versionOverride` logic (`EXTENSION_VERSION`, `DEV_BUILD`, `.dev-build-number`).
 - Produces: `applyVersion(manifest, env, root): manifest` and `copyLicense(outDir, root): void`, called from WXT hooks.
 
@@ -134,6 +142,7 @@ Test asserts: `toWxtConfig({ root: '/x', dev: false })` returns `{ root: '/x', s
 Blocked until the user approves a diff of the real JWT-Radar build output against the baseline.
 
 **Files (in JWT-Radar, only after approval):**
+
 - Modify: `package.json` scripts: `"build": "plugwright build"`, `"build:dev": "plugwright build --dev"`, `"dev": "plugwright dev"`, `"package"` unchanged in name.
 - Modify: `vite.config.ts` (remove or replace with WXT config as the spike decides).
 

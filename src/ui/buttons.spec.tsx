@@ -6,9 +6,7 @@ import { ActionButton, BottomActions, PopupStateAction, StateCircle } from './bu
 describe('ActionButton and layout helpers', () => {
   it('renders the action label, icon and tone class and runs the handler', () => {
     const onClick = vi.fn()
-    const { container } = render(
-      <ActionButton tone="reload" icon="refresh" label="Reload page" onClick={onClick} />
-    )
+    const { container } = render(<ActionButton tone="reload" icon="refresh" label="Reload page" onClick={onClick} />)
 
     const button = screen.getByRole('button', { name: 'Reload page' })
 

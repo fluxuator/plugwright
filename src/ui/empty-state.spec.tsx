@@ -47,9 +47,7 @@ describe('EmptyState', () => {
 
     expect(container.querySelector('.empty-visual.is-custom')).toBeInTheDocument()
 
-    rerender(
-      <EmptyState variant="panel" icon="radar" tone="paused" title="Paused" description="Resume to scan" />
-    )
+    rerender(<EmptyState variant="panel" icon="radar" tone="paused" title="Paused" description="Resume to scan" />)
     expect(container.querySelector('.empty-visual-paused')).toBeInTheDocument()
     expect(container.querySelector('.is-custom')).toBeNull()
   })

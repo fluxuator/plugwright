@@ -20,12 +20,7 @@ describe('GitHubLink', () => {
 describe('Footer', () => {
   it('shows the product-provided privacy text, version and source link', () => {
     render(
-      <Footer
-        version="1.2.3"
-        githubHref="https://example.test/repo"
-        privacyText="Stays local"
-        githubLabel="Source"
-      />
+      <Footer version="1.2.3" githubHref="https://example.test/repo" privacyText="Stays local" githubLabel="Source" />
     )
 
     expect(screen.getByText('Stays local')).toBeInTheDocument()

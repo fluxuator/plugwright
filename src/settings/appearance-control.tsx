@@ -7,13 +7,7 @@ const APPEARANCE: { value: Theme; label: string }[] = [
 ]
 
 /** Appearance as a segmented radio group. Presentation and change notification only. */
-export function AppearanceControl({
-  current,
-  onChange,
-}: {
-  current: Theme
-  onChange: (theme: Theme) => void
-}) {
+export function AppearanceControl({ current, onChange }: { current: Theme; onChange: (theme: Theme) => void }) {
   return (
     <div className="segmented" role="radiogroup" aria-label="Appearance">
       {APPEARANCE.map((option) => (

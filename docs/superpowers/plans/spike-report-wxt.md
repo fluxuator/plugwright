@@ -5,6 +5,7 @@ Entry shims live in spike/entries/ (outside src/), so src/ entry files are uncha
 Manifest source: public/manifest.json, minus background, passed as config.manifest.
 
 Answers:
+
 1. srcDir '.' + entrypointsDir shims: yes. wxt build succeeds with the shims.
 2. Manifest from public/manifest.json: yes, with config.manifest. Diff vs baseline dist/manifest.json:
    only key order differs, plus version "1.13.7" vs baseline "1.13.7.6" (versionOverride plugin adds the

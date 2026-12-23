@@ -8,14 +8,14 @@ export interface StorageChange {
 }
 
 export interface StorageAreaLike {
-  get(keys?: string | string[] | Record<string, unknown> | null): Promise<Record<string, unknown>>
-  set(items: Record<string, unknown>): Promise<void>
-  remove?(keys: string | string[]): Promise<void>
+  get: (keys?: string | string[] | Record<string, unknown> | null) => Promise<Record<string, unknown>>
+  set: (items: Record<string, unknown>) => Promise<void>
+  remove?: (keys: string | string[]) => Promise<void>
 }
 
 export interface StorageChangedEvent {
-  addListener(listener: (changes: Record<string, StorageChange>, area: string) => void): void
-  removeListener(listener: (changes: Record<string, StorageChange>, area: string) => void): void
+  addListener: (listener: (changes: Record<string, StorageChange>, area: string) => void) => void
+  removeListener: (listener: (changes: Record<string, StorageChange>, area: string) => void) => void
 }
 
 export interface ChromeAdapter {
@@ -29,7 +29,7 @@ export interface ChromeAdapter {
 }
 
 /** Builds the runtime adapter from a Chrome-like object. Defaults to the global `chrome` on first use. */
-export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chrome as unknown as ChromeAdapter): ChromeAdapter {
+export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chrome): ChromeAdapter {
   const storage = api.storage
 
   return {
@@ -37,12 +37,12 @@ export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chr
       local: {
         get: (keys) => storage?.local?.get(keys) ?? Promise.resolve({}),
         set: (items) => storage?.local?.set(items) ?? Promise.resolve(),
-        remove: storage?.local?.remove ? (keys) => storage.local!.remove!(keys) : undefined,
+        remove: storage?.local?.remove ? (keys) => storage.local.remove!(keys) : undefined,
       },
       session: {
         get: (keys) => storage?.session?.get(keys) ?? Promise.resolve({}),
         set: (items) => storage?.session?.set(items) ?? Promise.resolve(),
-        remove: storage?.session?.remove ? (keys) => storage.session!.remove!(keys) : undefined,
+        remove: storage?.session?.remove ? (keys) => storage.session.remove!(keys) : undefined,
       },
       onChanged: {
         addListener: (listener) => storage?.onChanged?.addListener(listener),

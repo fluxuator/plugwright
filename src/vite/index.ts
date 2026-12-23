@@ -49,7 +49,11 @@ export function versionOverride(options: VersionOverrideOptions = {}): Plugin {
     apply: 'build',
     closeBundle() {
       const requested = env.EXTENSION_VERSION
-      const version = requested ?? (env.DEV_BUILD === '1' ? nextDevVersion({ root, manifestPath: relative(root, manifestPath), counterFile: options.counterFile }) : undefined)
+      const version =
+        requested ??
+        (env.DEV_BUILD === '1'
+          ? nextDevVersion({ root, manifestPath: relative(root, manifestPath), counterFile: options.counterFile })
+          : undefined)
 
       if (!version) {
         return
@@ -139,11 +143,16 @@ export function chromeExtensionConfig(options: ExtensionBuildOptions): UserConfi
   const licenses: Plugin[] =
     options.licensePath === false
       ? []
-      : [copyLicense({ root, outDir: options.outDir ?? 'dist', licensePath: options.licensePath, fileName: options.licenseFileName })]
+      : [
+          copyLicense({
+            root,
+            outDir: options.outDir ?? 'dist',
+            licensePath: options.licensePath,
+            fileName: options.licenseFileName,
+          }),
+        ]
 
-  const entries = Object.fromEntries(
-    Object.entries(options.entries).map(([name, path]) => [name, resolve(root, path)])
-  )
+  const entries = Object.fromEntries(Object.entries(options.entries).map(([name, path]) => [name, resolve(root, path)]))
   const extra = options.vite ?? {}
   const extraBuild = extra.build ?? {}
 

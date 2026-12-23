@@ -14,7 +14,7 @@ describe('createChromeAdapter', () => {
         onChanged: { addListener, removeListener },
       },
     }
-    const adapter = createChromeAdapter(api as never)
+    const adapter = createChromeAdapter(api)
 
     await expect(adapter.storage.local.get('key')).resolves.toEqual({ key: 'key' })
     await adapter.storage.local.set({ key: 1 })
@@ -34,7 +34,7 @@ describe('createChromeAdapter', () => {
   })
 
   it('falls back cleanly when optional storage methods or globals are missing', async () => {
-    const adapter = createChromeAdapter({} as never)
+    const adapter = createChromeAdapter({})
 
     await expect(adapter.storage.local.get(null)).resolves.toEqual({})
     await expect(adapter.storage.session.set({ key: 1 })).resolves.toBeUndefined()
@@ -47,7 +47,7 @@ describe('createChromeAdapter', () => {
     const fake = { storage: { local: { get: vi.fn() }, session: {}, onChanged: {} } } as unknown as typeof chrome
 
     globalThis.chrome = fake
-    expect(defaultChromeAdapter().storage.local.get).not.toBe(createChromeAdapter({} as never).storage.local.get)
+    expect(defaultChromeAdapter().storage.local.get).not.toBe(createChromeAdapter({}).storage.local.get)
     expect(() => resetDefaultChromeAdapter()).not.toThrow()
     globalThis.chrome = original
   })
