@@ -1,5 +1,5 @@
 import a11yConfig from 'eslint-config-fluxuator/a11y'
-import { allSupportedFiles } from 'eslint-config-fluxuator/config'
+import { allSupportedFiles, onlyTypeScriptFiles } from 'eslint-config-fluxuator/config'
 import reactConfig from 'eslint-config-fluxuator/react'
 import reactTypedConfig from 'eslint-config-fluxuator/react/typed'
 import reactTestingLibraryConfig from 'eslint-config-fluxuator/react-testing-library'
@@ -13,13 +13,12 @@ export default [
   ...vitestConfig,
   {
     files: allSupportedFiles,
-    ignores: ['src/ui/icons.ts'],
     rules: {
       'fluxuator/expand-objects': 'warn',
     },
   },
   {
-    files: ['**/*.{ts,tsx}'],
+    files: [onlyTypeScriptFiles],
     rules: {
       'func-style': ['warn', 'expression', { allowArrowFunctions: true }],
       'prefer-arrow-callback': 'warn',

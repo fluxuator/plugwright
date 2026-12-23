@@ -2,9 +2,9 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 
 import { Footer } from '#ui/footer.tsx'
 import { Icon } from '#ui/icon.tsx'
-import { IconName, SHAPES } from '#ui/icons.ts'
+import { IconName, ICONS } from '#ui/icons.ts'
 
-const ICONS = Object.keys(SHAPES) as IconName[]
+const NAMES = Object.keys(ICONS) as IconName[]
 const COLORS = [
   '--bg',
   '--panel',
@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>
 export const Icons: Story = {
   render: () => (
     <ul className="guide-grid">
-      {ICONS.map((name) => (
+      {NAMES.map((name) => (
         <li key={name}>
           <Icon name={name} />
           {name}

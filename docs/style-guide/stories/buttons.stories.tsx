@@ -2,7 +2,7 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 import { fn } from 'storybook/test'
 
 import { ActionButton, BottomActions } from '#ui/buttons.tsx'
-import { SHAPES } from '#ui/icons.ts'
+import { ICONS } from '#ui/icons.ts'
 
 const meta = {
   title: 'Components/ActionButton',
@@ -22,7 +22,7 @@ const meta = {
     },
     icon: {
       control: 'select',
-      options: Object.keys(SHAPES),
+      options: Object.keys(ICONS),
       description: 'Icon before the label',
     },
     label: {

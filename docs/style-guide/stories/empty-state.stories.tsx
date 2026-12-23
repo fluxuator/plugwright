@@ -2,7 +2,7 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 
 import { ActionButton } from '#ui/buttons.tsx'
 import { EmptyState } from '#ui/empty-state.tsx'
-import { SHAPES } from '#ui/icons.ts'
+import { ICONS } from '#ui/icons.ts'
 
 const meta = {
   title: 'Components/EmptyState',
@@ -17,7 +17,7 @@ const meta = {
   argTypes: {
     icon: {
       control: 'select',
-      options: Object.keys(SHAPES),
+      options: Object.keys(ICONS),
       description: 'Icon above the title',
     },
     tone: {

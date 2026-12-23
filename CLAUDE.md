@@ -9,5 +9,6 @@
 - Style a component in a `.module.scss` next to it. Put a pattern that is used twice in `src/styles/_mixins.scss`.
 - Join class names with `cn`: `import cn from 'clsx'`.
 - Write functions as arrow functions, not `function` declarations.
+- Each icon is one file in `src/assets/icons`, registered in `src/ui/icons.ts`.
 - After a change run `pnpm lint --fix`, `pnpm format:fix`, `pnpm check-types` and `pnpm test`.
 - Look at UI changes with `pnpm styleguide`, in both themes.
