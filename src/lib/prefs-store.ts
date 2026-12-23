@@ -29,41 +29,51 @@ export function asBoolean(value: unknown, fallback: boolean): boolean {
   return typeof value === 'boolean' ? value : fallback
 }
 
-export function asEnum<const T extends readonly string[]>(
-  value: unknown,
-  options: T,
-  fallback: T[number]
-): T[number] {
-  return typeof value === 'string' && options.includes(value) ? (value as T[number]) : fallback
+export function asEnum<const T extends readonly string[]>(value: unknown, options: T, fallback: T[number]): T[number] {
+  return typeof value === 'string' && options.includes(value) ? value : fallback
 }
 
 export function asStringArray(value: unknown, fallback: string[] = []): string[] {
   return isStringArray(value) ? value : fallback
 }
 
-function coerceByDefault<T extends object>(defaults: T, stored: Record<string, unknown>): T {
-  const out: Record<string, unknown> = {}
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
 
-  for (const [key, fallback] of Object.entries(defaults as Record<string, unknown>)) {
-    const value = stored[key]
+/** The first default item sets the item type. An empty default array holds strings; use `parse` for other types. */
+function coerceArray(fallback: unknown[], value: unknown): unknown[] {
+  const itemType = fallback.length > 0 ? typeof fallback[0] : 'string'
 
-    if (Array.isArray(fallback)) {
-      out[key] = isStringArray(value) ? value : [...fallback]
-    } else if (typeof value === typeof fallback) {
-      out[key] = value
-    } else if (fallback !== null && typeof fallback === 'object') {
-      out[key] =
-        value !== null && typeof value === 'object' && !Array.isArray(value)
-          ? value
-          : fallback !== null && typeof fallback === 'object' && !Array.isArray(fallback)
-            ? { ...(fallback as Record<string, unknown>) }
-            : fallback
-    } else {
-      out[key] = fallback
-    }
+  return Array.isArray(value) && value.every((item) => typeof item === itemType) ? (value as unknown[]) : [...fallback]
+}
+
+function coerceValue(fallback: unknown, value: unknown): unknown {
+  if (Array.isArray(fallback)) {
+    return coerceArray(fallback, value)
   }
 
-  return out as T
+  if (isRecord(fallback)) {
+    // Unknown nested keys stay, so maps with an empty default and data of newer versions survive a read.
+    return isRecord(value) ? { ...value, ...coerceRecord(fallback, value) } : { ...fallback }
+  }
+
+  // A null default says nothing about the real type, so any stored value is kept.
+  if (fallback === null) {
+    return value ?? null
+  }
+
+  return typeof value === typeof fallback ? value : fallback
+}
+
+function coerceRecord(defaults: Record<string, unknown>, stored: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(defaults).map(([key, fallback]) => [key, coerceValue(fallback, stored[key])])
+  )
+}
+
+function coerceByDefault<T extends object>(defaults: T, stored: Record<string, unknown>): T {
+  return coerceRecord(defaults as Record<string, unknown>, stored) as T
 }
 
 /**
@@ -89,7 +99,7 @@ export function createPrefStore<T extends object>({
     defaults,
     get,
     async set(patch: Partial<T>) {
-      await storage().set(patch as Record<string, unknown>)
+      await storage().set(patch)
     },
     subscribe(listener) {
       const keys = new Set(Object.keys(defaults))

@@ -36,7 +36,7 @@ describe('createPrefStore', () => {
     const fake = fakeChrome({ local: { enabled: 'yes', theme: 'dark', ids: [1], nested: null } })
     const store = createPrefStore<Prefs>({
       defaults,
-      adapter: createChromeAdapter(fake.chrome as never),
+      adapter: createChromeAdapter(fake.chrome),
     })
 
     await expect(store.get()).resolves.toEqual({
@@ -47,12 +47,26 @@ describe('createPrefStore', () => {
     })
   })
 
+  it('keeps typed arrays, nullable values and unknown nested keys, and fills missing nested keys', async () => {
+    const stored = { sizes: [4, 8], limit: 30, nested: { count: 'bad', extra: true } }
+    const store = createPrefStore({
+      defaults: { sizes: [1], limit: null as number | null, nested: { count: 1, label: 'a' } },
+      adapter: createChromeAdapter(fakeChrome({ local: stored }).chrome),
+    })
+
+    await expect(store.get()).resolves.toEqual({
+      sizes: [4, 8],
+      limit: 30,
+      nested: { count: 1, label: 'a', extra: true },
+    })
+  })
+
   it('uses a custom parser when given and writes patches through storage', async () => {
     const fake = fakeChrome({ local: { custom: 2 } })
     const store = createPrefStore<{ custom: number }>({
       defaults: { custom: 1 },
       parse: (stored) => ({ custom: typeof stored.custom === 'number' ? stored.custom : 0 }),
-      adapter: createChromeAdapter(fake.chrome as never),
+      adapter: createChromeAdapter(fake.chrome),
     })
 
     await expect(store.get()).resolves.toEqual({ custom: 2 })
@@ -65,7 +79,7 @@ describe('createPrefStore', () => {
     const fake = fakeChrome({ local: { enabled: false, theme: 'light' } })
     const store = createPrefStore<Prefs>({
       defaults,
-      adapter: createChromeAdapter(fake.chrome as never),
+      adapter: createChromeAdapter(fake.chrome),
     })
     const listener = vi.fn()
 
