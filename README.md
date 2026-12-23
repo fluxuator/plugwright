@@ -17,7 +17,7 @@ pnpm add preact
 `plugwright.config.ts`:
 
 ```ts
-import { defineExtension } from '@fluxuator/plugwright/wxt'
+import { defineExtension } from '@fluxuator/plugwright/bundler'
 
 export default defineExtension({
   manifest: { name: 'My extension', version: '1.0.0', permissions: ['storage'] },
@@ -26,7 +26,7 @@ export default defineExtension({
 
 Entrypoints live in `src/entrypoints/`: `background.ts`, `popup/index.html`, `options/index.html` and so on. They follow
 the [WXT entrypoint rules](https://wxt.dev/guide/essentials/entrypoints.html). The manifest entries come from these files.
-Pass any other WXT option in `wxt`.
+Pass any other WXT option in `bundler`.
 
 ## Commands
 
@@ -43,6 +43,8 @@ Pass any other WXT option in `wxt`.
 adds a build number.
 
 ## Settings page
+
+`src/entrypoints/options/index.html` needs `<div id="app"></div>` and a module script:
 
 ```tsx
 import '@fluxuator/plugwright/theme.css'
@@ -69,17 +71,44 @@ mountSettings({
 })
 ```
 
-You write `ProductCards`. The header, support card, privacy block, Ko-fi button and footer come from the package. A widget
-without its link or text is not shown. [`examples/basic`](examples/basic) is a complete extension.
+You write `ProductCards`, for example:
+
+```tsx
+import { createPrefStore } from '@fluxuator/plugwright/lib'
+import { PrefItem, SettingsCard, SettingsColumn, Toggle, usePrefs } from '@fluxuator/plugwright/settings'
+
+const store = createPrefStore({ defaults: { enabled: true } })
+
+function ProductCards() {
+  const prefs = usePrefs(store)
+
+  return (
+    prefs && (
+      <SettingsColumn>
+        <SettingsCard title="General" icon="gear">
+          <PrefItem
+            title="Enabled"
+            control={
+              <Toggle label="Enabled" checked={prefs.enabled} onChange={(enabled) => void store.set({ enabled })} />
+            }
+          />
+        </SettingsCard>
+      </SettingsColumn>
+    )
+  )
+}
+```
+
+The header, support card, privacy block, Ko-fi button and footer come from the package. A widget
+without its link or text is not shown.
 
 ## Exports
 
 | Path                          | Content                                                     |
 | ----------------------------- | ----------------------------------------------------------- |
-| `/wxt`                        | `defineExtension`                                           |
+| `/bundler`                    | `defineExtension`                                           |
 | `/settings`                   | `mountSettings`, `SettingsApp`, cards, controls, `usePrefs` |
 | `/ui`                         | Icons, buttons, badges, empty states, help popover          |
 | `/lib`                        | `createPrefStore`, theme and Chrome adapter                 |
 | `/testing`                    | `fakeChrome` and Preact effect helpers                      |
-| `/vite`                       | Vite preset for extensions that do not use `pw` yet         |
 | `/theme.css`, `/settings.css` | Design tokens and styles in CSS layers. Your own CSS wins.  |

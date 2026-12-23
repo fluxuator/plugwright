@@ -7,7 +7,6 @@ coverage/
 
 .output/
 .wxt/
-examples/*/dist/
 
 # AI & Agents
 .claude/*.local.*

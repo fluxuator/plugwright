@@ -1,7 +1,7 @@
 {
   "name": "@fluxuator/plugwright",
   "version": "0.1.0",
-  "description": "Shared Vite build presets, Chrome extension testing tools, Preact UI kit and settings shell for Fluxuator extensions",
+  "description": "Build setup, pw command, Preact UI kit and Settings page for browser extensions",
   "license": "MIT",
   "author": "Andrii Shkodiak",
   "type": "module",
@@ -22,9 +22,9 @@
     "src/assets"
   ],
   "exports": {
-    "./vite": {
-      "types": "./dist/vite/index.d.ts",
-      "import": "./dist/vite/index.js"
+    "./bundler": {
+      "types": "./dist/bundler/index.d.ts",
+      "import": "./dist/bundler/index.js"
     },
     "./lib": {
       "types": "./dist/lib/index.d.ts",
@@ -43,11 +43,7 @@
       "import": "./dist/testing/index.js"
     },
     "./theme.css": "./src/theme.css",
-    "./settings.css": "./src/settings.css",
-    "./wxt": {
-      "types": "./dist/wxt/index.d.ts",
-      "import": "./dist/wxt/index.js"
-    }
+    "./settings.css": "./src/settings.css"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -27,7 +27,7 @@ describe('defineExtension', () => {
   it('merges custom Vite options with the defaults and lets WXT options win', async () => {
     const config = defineExtension({
       manifest,
-      wxt: { outDir: 'out', vite: () => ({ define: { FLAG: 'true' } }) },
+      bundler: { outDir: 'out', vite: () => ({ define: { FLAG: 'true' } }) },
     })
     const chrome = await config.vite?.(env('chrome'))
     const firefox = await config.vite?.(env('firefox'))
@@ -41,7 +41,7 @@ describe('defineExtension', () => {
 
   it('runs a custom manifest hook after its own', async () => {
     const custom = vi.fn()
-    const config = defineExtension({ manifest, wxt: { hooks: { 'build:manifestGenerated': custom } } })
+    const config = defineExtension({ manifest, bundler: { hooks: { 'build:manifestGenerated': custom } } })
     const hook = (config.hooks as Record<string, (...args: unknown[]) => Promise<void>>)['build:manifestGenerated']
     const wxt = { config: { root: tmpdir() } } as unknown as Wxt
 

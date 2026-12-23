@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { mergeConfig } from 'vite'
 import type { UserConfig, UserManifest, WxtHooks } from 'wxt'
 
-import { isChromeVersion, nextDevVersion } from '../vite/index.ts'
+import { isChromeVersion, nextDevVersion } from './version.ts'
 
 export interface ExtensionOptions {
   /** Product manifest fields. Entrypoints such as the background, popup and options page are added by the build. */
@@ -14,7 +14,7 @@ export interface ExtensionOptions {
   /** Lowest supported Firefox version. Sets the JavaScript target of Firefox builds. */
   minimumFirefoxVersion?: string
   /** Any WXT option, for the cases the defaults do not cover. It wins over the defaults. */
-  wxt?: UserConfig
+  bundler?: UserConfig
 }
 
 type Hooks = Partial<Pick<WxtHooks, 'build:manifestGenerated' | 'build:publicAssets'>>
@@ -25,7 +25,7 @@ export function requestedVersion(
   version: string,
   env: NodeJS.ProcessEnv = process.env
 ): string | undefined {
-  const requested = env.EXTENSION_VERSION ?? (env.DEV_BUILD === '1' ? nextDevVersion({ root, version }) : undefined)
+  const requested = env.EXTENSION_VERSION ?? (env.DEV_BUILD === '1' ? nextDevVersion(root, version) : undefined)
 
   if (requested !== undefined && !isChromeVersion(requested)) {
     throw new Error(`EXTENSION_VERSION "${requested}" is not a Chrome version (up to four integers, each 0 to 65535)`)
@@ -63,7 +63,7 @@ export function defineExtension({
   manifest,
   minimumChromeVersion = '120',
   minimumFirefoxVersion = '128',
-  wxt = {},
+  bundler = {},
 }: ExtensionOptions): UserConfig {
   return {
     srcDir: 'src',
@@ -71,14 +71,14 @@ export function defineExtension({
     manifestVersion: 3,
     // Explicit imports only, so editors, ESLint and tests see the same names as the build.
     imports: false,
-    ...wxt,
+    ...bundler,
     // The manifest version is the released one, package.json may have none.
-    zip: { artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip', ...wxt.zip },
+    zip: { artifactTemplate: '{{name}}-{{version}}-{{browser}}.zip', ...bundler.zip },
     manifest: ({ browser }) => ({
       ...(browser === 'firefox' || browser === 'safari' ? {} : { minimum_chrome_version: minimumChromeVersion }),
       ...manifest,
     }),
-    hooks: createHooks(wxt.hooks),
+    hooks: createHooks(bundler.hooks),
     vite: async (env) =>
       mergeConfig(
         {
@@ -86,12 +86,14 @@ export function defineExtension({
             target: env.browser === 'firefox' ? `firefox${minimumFirefoxVersion}` : `chrome${minimumChromeVersion}`,
           },
           // Without this the dev server also scans built pages in dist/ and test reports, and gives up.
-          optimizeDeps: { entries: [`${wxt.srcDir ?? 'src'}/${wxt.entrypointsDir ?? 'entrypoints'}/**/*.html`] },
+          optimizeDeps: {
+            entries: [`${bundler.srcDir ?? 'src'}/${bundler.entrypointsDir ?? 'entrypoints'}/**/*.html`],
+          },
           oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
           // A linked plugwright brings its own Preact. Two copies break hooks.
           resolve: { dedupe: ['preact'] },
         },
-        (await wxt.vite?.(env)) ?? {}
+        (await bundler.vite?.(env)) ?? {}
       ),
   }
 }
