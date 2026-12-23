@@ -7,5 +7,6 @@
 - Do not write an object type inline (`(props: { id: string })`). Name it in an interface above its user.
   Type `children` with `PropsWithChildren<Props>` from `src/ui/props.ts`.
 - Style a component in a `.module.scss` next to it. Put a pattern that is used twice in `src/styles/_mixins.scss`.
+- Join class names with `cn`: `import cn from 'clsx'`.
 - After a change run `pnpm lint --fix`, `pnpm format:fix`, `pnpm check-types` and `pnpm test`.
 - Look at UI changes with `pnpm styleguide`, in both themes.

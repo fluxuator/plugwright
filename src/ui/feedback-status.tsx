@@ -2,6 +2,8 @@ import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
 import { PropsWithChildren } from './props.ts'
 
+import styles from './feedback-status.module.scss'
+
 interface FeedbackLineProps {
   className: string
   icon: IconName
@@ -14,7 +16,7 @@ interface FeedbackLineProps {
 function FeedbackLine({ className, icon, children }: PropsWithChildren<FeedbackLineProps>) {
   return (
     <span className={className}>
-      <Icon name={icon} className="copy-status-icon" />
+      <Icon name={icon} className={styles['copy-status-icon']} data-pw="copy-status-icon" />
       <span>{children}</span>
     </span>
   )
@@ -26,7 +28,7 @@ interface SuccessStatusProps {
 
 export function SuccessStatus({ children, icon = 'check' }: PropsWithChildren<SuccessStatusProps>) {
   return (
-    <FeedbackLine className="copy-status-ok" icon={icon}>
+    <FeedbackLine className={styles['copy-status-ok']} icon={icon}>
       {children}
     </FeedbackLine>
   )
@@ -34,7 +36,7 @@ export function SuccessStatus({ children, icon = 'check' }: PropsWithChildren<Su
 
 export function ErrorStatus({ children }: PropsWithChildren) {
   return (
-    <FeedbackLine className="copy-status-error" icon="alertCircle">
+    <FeedbackLine className={styles['copy-status-error']} icon="alertCircle">
       {children}
     </FeedbackLine>
   )

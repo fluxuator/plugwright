@@ -7,14 +7,18 @@ interface IconProps {
   className?: string
   /** Defaults to the shared 2px stroke. Help icons use 1.75px. */
   strokeWidth?: number
+  /** Styling hook for an extension, since class names are hashed. */
+  // eslint-disable-next-line @typescript-eslint/naming-convention -- a data attribute name
+  'data-pw'?: string
 }
 
 /** Decorative inline icon. Colour follows the surrounding text colour through currentColor. */
-export function Icon({ name, className = 'icon', strokeWidth = 2 }: IconProps) {
+export function Icon({ name, className = 'icon', strokeWidth = 2, 'data-pw': hook }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
       className={className}
+      data-pw={hook}
       aria-hidden="true"
       focusable="false"
       fill="none"

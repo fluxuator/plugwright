@@ -1,4 +1,7 @@
+import cn from 'clsx'
 import { ComponentChildren, Ref } from 'preact'
+
+import styles from './controls.module.scss'
 
 interface ToggleProps {
   label: string
@@ -10,7 +13,7 @@ interface ToggleProps {
 /** Compact on/off switch. The label is announced to assistive technology. */
 export function Toggle({ label, checked, onChange, inputRef }: ToggleProps) {
   return (
-    <label className="switch">
+    <label className={styles['switch']}>
       <input
         ref={inputRef}
         type="checkbox"
@@ -18,7 +21,7 @@ export function Toggle({ label, checked, onChange, inputRef }: ToggleProps) {
         checked={checked}
         onChange={(event) => onChange(event.currentTarget.checked)}
       />
-      <span className="switch-track" />
+      <span className={styles['switch-track']} />
     </label>
   )
 }
@@ -66,9 +69,9 @@ export function SelectField<T extends string | number | null>({
   onChange,
 }: SelectFieldProps<T>) {
   return (
-    <span className="select-wrap">
+    <span className={styles['select-wrap']}>
       <select
-        className={wide ? 'appearance-select select-wide' : 'appearance-select'}
+        className={cn(styles['appearance-select'], wide && styles['select-wide'])}
         aria-label={label}
         value={String(value)}
         disabled={disabled}

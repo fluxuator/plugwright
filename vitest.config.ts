@@ -11,6 +11,10 @@ export default defineConfig({
   test: {
     css: {
       include: /\.module\.scss$/,
+      // Specs keep the readable class names.
+      modules: {
+        classNameStrategy: 'non-scoped',
+      },
     },
     environment: 'node',
     globals: true,

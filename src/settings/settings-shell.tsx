@@ -5,6 +5,8 @@ import { Icon } from '#ui/icon.tsx'
 import { IconName } from '#ui/icons.ts'
 import { PropsWithChildren } from '#ui/props.ts'
 
+import styles from './settings-shell.module.scss'
+
 export interface SettingsHeaderProps {
   title: string
   tagline: string
@@ -26,16 +28,16 @@ export function SettingsHeader({
   logo,
   githubLabel = 'View on GitHub',
   githubLinkClassName = 'settings-github',
-  githubIconClassName = 'settings-github-icon',
+  githubIconClassName = styles['settings-github-icon'],
 }: SettingsHeaderProps) {
   return (
-    <header className="settings-header">
+    <header className={styles['settings-header']}>
       {logo}
       <div>
         <h1>{title}</h1>
         <p>{tagline}</p>
       </div>
-      <div className="header-meta">
+      <div className={styles['header-meta']}>
         <span className="version" title="Installed extension version">
           v{version}
         </span>
@@ -87,16 +89,16 @@ interface TrustBlockProps {
 
 export function TrustBlock({ title, text, checks, icon = 'shieldCheck' }: TrustBlockProps) {
   return (
-    <section className="trust">
-      <div className="trust-heading">
-        <Icon name={icon} className="trust-icon" />
+    <section className={styles['trust']}>
+      <div className={styles['trust-heading']}>
+        <Icon name={icon} className={styles['trust-icon']} />
         <h2>{title}</h2>
       </div>
-      <p className="trust-text">{text}</p>
-      <ul className="trust-checks">
+      <p className={styles['trust-text']}>{text}</p>
+      <ul className={styles['trust-checks']}>
         {checks.map((statement) => (
           <li key={statement}>
-            <Icon name="check" className="check-icon" />
+            <Icon name="check" className={styles['check-icon']} />
             <span>{statement}</span>
           </li>
         ))}
@@ -128,8 +130,8 @@ export function SettingsFooter({ links, navLabel = 'Project links' }: SettingsFo
   }
 
   return (
-    <footer className="settings-footer">
-      <nav className="footer-links" aria-label={navLabel}>
+    <footer className={styles['settings-footer']}>
+      <nav className={styles['footer-links']} data-pw="footer-links" aria-label={navLabel}>
         {present.map((link) => (
           <a key={link.text} href={link.href} target="_blank" rel="noopener noreferrer">
             {link.text}

@@ -1,7 +1,10 @@
+import cn from 'clsx'
 import { ComponentChildren } from 'preact'
 
 import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
+
+import styles from './empty-state.module.scss'
 
 export type EmptyVariant = 'popup' | 'panel'
 
@@ -37,21 +40,29 @@ export function EmptyState({
 }: EmptyStateProps) {
   const content = (
     <>
-      <p className="empty-title">{title}</p>
+      <p className={styles['empty-title']} data-pw="empty-title">
+        {title}
+      </p>
       <p className="empty-description">{description}</p>
-      {actions !== undefined && <div className="empty-actions">{actions}</div>}
+      {actions !== undefined && (
+        <div className={styles['empty-actions']} data-pw="empty-actions">
+          {actions}
+        </div>
+      )}
       {hint !== undefined && <div className="empty-hint">{hint}</div>}
     </>
   )
 
   if (variant === 'panel') {
     return (
-      <div className="empty-state is-panel" data-testid="empty-state">
+      <div className={cn('empty-state', styles['is-panel'])} data-testid="empty-state" data-tone={tone}>
         {visual !== undefined ? (
-          <span className="empty-visual is-custom">{visual}</span>
+          <span className={cn(styles['empty-visual'], 'is-custom')} data-pw="empty-visual">
+            {visual}
+          </span>
         ) : (
-          <span className={`empty-visual empty-visual-${tone}`}>
-            <Icon name={icon} className="empty-visual-icon" />
+          <span className={cn(styles['empty-visual'], styles[`empty-visual-${tone}`])} data-pw="empty-visual">
+            <Icon name={icon} className={styles['empty-visual-icon']} />
           </span>
         )}
         {content}
@@ -59,12 +70,16 @@ export function EmptyState({
     )
   }
 
-  const iconNode = <Icon name={icon} className={`empty-icon empty-icon-${tone}`} />
+  const iconNode = <Icon name={icon} className={cn(styles['empty-icon'], styles[`empty-icon-${tone}`])} />
 
   return (
-    <div className="empty-state" data-testid="empty-state">
+    <div className="empty-state" data-testid="empty-state" data-tone={tone}>
       {lead}
-      {tone !== 'neutral' ? <span className={`empty-badge empty-badge-${tone}`}>{iconNode}</span> : iconNode}
+      {tone !== 'neutral' ? (
+        <span className={cn(styles['empty-badge'], styles[`empty-badge-${tone}`])}>{iconNode}</span>
+      ) : (
+        iconNode
+      )}
       {content}
     </div>
   )

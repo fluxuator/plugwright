@@ -1,0 +1,19 @@
+@layer plugwright.components {
+  .footer-privacy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Footer: installed version as plain text, next to the GitHub icon link. */
+  .footer-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+}

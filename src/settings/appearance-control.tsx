@@ -1,5 +1,7 @@
 import { Theme } from '#lib/appearance.ts'
 
+import styles from './controls.module.scss'
+
 export interface SegmentedOption<T extends string> {
   value: T
   label: string
@@ -16,7 +18,7 @@ interface SegmentedProps<T extends string> {
 /** Generic segmented radio group for settings cards. */
 export function Segmented<T extends string>({ label, name, value, options, onChange }: SegmentedProps<T>) {
   return (
-    <div className="segmented" role="radiogroup" aria-label={label}>
+    <div className={styles['segmented']} role="radiogroup" aria-label={label}>
       {options.map((option) => (
         <label key={option.value} className="segment">
           <input

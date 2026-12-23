@@ -1,8 +1,11 @@
+import cn from 'clsx'
 import { ComponentChildren, createPortal } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { Icon } from './icon.tsx'
 import { PropsWithChildren } from './props.ts'
+
+import styles from './help-popover.module.scss'
 
 /** Width of the Settings popover in theme.css. Used to place it so its right edge lines up with the trigger. */
 const SETTINGS_POPOVER_WIDTH = 320
@@ -139,7 +142,7 @@ export function HelpPopover({
   const popover = (
     <div
       ref={popoverRef}
-      className={sheet ? 'help-popover help-popover-sheet' : 'help-popover'}
+      className={cn('help-popover', sheet && styles['help-popover-sheet'])}
       style={
         sheet || anchor === null
           ? undefined
@@ -157,12 +160,12 @@ export function HelpPopover({
       hidden={!open}
     >
       {heading !== undefined && (
-        <div className="help-head">
-          <p className="help-title" id={titleId}>
+        <div className={styles['help-head']}>
+          <p className={styles['help-title']} id={titleId}>
             {heading}
           </p>
-          <button ref={closeRef} type="button" className="help-close" aria-label="Close" onClick={dismiss}>
-            <Icon name="close" className="help-close-icon" />
+          <button ref={closeRef} type="button" className={styles['help-close']} aria-label="Close" onClick={dismiss}>
+            <Icon name="close" className={styles['help-close-icon']} />
           </button>
         </div>
       )}

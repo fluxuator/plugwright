@@ -19,7 +19,7 @@ describe('EmptyState', () => {
       />
     )
 
-    expect(container.querySelector('.empty-badge-attention')).toBeInTheDocument()
+    expect(container.querySelector('[data-tone="attention"]')).toBeInTheDocument()
     expect(screen.getByText('Setup')).toBeInTheDocument()
     expect(screen.getByText('No tokens')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Reload' })).toBeInTheDocument()

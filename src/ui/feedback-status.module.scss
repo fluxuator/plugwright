@@ -1,0 +1,21 @@
+@layer plugwright.components {
+  .copy-status-ok,
+  .copy-status-error {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .copy-status-ok {
+    color: var(--color-copy-success);
+  }
+
+  .copy-status-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .copy-status-error {
+    color: var(--color-error);
+  }
+}

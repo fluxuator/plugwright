@@ -1,6 +1,8 @@
 import { Icon } from './icon.tsx'
 import { PropsWithChildren } from './props.ts'
 
+import styles from './field-error.module.scss'
+
 interface FieldErrorProps {
   id: string
 }
@@ -12,7 +14,7 @@ interface FieldErrorProps {
 export function FieldError({ id, children }: PropsWithChildren<FieldErrorProps>) {
   return (
     <p id={id} className="field-error" role="alert">
-      <Icon name="alertCircle" className="field-error-icon" />
+      <Icon name="alertCircle" className={styles['field-error-icon']} />
       <span>{children}</span>
     </p>
   )

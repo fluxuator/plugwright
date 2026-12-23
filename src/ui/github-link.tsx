@@ -1,4 +1,8 @@
+import cn from 'clsx'
+
 import { Icon } from './icon.tsx'
+
+import styles from './github-link.module.scss'
 
 interface GitHubLinkProps {
   href: string
@@ -11,7 +15,7 @@ interface GitHubLinkProps {
 export function GitHubLink({ href, className, iconClassName, label = 'View on GitHub' }: GitHubLinkProps) {
   return (
     <a
-      className={className ? `github-link ${className}` : 'github-link'}
+      className={cn(styles['github-link'], className)}
       href={href}
       target="_blank"
       rel="noopener noreferrer"

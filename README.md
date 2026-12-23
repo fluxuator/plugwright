@@ -128,6 +128,10 @@ with the same patterns, add `sass-embedded` to your extension and use the mixins
 }
 ```
 
+Class names of the components are hashed. To restyle or find a part, use its `data-pw` attribute, for example
+`[data-pw='popup-state-circle']`. The engaged state of the popup action is `[data-pw-engaged]`. Classes that your own
+markup writes, such as `button` and `card`, stay global.
+
 ## Style guide
 
 `pnpm styleguide` (after `pnpm install`) starts Storybook from `docs/style-guide/` on port 6006: every component with its

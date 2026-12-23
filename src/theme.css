@@ -547,13 +547,6 @@
     color: var(--color-error);
   }
 
-  .field-error-icon {
-    width: 14px;
-    height: 14px;
-    flex: none;
-    margin-top: 1px;
-  }
-
   .danger {
     color: var(--color-error);
   }
@@ -585,13 +578,6 @@
 
   /* Forced colors (Windows High Contrast): keep outlines and text, let the system colours apply. */
   @media (forced-colors: active) {
-    .chip,
-    .button,
-    .appearance-select {
-      border-color: CanvasText;
-      color: CanvasText;
-    }
-
     .chip-icon,
     .icon,
     .devtools-info-icon,
@@ -609,129 +595,12 @@
     text-align: center;
   }
 
-  .empty-icon {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 12px;
-    color: var(--muted);
-  }
-
-  .empty-icon-neutral {
-    color: var(--muted);
-  }
-
-  .empty-icon-paused {
-    color: var(--color-expiring);
-  }
-
-  .empty-icon-active {
-    color: var(--color-active);
-  }
-
-  .empty-title {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 20px;
-  }
-
   .empty-description {
     margin: 6px 0 0;
     max-width: 260px;
     font-size: 13px;
     line-height: 20px;
     color: var(--muted);
-  }
-
-  /* A 44px badge with a 22px icon shared by every popup state. Only the tone changes the colour: amber for setup and
-   paused, cyan for monitoring, grey for unsupported pages. */
-  .empty-badge {
-    --badge-color: var(--color-expiring);
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 12px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--badge-color) 16%, transparent);
-  }
-
-  .empty-badge .empty-icon {
-    width: 22px;
-    height: 22px;
-    margin-bottom: 0;
-    color: var(--badge-color);
-  }
-
-  .empty-badge-active {
-    --badge-color: var(--color-active);
-  }
-
-  /* Unsupported page: the same badge in neutral grey, with a grey icon. No amber. */
-  .empty-badge-inactive {
-    --badge-color: var(--muted);
-    background: var(--surface);
-  }
-
-  /* DevTools panel variant of the empty state. One 80px visual (an icon in a circle or a consumer-supplied visual), 20px
-   below it the heading, then compact text. The state centres itself with auto margins inside the scrolling detail
-   area (flex), so a short panel scrolls and keeps its padding instead of clipping. */
-  .empty-state.is-panel {
-    margin: auto;
-    padding: 0;
-  }
-
-  .empty-visual {
-    --visual-color: var(--color-expiring);
-
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 80px;
-    height: 80px;
-    margin-bottom: 20px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--visual-color) 16%, transparent);
-    color: var(--visual-color);
-  }
-
-  .empty-visual-icon {
-    width: 48px;
-    height: 48px;
-    flex: none;
-  }
-
-  .empty-visual-neutral,
-  .empty-visual-inactive {
-    --visual-color: var(--muted);
-    background: var(--surface);
-  }
-
-  .empty-visual-active {
-    --visual-color: var(--color-active);
-  }
-
-  .empty-visual-paused,
-  .empty-visual-attention {
-    --visual-color: var(--color-expiring);
-  }
-
-  .is-panel .empty-description {
-    max-width: 340px;
-    text-wrap: balance;
-  }
-
-  .is-panel .empty-actions {
-    margin-top: 16px;
-  }
-
-  .is-panel .empty-hint {
-    max-width: 340px;
-    margin-top: 12px;
-    text-wrap: balance;
   }
 
   .scroll-frame {
@@ -824,17 +693,6 @@
     font-size: 12px;
   }
 
-  .footer-privacy {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .footer-icon {
-    width: 16px;
-    height: 16px;
-  }
-
   .footer {
     margin-top: var(--space-xs);
     padding: var(--space-md) 0;
@@ -864,217 +722,9 @@
     margin-top: 4px;
   }
 
-  .popup-state-action {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-control);
-    background: none;
-    color: var(--fg);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .popup-state-circle {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: var(--state-circle-size);
-    height: var(--state-circle-size);
-    border-radius: var(--radius-pill);
-    background: var(--primary);
-    color: var(--primary-fg);
-    overflow: hidden;
-  }
-
-  .popup-state-action .popup-state-circle {
-    box-shadow: var(--elevation-action);
-    transform: translateY(0) scale(1);
-    transition:
-      transform var(--duration-action) var(--ease-interact),
-      box-shadow var(--duration-action) var(--ease-interact);
-  }
-
-  /* Hover lifts and grows the visual surface only. Keyboard focus shows the shadow but does not move the circle. */
-  .popup-state-action:hover .popup-state-circle {
-    transform: translateY(var(--action-lift)) scale(var(--action-scale-hover));
-    box-shadow: var(--elevation-action-hover);
-  }
-
-  .popup-state-action.is-engaged .popup-state-circle {
-    box-shadow: var(--elevation-action-hover);
-  }
-
-  /* Pressed: the circle sinks to 0.97 scale and the smallest shadow. */
-  .popup-state-action:active .popup-state-circle {
-    transform: translateY(0) scale(var(--action-scale-pressed));
-    box-shadow: var(--elevation-action-pressed);
-  }
-
-  .popup-state-action:disabled .popup-state-circle {
-    background: var(--surface);
-    color: var(--muted);
-    box-shadow: none;
-    transform: none;
-  }
-
-  .popup-state-action:disabled {
-    cursor: not-allowed;
-  }
-  .popup-state-passive {
-    background: var(--surface);
-    color: var(--muted);
-  }
-
   .popup-state-icon {
     width: 24px;
     height: 24px;
-  }
-
-  /* Shield plus, Reload and Globe draw 18px inside a 24px box. A 36px box draws them at 27px on the 60px circle. */
-  .popup-state-action .popup-state-icon,
-  .popup-state-info .popup-state-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  /* Passive informational state: same layout as the interactive actions but no interaction at all.
-   Circle to label: 16px. Label to description: 8px. No gap shorthand (each gap differs). */
-  .popup-state-info {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .popup-state-info-label {
-    /* Inherits font-size, font-weight and line-height from .popup-state-label. */
-    margin: 16px 0 0;
-    text-align: center;
-  }
-
-  .popup-state-info-desc {
-    margin: 8px 0 0;
-    max-width: 260px;
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  .popup-state-label {
-    display: grid;
-    justify-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
-  }
-
-  /* Both label texts share one grid cell, so the area is the size of the longer one and nothing moves on hover. */
-  .popup-state-label > span {
-    grid-area: 1 / 1;
-  }
-
-  .popup-state-label-action {
-    visibility: hidden;
-  }
-
-  /* Only the large state controls add swap-label: they swap the status label for the action label
-   on hover. The other states have no action label to swap in. */
-  .popup-state-action.swap-label.is-engaged .popup-state-label-text {
-    visibility: hidden;
-  }
-
-  .popup-state-action.swap-label.is-engaged .popup-state-label-action {
-    visibility: visible;
-  }
-
-  /* Pause or Play drawn over the visual while hovered or focused. The glyph is 30.8% of the circle: about 18.5px on the 60px circle. */
-  .popup-state-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    color: #ffffff;
-    pointer-events: none;
-    transition: opacity var(--duration-standard) ease;
-  }
-
-  .popup-state-overlay-icon {
-    display: block;
-    height: 30.8%;
-    overflow: visible;
-  }
-
-  .popup-state-overlay-pause {
-    width: 21.15%;
-  }
-
-  .popup-state-overlay-play {
-    width: 25.96%;
-  }
-
-  .popup-state-action.is-engaged .popup-state-overlay {
-    opacity: 1;
-  }
-
-  /* Reduced motion: no lift and no scaling. Hover and press still change the shadow, so the feedback stays. */
-  @media (prefers-reduced-motion: reduce) {
-    .popup-state-action:hover .popup-state-circle,
-    .popup-state-action:active .popup-state-circle {
-      transform: translateY(0) scale(1);
-    }
-  }
-
-  /* Focus follows the circle: the ring goes round the circle, not round the circle and its label. */
-  .popup-state-action:focus-visible {
-    outline: none;
-  }
-
-  .popup-state-action:focus-visible .popup-state-circle {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .popup-state-action.has-overlay .popup-state-circle::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    background: rgba(0, 0, 0, 0.18);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 150ms ease;
-  }
-
-  .popup-state-action.has-overlay.is-engaged .popup-state-circle::after {
-    opacity: 1;
-  }
-
-  /* Shared bottom action area: the primary action of a state (and at most one secondary) directly above the footer. */
-  .popup-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .popup-actions .button {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .button.primary.centered {
-    justify-content: center;
-    width: 100%;
   }
 
   .row.center {
@@ -1101,48 +751,6 @@
 
   .status-label.status-not-allowed {
     color: var(--color-expiring);
-  }
-
-  /* Footer: installed version as plain text, next to the GitHub icon link. */
-  .footer-meta {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  /* Shared GitHub mark link (src/ui/github-link.tsx): muted, no border or background, subtle hover, violet focus ring. */
-  .github-link {
-    display: inline-flex;
-    align-items: center;
-    color: var(--muted);
-    border-radius: var(--radius-inline);
-    border: 0;
-    background: none;
-    text-decoration: none;
-  }
-
-  .github-link:hover {
-    color: var(--fg);
-  }
-
-  .copy-status-ok,
-  .copy-status-error {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .copy-status-ok {
-    color: var(--color-copy-success);
-  }
-
-  .copy-status-icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .copy-status-error {
-    color: var(--color-error);
   }
 
   /* ---- match pattern help popover ---- */
@@ -1250,65 +858,6 @@
    adds no height and needs no scrollbar. */
   body.popup > #app {
     position: relative;
-  }
-
-  .help:has(> .help-popover-sheet) {
-    position: static;
-  }
-
-  .help-popover.help-popover-sheet {
-    position: absolute;
-    top: 53px;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: auto;
-    padding: var(--space-md);
-  }
-
-  .help-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-  }
-
-  .help-popover .help-title {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 18px;
-    color: var(--fg);
-  }
-
-  .help-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    width: 24px;
-    height: 24px;
-    margin-right: -4px;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-icon);
-    background: none;
-    color: var(--muted);
-    cursor: pointer;
-  }
-
-  .help-close:hover {
-    background: var(--ghost-hover);
-    color: var(--fg);
-  }
-
-  .help-close:active {
-    background: var(--ghost-pressed);
-  }
-
-  .help-close-icon {
-    width: 14px;
-    height: 14px;
   }
 
   .help-steps {

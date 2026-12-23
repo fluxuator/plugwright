@@ -1,5 +1,6 @@
 /* eslint-disable react/dom-no-unknown-property -- Preact without compat needs the real SVG attribute names */
 
+import cn from 'clsx'
 import { ComponentChildren } from 'preact'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
@@ -7,11 +8,13 @@ import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
 import { PropsWithChildren } from './props.ts'
 
+import styles from './buttons.module.scss'
+
 /** Each tone maps to the classes that style it. Add a tone here, not as a new component. */
 const TONE_CLASSES = {
-  reload: 'primary centered',
-  enable: 'primary centered',
-  secondary: 'secondary centered',
+  reload: cn('primary', styles['centered']),
+  enable: cn('primary', styles['centered']),
+  secondary: cn('secondary', styles['centered']),
 } as const
 
 export type ActionTone = keyof typeof TONE_CLASSES
@@ -38,7 +41,11 @@ export function ActionButton({ tone, icon, label, onClick }: ActionButtonProps) 
  * directly above the footer. Buttons fill the width. It sits outside any scrolling content and has no fixed height.
  */
 export function BottomActions({ children }: PropsWithChildren) {
-  return <div className="popup-actions">{children}</div>
+  return (
+    <div className={styles['popup-actions']} data-pw="popup-actions">
+      {children}
+    </div>
+  )
 }
 
 interface StateCircleProps {
@@ -50,7 +57,14 @@ interface StateCircleProps {
  * states (Unsupported, Not allowed, Reload) use the same circle without elevation or hover.
  */
 export function StateCircle({ children, passive = false }: PropsWithChildren<StateCircleProps>) {
-  return <span className={`popup-state-circle${passive ? ' popup-state-passive' : ''}`}>{children}</span>
+  return (
+    <span
+      className={cn(styles['popup-state-circle'], passive && styles['popup-state-passive'])}
+      data-pw="popup-state-circle"
+    >
+      {children}
+    </span>
+  )
 }
 
 /**
@@ -166,10 +180,12 @@ export function PopupStateAction({
 
   if (passive) {
     return (
-      <div className="popup-state-info">
+      <div className={styles['popup-state-info']}>
         <StateCircle passive>{visual}</StateCircle>
-        <p className="popup-state-label popup-state-info-label">{label}</p>
-        {description !== undefined && <p className="popup-state-info-desc">{description}</p>}
+        <p className={cn(styles['popup-state-label'], styles['popup-state-info-label'])} data-pw="popup-state-label">
+          {label}
+        </p>
+        {description !== undefined && <p className={styles['popup-state-info-desc']}>{description}</p>}
       </div>
     )
   }
@@ -177,7 +193,16 @@ export function PopupStateAction({
   return (
     <button
       type="button"
-      className={`popup-state-action${engaged ? ' is-engaged' : ''}${overlay === undefined ? '' : ' has-overlay'}${swaps ? ' swap-label' : ''}${adaptive ? ' is-adaptive' : ''}${compact ? ' is-compact' : ''}`}
+      className={cn(
+        styles['popup-state-action'],
+        engaged && styles['is-engaged'],
+        overlay !== undefined && styles['has-overlay'],
+        swaps && styles['swap-label'],
+        adaptive && 'is-adaptive',
+        compact && 'is-compact'
+      )}
+      data-pw="popup-state-action"
+      data-pw-engaged={engaged || undefined}
       style={
         adaptive && labelWidths
           ? { '--label-w': `${labelWidths.own}px`, '--label-max': `${labelWidths.max}px` }
@@ -194,9 +219,10 @@ export function PopupStateAction({
       <StateCircle>
         {visual}
         {overlay !== undefined && (
-          <span className="popup-state-overlay" aria-hidden="true">
+          <span className={styles['popup-state-overlay']} data-pw="popup-state-overlay" aria-hidden="true">
             <svg
-              className={`popup-state-overlay-icon popup-state-overlay-${overlay}`}
+              className={cn(styles['popup-state-overlay-icon'], styles[`popup-state-overlay-${overlay}`])}
+              data-pw={`popup-state-overlay-${overlay}`}
               viewBox={OVERLAY_GLYPHS[overlay].viewBox}
               fill="currentColor"
             >
@@ -205,9 +231,11 @@ export function PopupStateAction({
           </span>
         )}
       </StateCircle>
-      <span ref={labelRef} className="popup-state-label">
-        <span className="popup-state-label-text">{label}</span>
-        {actionLabel !== undefined && <span className="popup-state-label-action">{actionLabel}</span>}
+      <span ref={labelRef} className={styles['popup-state-label']} data-pw="popup-state-label">
+        <span className={styles['popup-state-label-text']} data-pw="popup-state-label-text">
+          {label}
+        </span>
+        {actionLabel !== undefined && <span className={styles['popup-state-label-action']}>{actionLabel}</span>}
         {reserveLabel !== undefined && (
           <span ref={reserveRef} className="popup-state-label-reserve" aria-hidden="true">
             {reserveLabel}
