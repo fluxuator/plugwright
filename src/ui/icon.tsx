@@ -1,3 +1,5 @@
+/* eslint-disable react/dom-no-unknown-property -- Preact without compat needs the real SVG attribute names */
+
 import { IconName, Shape, SHAPES } from './icons.ts'
 
 interface IconProps {

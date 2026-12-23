@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+/* eslint-disable testing-library/no-node-access -- class names are the contract with the shared styles */
+
 import { render, screen } from '@testing-library/preact'
 
 import { CountBadge } from './count-badge.tsx'

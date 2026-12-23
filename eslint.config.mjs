@@ -23,18 +23,4 @@ export default [
     },
     rules: { 'local/expand-objects': 'warn' },
   },
-  {
-    // Hook names of the build tool contain a colon.
-    files: ['src/bundler/index.ts'],
-    rules: { '@typescript-eslint/naming-convention': 'off' },
-  },
-  {
-    // The class names are the contract between the components and the shared styles, so the specs read them.
-    files: ['src/ui/**/*.spec.tsx'],
-    rules: { 'testing-library/no-container': 'off', 'testing-library/no-node-access': 'off' },
-  },
-  {
-    files: ['{src,demo}/**/*.tsx'],
-    rules: { 'react/dom-no-unknown-property': 'off' },
-  },
 ]

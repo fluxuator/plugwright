@@ -38,6 +38,7 @@ function createHooks(custom: UserConfig['hooks'] = {}): UserConfig['hooks'] {
 
   return {
     ...custom,
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- WXT hook name
     async 'build:manifestGenerated'(wxt, manifest) {
       const version = requestedVersion(wxt.config.root, manifest.version)
 
@@ -46,6 +47,7 @@ function createHooks(custom: UserConfig['hooks'] = {}): UserConfig['hooks'] {
       }
       await user['build:manifestGenerated']?.(wxt, manifest)
     },
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- WXT hook name
     async 'build:publicAssets'(wxt, files) {
       const license = join(wxt.config.root, 'LICENSE')
 

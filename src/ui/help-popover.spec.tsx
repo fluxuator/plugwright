@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+/* eslint-disable testing-library/no-container, testing-library/no-node-access -- class names are the contract with the shared styles */
+
 import { fireEvent, render, screen } from '@testing-library/preact'
 
 import { HelpPopover } from './help-popover.tsx'

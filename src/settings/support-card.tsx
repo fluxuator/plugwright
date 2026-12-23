@@ -121,6 +121,7 @@ export function SupportCard({ appName, issuesHref, supportHref, diagnostics, dia
             className="diagnostics-preview"
             readOnly
             rows={12}
+            // eslint-disable-next-line react/dom-no-unknown-property -- Preact uses the HTML attribute name
             spellcheck={false}
             aria-labelledby={`${id}-report`}
             value={report}
