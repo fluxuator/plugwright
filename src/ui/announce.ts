@@ -48,8 +48,6 @@ let defaultAnnouncer: Announcer | undefined
 
 /** Replaces the message so a repeated result is announced again. */
 export function announce(message: string): void {
-  if (!defaultAnnouncer) {
-    defaultAnnouncer = createAnnouncer()
-  }
+  defaultAnnouncer ??= createAnnouncer()
   defaultAnnouncer.announce(message)
 }

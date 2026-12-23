@@ -1,6 +1,7 @@
+import { fakeChrome } from '../testing/fake-chrome.ts'
+
 import { createChromeAdapter } from './chrome-adapter.ts'
 import { asBoolean, asEnum, asStringArray, createPrefStore, isBoolean, isStringArray } from './prefs-store.ts'
-import { fakeChrome } from '../testing/fake-chrome.ts'
 
 describe('preference coercion helpers', () => {
   it('checks booleans and string arrays', () => {
@@ -29,11 +30,23 @@ interface Prefs {
   nested: { count: number }
 }
 
-const defaults: Prefs = { enabled: true, theme: 'system', ids: [], nested: { count: 1 } }
+const defaults: Prefs = {
+  enabled: true,
+  theme: 'system',
+  ids: [],
+  nested: { count: 1 },
+}
 
 describe('createPrefStore', () => {
   it('reads defaults and coerces malformed stored values', async () => {
-    const fake = fakeChrome({ local: { enabled: 'yes', theme: 'dark', ids: [1], nested: null } })
+    const fake = fakeChrome({
+      local: {
+        enabled: 'yes',
+        theme: 'dark',
+        ids: [1],
+        nested: null,
+      },
+    })
     const store = createPrefStore<Prefs>({
       defaults,
       adapter: createChromeAdapter(fake.chrome),
@@ -48,16 +61,28 @@ describe('createPrefStore', () => {
   })
 
   it('keeps typed arrays, nullable values and unknown nested keys, and fills missing nested keys', async () => {
-    const stored = { sizes: [4, 8], limit: 30, nested: { count: 'bad', extra: true } }
+    const stored = {
+      sizes: [4, 8],
+      limit: 30,
+      nested: { count: 'bad', extra: true },
+    }
     const store = createPrefStore({
-      defaults: { sizes: [1], limit: null as number | null, nested: { count: 1, label: 'a' } },
+      defaults: {
+        sizes: [1],
+        limit: null as number | null,
+        nested: { count: 1, label: 'a' },
+      },
       adapter: createChromeAdapter(fakeChrome({ local: stored }).chrome),
     })
 
     await expect(store.get()).resolves.toEqual({
       sizes: [4, 8],
       limit: 30,
-      nested: { count: 1, label: 'a', extra: true },
+      nested: {
+        count: 1,
+        label: 'a',
+        extra: true,
+      },
     })
   })
 
@@ -90,12 +115,10 @@ describe('createPrefStore', () => {
     expect(listener).toHaveBeenCalledWith(expect.objectContaining({ theme: 'dark' }))
 
     vi.clearAllMocks()
-    fake.spies.storage.session.set({ enabled: false })
-    await Promise.resolve()
+    await fake.spies.storage.session.set({ enabled: false })
     expect(listener).not.toHaveBeenCalled()
 
-    fake.spies.storage.local.set({ unrelated: true })
-    await Promise.resolve()
+    await fake.spies.storage.local.set({ unrelated: true })
     expect(listener).not.toHaveBeenCalled()
 
     unsubscribe()

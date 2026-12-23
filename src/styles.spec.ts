@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-
 import { parse } from 'postcss'
 
 const read = (file: string): string => readFileSync(join(import.meta.dirname, file), 'utf8')

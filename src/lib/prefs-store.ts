@@ -89,6 +89,7 @@ export function createPrefStore<T extends object>({
   const resolveAdapter = (): ChromeAdapter => adapter ?? defaultChromeAdapter()
   const storage = (): StorageAreaLikeView => {
     const current = resolveAdapter().storage
+
     return current[area]
   }
   const parseStored = (stored: Record<string, unknown>): T =>

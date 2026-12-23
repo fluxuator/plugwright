@@ -1,8 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-
 import { mergeConfig } from 'vite'
-import type { UserConfig, UserManifest, WxtHooks } from 'wxt'
+import { UserConfig, UserManifest, WxtHooks } from 'wxt'
 
 import { isChromeVersion, nextDevVersion } from './version.ts'
 

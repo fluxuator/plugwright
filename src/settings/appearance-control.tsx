@@ -1,31 +1,5 @@
 import { Theme } from '../lib/appearance.ts'
 
-const APPEARANCE: { value: Theme; label: string }[] = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
-]
-
-/** Appearance as a segmented radio group. Presentation and change notification only. */
-export function AppearanceControl({ current, onChange }: { current: Theme; onChange: (theme: Theme) => void }) {
-  return (
-    <div className="segmented" role="radiogroup" aria-label="Appearance">
-      {APPEARANCE.map((option) => (
-        <label key={option.value} className="segment">
-          <input
-            type="radio"
-            name="appearance"
-            value={option.value}
-            checked={current === option.value}
-            onChange={() => onChange(option.value)}
-          />
-          <span>{option.label}</span>
-        </label>
-      ))}
-    </div>
-  )
-}
-
 export interface SegmentedOption<T extends string> {
   value: T
   label: string
@@ -61,4 +35,15 @@ export function Segmented<T extends string>({
       ))}
     </div>
   )
+}
+
+const APPEARANCE: SegmentedOption<Theme>[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+]
+
+/** Appearance as a segmented radio group. Presentation and change notification only. */
+export function AppearanceControl({ current, onChange }: { current: Theme; onChange: (theme: Theme) => void }) {
+  return <Segmented label="Appearance" name="appearance" value={current} options={APPEARANCE} onChange={onChange} />
 }

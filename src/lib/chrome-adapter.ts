@@ -29,34 +29,36 @@ export interface ChromeAdapter {
   runtime?: typeof chrome.runtime
 }
 
+/** Any part of Chrome may be missing, for example in a page without the storage permission. */
+export interface ChromeLike extends Omit<Partial<ChromeAdapter>, 'storage'> {
+  storage?: Partial<ChromeAdapter['storage']>
+}
+
+/** A missing area reads as empty and ignores writes. */
+function wrapArea(area: StorageAreaLike | undefined): StorageAreaLike {
+  return {
+    get: (keys) => area?.get(keys) ?? Promise.resolve({}),
+    set: (items) => area?.set(items) ?? Promise.resolve(),
+    remove: area?.remove?.bind(area),
+  }
+}
+
 /** Builds the runtime adapter from a Chrome-like object. Defaults to the global `chrome` on first use. */
-export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chrome): ChromeAdapter {
-  const storage = api.storage
+export function createChromeAdapter(api: ChromeLike = globalThis.chrome): ChromeAdapter {
+  const { storage, permissions, runtime } = api
 
   return {
     storage: {
-      local: {
-        get: (keys) => storage?.local?.get(keys) ?? Promise.resolve({}),
-        set: (items) => storage?.local?.set(items) ?? Promise.resolve(),
-        remove: storage?.local?.remove ? (keys) => storage.local.remove!(keys) : undefined,
-      },
-      session: {
-        get: (keys) => storage?.session?.get(keys) ?? Promise.resolve({}),
-        set: (items) => storage?.session?.set(items) ?? Promise.resolve(),
-        remove: storage?.session?.remove ? (keys) => storage.session.remove!(keys) : undefined,
-      },
-      sync: {
-        get: (keys) => storage?.sync?.get(keys) ?? Promise.resolve({}),
-        set: (items) => storage?.sync?.set(items) ?? Promise.resolve(),
-        remove: storage?.sync?.remove ? (keys) => storage.sync.remove!(keys) : undefined,
-      },
+      local: wrapArea(storage?.local),
+      session: wrapArea(storage?.session),
+      sync: wrapArea(storage?.sync),
       onChanged: {
         addListener: (listener) => storage?.onChanged?.addListener(listener),
         removeListener: (listener) => storage?.onChanged?.removeListener(listener),
       },
     },
-    permissions: api.permissions,
-    runtime: api.runtime,
+    permissions,
+    runtime,
   }
 }
 
@@ -64,6 +66,3 @@ export function createChromeAdapter(api: Partial<ChromeAdapter> = globalThis.chr
 export function defaultChromeAdapter(): ChromeAdapter {
   return createChromeAdapter()
 }
-
-/** Kept for API compatibility with older callers. */
-export function resetDefaultChromeAdapter(): void {}

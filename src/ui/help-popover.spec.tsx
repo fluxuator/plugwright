@@ -21,6 +21,7 @@ function renderPopover(props: { heading?: string; sheet?: boolean } = {}) {
 describe('HelpPopover', () => {
   it('opens and closes from the trigger and labels the dialog', () => {
     renderPopover()
+
     const trigger = screen.getByRole('button', { name: 'About tokens' })
     const dialog = document.getElementById('sample-help')!
 
@@ -36,6 +37,7 @@ describe('HelpPopover', () => {
 
   it('closes on Escape and on an outside click', () => {
     renderPopover()
+
     const trigger = screen.getByRole('button', { name: 'About tokens' })
     const dialog = document.getElementById('sample-help')!
 
@@ -50,10 +52,12 @@ describe('HelpPopover', () => {
 
   it('uses a heading as the dialog name, focuses Close and restores trigger focus', () => {
     renderPopover({ heading: 'Related hosts' })
+
     const trigger = screen.getByRole('button', { name: 'About tokens' })
     const dialog = document.getElementById('sample-help')!
 
     fireEvent.click(trigger)
+
     const title = document.getElementById('sample-help-title')!
 
     expect(dialog).toHaveAttribute('aria-labelledby', 'sample-help-title')

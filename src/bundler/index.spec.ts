@@ -1,15 +1,19 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-
-import type { ConfigEnv, UserManifest, Wxt } from 'wxt'
+import { ConfigEnv, UserManifest, Wxt } from 'wxt'
 
 import { defineExtension, requestedVersion } from './index.ts'
 
 const manifest: UserManifest = { name: 'Test', version: '1.2.3' }
 
 function env(browser: string): ConfigEnv {
-  return { browser, manifestVersion: 3, mode: 'production', command: 'build' }
+  return {
+    browser,
+    manifestVersion: 3,
+    mode: 'production',
+    command: 'build',
+  }
 }
 
 async function manifestFor(browser: string): Promise<UserManifest> {

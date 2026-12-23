@@ -7,6 +7,7 @@ import { GitHubLink } from './github-link.tsx'
 describe('GitHubLink', () => {
   it('opens the repository in a new tab with an accessible name', () => {
     render(<GitHubLink href="https://example.test/repo" className="extra" iconClassName="icon-extra" />)
+
     const link = screen.getByRole('link', { name: 'View on GitHub' })
 
     expect(link).toHaveAttribute('href', 'https://example.test/repo')

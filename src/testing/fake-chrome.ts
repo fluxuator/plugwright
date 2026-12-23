@@ -1,17 +1,22 @@
-/**
- * A small in-memory `chrome` for specs of background and page modules. Storage areas keep real values and fire
- * onChanged, permissions answer `contains` from the granted patterns, and tabs are a plain list. Everything else is
- * a spy that does nothing. Install it with `vi.stubGlobal('chrome', fake.chrome)`.
- */
-export interface FakeChrome {
-  chrome: typeof chrome
-  /** The same object as `chrome`, typed as its spies, so specs can assert on calls and set return values. */
-  spies: FakeApi
+import { Mock } from 'vitest'
+
+interface State {
   local: Record<string, unknown>
   session: Record<string, unknown>
   sync: Record<string, unknown>
   grants: string[]
   tabs: chrome.tabs.Tab[]
+}
+
+/**
+ * A small in-memory `chrome` for specs of background and page modules. Storage areas keep real values and fire
+ * onChanged, permissions answer `contains` from the granted patterns, and tabs are a plain list. Everything else is
+ * a spy that does nothing. Install it with `vi.stubGlobal('chrome', fake.chrome)`.
+ */
+export interface FakeChrome extends State {
+  chrome: typeof chrome
+  /** The same object as `chrome`, typed as its spies, so specs can assert on calls and set return values. */
+  spies: FakeApi
 }
 
 type Listener = (...args: unknown[]) => void
@@ -27,14 +32,6 @@ function event() {
   }
 }
 
-interface State {
-  local: Record<string, unknown>
-  session: Record<string, unknown>
-  sync: Record<string, unknown>
-  grants: string[]
-  tabs: chrome.tabs.Tab[]
-}
-
 export interface FakeChromeInit {
   local?: Record<string, unknown>
   session?: Record<string, unknown>
@@ -45,7 +42,19 @@ export interface FakeChromeInit {
   matches?: (target: string, grant: string) => boolean
 }
 
-function parsePattern(value: string): { scheme: string; host: string; port: string } | null {
+/** A spy that resolves to a fixed value. */
+function resolves(): Mock<() => Promise<void>>
+function resolves<T>(value: T): Mock<() => Promise<T>>
+
+function resolves(value?: unknown) {
+  return vi.fn(() => Promise.resolve(value))
+}
+
+function parsePattern(value: string): {
+  scheme: string
+  host: string
+  port: string
+} | null {
   const match = /^(https?|\*):\/\/([^/]+)(?::(\d+))?(\/.*)?$/.exec(value.trim())
 
   if (!match) {
@@ -54,9 +63,13 @@ function parsePattern(value: string): { scheme: string; host: string; port: stri
 
   const host = match[2].toLowerCase()
   const scheme = match[1]
-  const port = match[3] ?? ''
+  const port = (match[3] as string | undefined) ?? ''
 
-  return { scheme, host, port }
+  return {
+    scheme,
+    host,
+    port,
+  }
 }
 
 /** Basic Chrome host-pattern containment, enough for typical permission specs. */
@@ -137,12 +150,17 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
   const covered = (origin: string): boolean => state.grants.some((grant) => grant === origin || matches(origin, grant))
 
   const api = {
-    storage: { local: area('local'), session: area('session'), sync: area('sync'), onChanged },
+    storage: {
+      local: area('local'),
+      session: area('session'),
+      sync: area('sync'),
+      onChanged,
+    },
     permissions: {
       contains: vi.fn(({ origins = [] }: { origins?: string[] }) => Promise.resolve(origins.every(covered))),
       getAll: vi.fn(() => Promise.resolve({ origins: [...state.grants] })),
-      request: vi.fn(() => Promise.resolve(true)),
-      remove: vi.fn(() => Promise.resolve(true)),
+      request: resolves(true),
+      remove: resolves(true),
       onAdded: event(),
       onRemoved: event(),
     },
@@ -153,30 +171,30 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
         return tab ? Promise.resolve(tab) : Promise.reject(new Error(`No tab with id: ${tabId}.`))
       }),
       query: vi.fn(() => Promise.resolve([...state.tabs])),
-      create: vi.fn(() => Promise.resolve({})),
-      reload: vi.fn(() => Promise.resolve()),
+      create: resolves({}),
+      reload: resolves(),
       onUpdated: event(),
       onRemoved: event(),
     },
     scripting: {
-      executeScript: vi.fn(() => Promise.resolve([])),
-      getRegisteredContentScripts: vi.fn(() => Promise.resolve([] as chrome.scripting.RegisteredContentScript[])),
-      registerContentScripts: vi.fn(() => Promise.resolve()),
-      unregisterContentScripts: vi.fn(() => Promise.resolve()),
+      executeScript: resolves([]),
+      getRegisteredContentScripts: resolves([] as chrome.scripting.RegisteredContentScript[]),
+      registerContentScripts: resolves(),
+      unregisterContentScripts: resolves(),
     },
     action: {
-      setIcon: vi.fn(() => Promise.resolve()),
-      setTitle: vi.fn(() => Promise.resolve()),
-      setBadgeText: vi.fn(() => Promise.resolve()),
-      setBadgeBackgroundColor: vi.fn(() => Promise.resolve()),
-      setBadgeTextColor: vi.fn(() => Promise.resolve()),
-      openPopup: vi.fn(() => Promise.resolve()),
+      setIcon: resolves(),
+      setTitle: resolves(),
+      setBadgeText: resolves(),
+      setBadgeBackgroundColor: resolves(),
+      setBadgeTextColor: resolves(),
+      openPopup: resolves(),
     },
     runtime: {
       id: 'test',
       getURL: vi.fn((path: string) => `chrome-extension://test/${path}`),
       sendMessage: vi.fn<(message: unknown) => Promise<unknown>>(() => Promise.resolve(undefined)),
-      openOptionsPage: vi.fn(() => Promise.resolve()),
+      openOptionsPage: resolves(),
       getManifest: vi.fn(() => ({ version: '0.0.0' })),
       onMessage: event(),
       onInstalled: event(),
@@ -185,13 +203,13 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
     webRequest: { onBeforeSendHeaders: event() },
     alarms: {
       onAlarm: event(),
-      create: vi.fn(() => Promise.resolve()),
-      clear: vi.fn(() => Promise.resolve(true)),
+      create: resolves(),
+      clear: resolves(true),
     },
-    commands: { getAll: vi.fn(() => Promise.resolve([] as chrome.commands.Command[])), onCommand: event() },
+    commands: { getAll: resolves([] as chrome.commands.Command[]), onCommand: event() },
     devtools: {
       inspectedWindow: { tabId: state.tabs[0]?.id ?? 1 },
-      panels: { create: vi.fn(() => Promise.resolve({})) },
+      panels: { create: resolves({}) },
     },
   }
 
@@ -210,5 +228,9 @@ export function fakeChrome(init: FakeChromeInit = {}): FakeChrome {
   }
   const api = buildApi(state, init.matches ?? defaultPatternMatches)
 
-  return { chrome: api as unknown as typeof chrome, spies: api, ...state }
+  return {
+    chrome: api as unknown as typeof chrome,
+    spies: api,
+    ...state,
+  }
 }

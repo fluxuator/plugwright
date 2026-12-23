@@ -27,7 +27,11 @@ describe('SettingsApp', () => {
             privacy: 'https://example.test/privacy',
             kofi: 'https://ko-fi.com/demo',
           },
-          trust: { title: 'Private', text: 'Stays here.', checks: ['No tracking'] },
+          trust: {
+            title: 'Private',
+            text: 'Stays here.',
+            checks: ['No tracking'],
+          },
         }}
         version="1.0.0"
       >
@@ -92,8 +96,13 @@ describe('mountSettings', () => {
 
     let unmount = (): void => undefined
 
-    act(() => {
-      unmount = mountSettings({ app, adapter, target, content: Content })
+    await act(() => {
+      unmount = mountSettings({
+        app,
+        adapter,
+        target,
+        content: Content,
+      })
     })
 
     expect(await screen.findByText('Count 1')).toBeInTheDocument()
@@ -103,13 +112,18 @@ describe('mountSettings', () => {
     await act(() => store.set({ count: 2 }))
     expect(await screen.findByText('Count 2')).toBeInTheDocument()
 
-    act(() => unmount())
+    await act(() => unmount())
     expect(target).toBeEmptyDOMElement()
   })
 
   it('explains a missing target', () => {
-    expect(() => mountSettings({ app, content: () => null, target: null, adapter: createChromeAdapter({}) })).toThrow(
-      'needs an element with id "app"'
-    )
+    expect(() =>
+      mountSettings({
+        app,
+        content: () => null,
+        target: null,
+        adapter: createChromeAdapter({}),
+      })
+    ).toThrow('needs an element with id "app"')
   })
 })

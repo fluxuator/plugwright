@@ -74,6 +74,7 @@ export function followThemePreference(options: FollowThemeOptions = {}): () => v
     options.getTheme ??
     (async (): Promise<Theme> => {
       const stored = await adapter.storage.local.get(null)
+
       return isTheme(stored[THEME_KEY]) ? stored[THEME_KEY] : 'system'
     })
 

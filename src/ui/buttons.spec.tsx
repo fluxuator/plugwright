@@ -46,6 +46,7 @@ describe('PopupStateAction', () => {
 
   it('combines the label and action into the accessible name and runs the click', () => {
     const onClick = vi.fn()
+
     render(<PopupStateAction visual={<span>Radar</span>} label="Waiting" actionLabel="Pause" onClick={onClick} />)
 
     const button = screen.getByRole('button', { name: 'Waiting: Pause' })

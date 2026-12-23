@@ -33,6 +33,15 @@ export function EmptyState({
   /** Panel only: a ready visual, such as an animated or branded mark, instead of the icon in a circle. */
   visual?: ComponentChildren
 }) {
+  const content = (
+    <>
+      <p className="empty-title">{title}</p>
+      <p className="empty-description">{description}</p>
+      {actions !== undefined && <div className="empty-actions">{actions}</div>}
+      {hint !== undefined && <div className="empty-hint">{hint}</div>}
+    </>
+  )
+
   if (variant === 'panel') {
     return (
       <div className="empty-state is-panel" data-testid="empty-state">
@@ -43,10 +52,7 @@ export function EmptyState({
             <Icon name={icon} className="empty-visual-icon" />
           </span>
         )}
-        <p className="empty-title">{title}</p>
-        <p className="empty-description">{description}</p>
-        {actions !== undefined && <div className="empty-actions">{actions}</div>}
-        {hint !== undefined && <div className="empty-hint">{hint}</div>}
+        {content}
       </div>
     )
   }
@@ -57,10 +63,7 @@ export function EmptyState({
     <div className="empty-state" data-testid="empty-state">
       {lead}
       {tone !== 'neutral' ? <span className={`empty-badge empty-badge-${tone}`}>{iconNode}</span> : iconNode}
-      <p className="empty-title">{title}</p>
-      <p className="empty-description">{description}</p>
-      {actions !== undefined && <div className="empty-actions">{actions}</div>}
-      {hint !== undefined && <div className="empty-hint">{hint}</div>}
+      {content}
     </div>
   )
 }

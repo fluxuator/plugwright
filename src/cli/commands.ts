@@ -33,6 +33,14 @@ export const HELP = `Usage: pw <command> [options]
 
 Options go to the tool behind the command, for example: pw build -b firefox`
 
+function invoke(pkg: string, args: string[], bin = pkg): Invocation {
+  return {
+    pkg,
+    bin,
+    args,
+  }
+}
+
 function configArgs(cwd: string, args: string[]): string[] {
   if (args.some((arg) => arg === '-c' || arg === '--config' || arg.startsWith('--config='))) {
     return []
@@ -46,20 +54,21 @@ function configArgs(cwd: string, args: string[]): string[] {
 /** Maps a `pw` command to the tool that runs it, or returns undefined for an unknown command. */
 export function resolveCommand(command: string, args: string[], cwd: string): Invocation | undefined {
   if (Object.hasOwn(BUILD_COMMANDS, command)) {
-    return { pkg: 'wxt', bin: 'wxt', args: [...BUILD_COMMANDS[command], ...args, ...configArgs(cwd, args)] }
+    return invoke('wxt', [...BUILD_COMMANDS[command], ...args, ...configArgs(cwd, args)])
   }
 
   switch (command) {
     case 'submit':
-      return { pkg: 'wxt', bin: 'wxt', args: ['submit', ...args] }
+      return invoke('wxt', ['submit', ...args])
     case 'test':
-      return { pkg: 'vitest', bin: 'vitest', args: args.includes('--watch') ? args : ['run', ...args] }
+      return invoke('vitest', args.includes('--watch') ? args : ['run', ...args])
     case 'lint':
-      return { pkg: 'eslint', bin: 'eslint', args: args.length > 0 ? args : ['.'] }
+      return invoke('eslint', args.length > 0 ? args : ['.'])
     case 'format':
-      return { pkg: 'prettier', bin: 'prettier', args: args.length > 0 ? args : ['--write', '.'] }
+      return invoke('prettier', args.length > 0 ? args : ['--write', '.'])
     case 'typecheck':
-      return { pkg: 'typescript', bin: 'tsc', args: ['--noEmit', ...args] }
+      return invoke('typescript', ['--noEmit', ...args], 'tsc')
+
     default:
       return undefined
   }

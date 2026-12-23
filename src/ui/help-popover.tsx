@@ -143,7 +143,12 @@ export function HelpPopover({
       style={
         sheet || anchor === null
           ? undefined
-          : { position: 'fixed', top: `${anchor.top}px`, left: `${anchor.left}px`, right: 'auto' }
+          : {
+              position: 'fixed',
+              top: `${anchor.top}px`,
+              left: `${anchor.left}px`,
+              right: 'auto',
+            }
       }
       id={id}
       role="dialog"

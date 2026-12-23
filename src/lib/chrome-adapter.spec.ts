@@ -1,4 +1,4 @@
-import { createChromeAdapter, defaultChromeAdapter, resetDefaultChromeAdapter } from './chrome-adapter.ts'
+import { createChromeAdapter, defaultChromeAdapter } from './chrome-adapter.ts'
 
 describe('createChromeAdapter', () => {
   it('forwards storage calls to local and session areas', async () => {
@@ -9,9 +9,21 @@ describe('createChromeAdapter', () => {
     const removeListener = vi.fn()
     const api = {
       storage: {
-        local: { get, set, remove },
-        session: { get, set, remove },
-        sync: { get, set, remove },
+        local: {
+          get,
+          set,
+          remove,
+        },
+        session: {
+          get,
+          set,
+          remove,
+        },
+        sync: {
+          get,
+          set,
+          remove,
+        },
         onChanged: { addListener, removeListener },
       },
     }
@@ -25,6 +37,7 @@ describe('createChromeAdapter', () => {
     await adapter.storage.session.remove!(['key'])
 
     const listener = vi.fn()
+
     adapter.storage.onChanged.addListener(listener as never)
     adapter.storage.onChanged.removeListener(listener as never)
     expect(get).toHaveBeenCalledTimes(2)
@@ -45,11 +58,16 @@ describe('createChromeAdapter', () => {
 
   it('creates a fresh adapter bound to the current global chrome', () => {
     const original = globalThis.chrome
-    const fake = { storage: { local: { get: vi.fn() }, session: {}, onChanged: {} } } as unknown as typeof chrome
+    const fake = {
+      storage: {
+        local: { get: vi.fn() },
+        session: {},
+        onChanged: {},
+      },
+    } as unknown as typeof chrome
 
     globalThis.chrome = fake
     expect(defaultChromeAdapter().storage.local.get).not.toBe(createChromeAdapter({}).storage.local.get)
-    expect(() => resetDefaultChromeAdapter()).not.toThrow()
     globalThis.chrome = original
   })
 })

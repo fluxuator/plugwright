@@ -1,9 +1,20 @@
 // @vitest-environment jsdom
 import { syncScrollEdges } from './scroll-edges.ts'
 
-function setLayout(element: HTMLElement, values: { scrollTop: number; clientHeight: number; scrollHeight: number }) {
+function setLayout(
+  element: HTMLElement,
+  values: {
+    scrollTop: number
+    clientHeight: number
+    scrollHeight: number
+  }
+) {
   Object.defineProperties(element, {
-    scrollTop: { value: values.scrollTop, configurable: true, writable: true },
+    scrollTop: {
+      value: values.scrollTop,
+      configurable: true,
+      writable: true,
+    },
     clientHeight: { value: values.clientHeight, configurable: true },
     scrollHeight: { value: values.scrollHeight, configurable: true },
   })
@@ -19,7 +30,11 @@ describe('syncScrollEdges', () => {
     expect(frame.hasAttribute('data-fade-top')).toBe(false)
     expect(frame.hasAttribute('data-fade-bottom')).toBe(false)
 
-    setLayout(list, { scrollTop: 40, clientHeight: 100, scrollHeight: 300 })
+    setLayout(list, {
+      scrollTop: 40,
+      clientHeight: 100,
+      scrollHeight: 300,
+    })
     syncScrollEdges(list)
     expect(frame.hasAttribute('data-fade-top')).toBe(true)
     expect(frame.hasAttribute('data-fade-bottom')).toBe(true)

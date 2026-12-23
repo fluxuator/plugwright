@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { createChromeAdapter } from './chrome-adapter.ts'
+import { fakeChrome } from '../testing/fake-chrome.ts'
+
 import {
   applyTheme,
   FALLBACK_ICON_THEME,
@@ -10,7 +11,12 @@ import {
   REDUCED_MOTION_KEY,
   SYSTEM_DARK_KEY,
 } from './appearance.ts'
-import { fakeChrome } from '../testing/fake-chrome.ts'
+import { createChromeAdapter } from './chrome-adapter.ts'
+
+const nextTask = () =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, 0)
+  })
 
 describe('appearance helpers', () => {
   it('maps the stored theme and system flag to an icon theme', () => {
@@ -87,16 +93,16 @@ describe('followThemePreference', () => {
     const stop = followThemePreference({ adapter, root })
 
     await adapter.storage.local.set({ theme: 'dark' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await nextTask()
     expect(root.dataset.theme).toBe('dark')
 
     await adapter.storage.session.set({ theme: 'light' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await nextTask()
     expect(root.dataset.theme).toBe('dark')
 
     stop()
     await adapter.storage.local.set({ theme: 'light' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await nextTask()
     expect(root.dataset.theme).toBe('dark')
   })
 
@@ -104,10 +110,14 @@ describe('followThemePreference', () => {
     const fake = fakeChrome()
     const adapter = createChromeAdapter(fake.chrome)
     const root = document.createElement('div')
-    const stop = followThemePreference({ adapter, root, getTheme: () => Promise.resolve('light') })
+    const stop = followThemePreference({
+      adapter,
+      root,
+      getTheme: () => Promise.resolve('light'),
+    })
 
     await adapter.storage.local.set({ theme: 'dark' })
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await nextTask()
     expect(root.dataset.theme).toBe('light')
     stop()
   })
