@@ -5,12 +5,14 @@ on [WXT](https://wxt.dev), and your project only sees Plugwright.
 
 ## Install
 
-The package is not published yet. Build it with `pnpm build`, then link it from the extension:
-
 ```sh
-pnpm add -D link:../plugwright wxt
-pnpm add preact
+pnpm add @fluxuator/plugwright preact
+pnpm add -D wxt vite
 ```
+
+Plugwright is made for my own extensions. You are welcome to use it, but the API can change in any 0.x release.
+
+To try local changes in an extension, run `pnpm build` here and `pnpm link ../plugwright` there.
 
 ## Configure
 
