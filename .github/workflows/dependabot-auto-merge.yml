@@ -25,7 +25,10 @@ jobs:
           steps.metadata.outputs.dependency-type == 'direct:development' &&
           steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
           !contains(steps.metadata.outputs.dependency-names, 'semantic-release') &&
-          !contains(steps.metadata.outputs.dependency-names, 'conventional-changelog')
+          !contains(steps.metadata.outputs.dependency-names, 'conventional-changelog') &&
+          !contains(steps.metadata.outputs.dependency-names, 'vite') &&
+          !contains(steps.metadata.outputs.dependency-names, 'typescript') &&
+          !contains(steps.metadata.outputs.dependency-names, 'sass')
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
