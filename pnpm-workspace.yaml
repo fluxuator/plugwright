@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - eslint-config-fluxuator@5.1.4
