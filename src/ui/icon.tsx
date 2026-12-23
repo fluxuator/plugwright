@@ -12,8 +12,12 @@ interface IconProps {
   'data-pw'?: string
 }
 
-/** The shapes of an SVG file, without its <svg> element. */
-const shapesOf = (svg: string) => svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'))
+/** The shapes of an SVG file, without its <svg> element and without the line breaks, which would become text. */
+const shapesOf = (svg: string) =>
+  svg
+    .slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'))
+    .replace(/>\s+</g, '><')
+    .trim()
 
 /** Decorative inline icon. Colour follows the surrounding text colour through currentColor. */
 export const Icon = ({ name, className = 'icon', strokeWidth = 2, 'data-pw': hook }: IconProps) => (

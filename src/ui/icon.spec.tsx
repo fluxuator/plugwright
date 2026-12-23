@@ -17,6 +17,12 @@ describe('Icon', () => {
     expect(svg?.querySelectorAll('polyline')).toHaveLength(1)
   })
 
+  it('adds no text, so the text of a button stays its label', () => {
+    const { container } = render(<Icon name="help" />)
+
+    expect(container.textContent).toBe('')
+  })
+
   it('accepts a custom class and stroke width', () => {
     const { container } = render(<Icon name="help" className="custom-icon" strokeWidth={1.75} />)
 
