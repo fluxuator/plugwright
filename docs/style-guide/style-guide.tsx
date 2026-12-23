@@ -1,5 +1,5 @@
 import { ComponentChildren } from 'preact'
-import { useState } from 'preact/hooks'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { applyTheme, Theme } from '#lib/appearance.ts'
 import {
@@ -14,17 +14,21 @@ import {
 import { IconName, SHAPES } from '#ui/icons.ts'
 import {
   ActionButton,
+  BottomActions,
   CountBadge,
   EmptyState,
   ErrorStatus,
   FieldError,
   Footer,
+  GitHubLink,
   HelpIcon,
   HelpPopover,
   Icon,
   InfoChip,
   PopupStateAction,
+  StateCircle,
   SuccessStatus,
+  syncScrollEdges,
 } from '#ui/index.ts'
 
 const ICONS = Object.keys(SHAPES) as IconName[]
@@ -98,6 +102,26 @@ function Preferences() {
   )
 }
 
+function ScrollList() {
+  const listRef = useRef<HTMLUListElement>(null)
+
+  useLayoutEffect(() => {
+    if (listRef.current) {
+      syncScrollEdges(listRef.current)
+    }
+  }, [])
+
+  return (
+    <div className="scroll-frame demo-scroll">
+      <ul ref={listRef} className="scroll-list" onScroll={(event) => syncScrollEdges(event.currentTarget)}>
+        {ICONS.slice(0, 12).map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Components() {
   const [paused, setPaused] = useState(false)
 
@@ -153,6 +177,30 @@ function Components() {
             swapLabel
             onClick={() => setPaused(!paused)}
           />
+        </div>
+      </Sample>
+      <Sample title="State circle">
+        <div className="demo-row">
+          <StateCircle>
+            <Icon name="globe" className="popup-state-icon" />
+          </StateCircle>
+          <StateCircle passive>
+            <Icon name="ban" className="popup-state-icon" />
+          </StateCircle>
+        </div>
+      </Sample>
+      <Sample title="Bottom actions">
+        <BottomActions>
+          <ActionButton tone="enable" icon="check" label="Allow" onClick={() => undefined} />
+          <ActionButton tone="secondary" icon="close" label="Cancel" onClick={() => undefined} />
+        </BottomActions>
+      </Sample>
+      <Sample title="Scroll list with edge fades">
+        <ScrollList />
+      </Sample>
+      <Sample title="GitHub link">
+        <div className="demo-row">
+          <GitHubLink href={GITHUB} />
         </div>
       </Sample>
       <Sample title="Empty state">

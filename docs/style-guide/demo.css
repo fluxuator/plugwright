@@ -40,6 +40,18 @@
   height: 20px;
 }
 
+.demo-scroll {
+  --fade-surface: var(--panel);
+
+  height: 120px;
+  margin-top: var(--space-md);
+}
+
+.demo-scroll .scroll-list {
+  height: 100%;
+  overflow-y: auto;
+}
+
 .demo-swatch {
   width: 100%;
   height: 36px;

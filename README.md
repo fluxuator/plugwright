@@ -106,7 +106,7 @@ without its link or text is not shown.
 
 ## Style guide
 
-`pnpm demo` opens a page with every component, icon and color, in the light and dark themes.
+`pnpm styleguide` (after `pnpm install`) opens a page from `docs/style-guide/` with every component, icon and color, in the light and dark themes.
 
 ## Exports
 

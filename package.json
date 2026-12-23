@@ -57,7 +57,7 @@
     "./settings.css": "./src/settings.css"
   },
   "scripts": {
-    "demo": "vite demo --config demo/vite.config.ts --open",
+    "styleguide": "vite docs/style-guide --config docs/style-guide/vite.config.ts --open",
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",

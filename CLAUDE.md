@@ -5,4 +5,4 @@
 - Turn off a lint rule next to the code with `eslint-disable` and a reason, not in `eslint.config.mjs`.
 - Import from another folder with `#` (`#lib/appearance.ts`), which starts at `src/`. Keep `./` inside a folder.
 - After a change run `pnpm lint --fix`, `pnpm format:fix`, `pnpm check-types` and `pnpm test`.
-- Look at UI changes with `pnpm demo`, in both themes.
+- Look at UI changes with `pnpm styleguide`, in both themes.
