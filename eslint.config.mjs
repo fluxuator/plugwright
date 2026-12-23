@@ -1,14 +1,11 @@
-import {allSupportedFiles} from 'eslint-config-fluxuator/config'
 import a11yConfig from 'eslint-config-fluxuator/a11y'
+import { allSupportedFiles } from 'eslint-config-fluxuator/config'
 import reactConfig from 'eslint-config-fluxuator/react'
 import reactTypedConfig from 'eslint-config-fluxuator/react/typed'
 import reactTestingLibraryConfig from 'eslint-config-fluxuator/react-testing-library'
 import vitestConfig from 'eslint-config-fluxuator/vitest'
 
 export default [
-  {
-    ignores: ['**/dist/**', '**/.wxt/**', 'coverage/**', 'node_modules/**', 'eslint.config.mjs'],
-  },
   ...reactConfig,
   ...reactTypedConfig,
   ...reactTestingLibraryConfig,
@@ -24,7 +21,7 @@ export default [
   {
     files: ['**/*.{ts,tsx}'],
     rules: {
-      'func-style': ['warn', 'expression', {allowArrowFunctions: true}],
+      'func-style': ['warn', 'expression', { allowArrowFunctions: true }],
       'prefer-arrow-callback': 'warn',
       // The list replaces the one of the shared config, so it repeats its WithStatement
       'no-restricted-syntax': [
