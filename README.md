@@ -1,5 +1,10 @@
 # Plugwright
 
+[![CI](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml/badge.svg)](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/%40fluxuator%2Fplugwright)](https://www.npmjs.com/package/@fluxuator/plugwright)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js 26 or later](https://img.shields.io/badge/node-%3E%3D26-brightgreen.svg)](.nvmrc)
+
 Shared foundation for browser extensions: build setup, `pw` command, UI kit and a ready Settings page. The build runs
 on [WXT](https://wxt.dev), and your project only sees Plugwright.
 
