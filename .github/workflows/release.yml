@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Checks and build
+    name: Lint, types and tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -45,7 +45,25 @@ jobs:
       - name: Test
         run: pnpm test
 
-      # The build tools run here, without publish rights. The release job gets only their output.
+  # A job of its own, so no check tool can change what gets published.
+  build:
+    name: Build the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
       - name: Build the package
         run: pnpm build
 
@@ -57,7 +75,7 @@ jobs:
 
   release:
     name: Publish to npm
-    needs: checks
+    needs: [checks, build]
     runs-on: ubuntu-latest
     # The npm trusted publisher names this environment, and only main can deploy to it.
     environment: npm
@@ -89,7 +107,7 @@ jobs:
           name: dist
           path: dist
 
-      # The checks ran in a job without publish rights, so npm must not run the package scripts again here.
+      # The checks and the build ran without publish rights, so npm must not run the package scripts again here.
       - name: Release
         run: node_modules/.bin/semantic-release
         env:

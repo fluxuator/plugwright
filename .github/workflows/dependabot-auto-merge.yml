@@ -23,13 +23,22 @@ jobs:
       - if: >-
           steps.metadata.outputs.update-type == 'version-update:semver-patch' &&
           steps.metadata.outputs.dependency-type == 'direct:development' &&
-          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
-          !contains(steps.metadata.outputs.dependency-names, 'semantic-release') &&
-          !contains(steps.metadata.outputs.dependency-names, 'conventional-changelog') &&
-          !contains(steps.metadata.outputs.dependency-names, 'vite') &&
-          !contains(steps.metadata.outputs.dependency-names, 'typescript') &&
-          !contains(steps.metadata.outputs.dependency-names, 'sass')
-        run: gh pr merge --auto --squash "$PR_URL"
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn'
+        # Only tools that never run in the build or the release job merge on their own. A new tool waits for a person.
+        run: |
+          set -f
+          for name in ${NAMES//,/ }; do
+            case "$name" in
+              eslint | eslint-* | @eslint/* | prettier | vitest | @vitest/* | @types/* | @testing-library/* | \
+                @commitlint/* | husky | lint-staged | playwright | storybook | @storybook/*) ;;
+              *)
+                echo "$name needs a review"
+                exit 0
+                ;;
+            esac
+          done
+          gh pr merge --auto --squash "$PR_URL"
         env:
+          NAMES: ${{ steps.metadata.outputs.dependency-names }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
