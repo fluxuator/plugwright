@@ -11,4 +11,6 @@ interface HelpIconProps {
  * The one Help icon: circle-help at a 1.75px stroke. Its colour comes from --help-icon (hover --help-icon-hover),
  * never from the text around it. Use it inside a HelpPopover trigger, which gives the 24px hit area.
  */
-export const HelpIcon = ({ size }: HelpIconProps) => <Icon name="help" className={`help-icon help-icon-${size}`} />
+export const HelpIcon = ({ size }: HelpIconProps) => (
+  <Icon name="help" className={`help-icon help-icon-${size}`} strokeWidth={1.75} />
+)

@@ -45,7 +45,7 @@ import triangle from '../assets/icons/triangle.svg?raw'
 
 /**
  * The source of every icon, one SVG file each in `src/assets/icons`. To change an icon, replace its file and keep the
- * 256x256 viewBox of Phosphor (https://phosphoricons.com, regular weight). Only the shapes inside <svg> are used.
+ * 24x24 viewBox. Only the shapes inside <svg> are used: the Icon component sets the stroke and colour.
  */
 export const ICONS = {
   keyboard,
