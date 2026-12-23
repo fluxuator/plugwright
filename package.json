@@ -9,12 +9,17 @@
     "type": "git",
     "url": "git@github.com:fluxuator/plugwright.git"
   },
+  "bin": {
+    "pw": "./dist/cli/index.js",
+    "plugwright": "./dist/cli/index.js"
+  },
   "files": [
     "dist",
     "src/theme.css",
     "src/settings.css",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "src/assets"
   ],
   "exports": {
     "./vite": {
@@ -38,7 +43,11 @@
       "import": "./dist/testing/index.js"
     },
     "./theme.css": "./src/theme.css",
-    "./settings.css": "./src/settings.css"
+    "./settings.css": "./src/settings.css",
+    "./wxt": {
+      "types": "./dist/wxt/index.d.ts",
+      "import": "./dist/wxt/index.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -55,7 +64,13 @@
     "node": ">=26"
   },
   "peerDependencies": {
-    "preact": "^11.0.0"
+    "preact": "^11.0.0",
+    "wxt": "^0.21.5"
+  },
+  "peerDependenciesMeta": {
+    "wxt": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "5.30.9",

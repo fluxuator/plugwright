@@ -1,5 +1,8 @@
 # WXT build backend for plugwright Implementation Plan
 
+> Superseded on 2026-12-23. WXT is an optional peer dependency behind `defineExtension` (`src/wxt`) and the `pw` command
+> (`src/cli`). Moving JWT-Radar to `src/entrypoints/` is still open. See the README for the current API.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Consumers keep their paths and `pnpm` script names. Build, dev and zip run through `plugwright <command>`, which uses WXT internally.

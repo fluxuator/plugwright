@@ -6,7 +6,7 @@ import vitestConfig from 'eslint-config-fluxuator/vitest'
 
 export default [
   {
-    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'eslint.config.mjs'],
+    ignores: ['**/dist/**', '**/.wxt/**', 'coverage/**', 'node_modules/**', 'eslint.config.mjs'],
   },
   ...reactConfig,
   ...reactTypedConfig,

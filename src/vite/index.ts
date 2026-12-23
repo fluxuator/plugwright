@@ -11,12 +11,19 @@ export interface VersionPaths {
   root?: string
   manifestPath?: string
   counterFile?: string
+  /** Base version. Without it the version comes from the manifest file. */
+  version?: string
 }
 
 /** Next local build version: `<manifest version>.<n>`, with `n` kept in `.dev-build-number`. */
-export function nextDevVersion({ root = process.cwd(), manifestPath, counterFile }: VersionPaths = {}): string {
+export function nextDevVersion({
+  root = process.cwd(),
+  manifestPath,
+  counterFile,
+  version,
+}: VersionPaths = {}): string {
   const manifestFile = manifestPath ? resolve(root, manifestPath) : resolve(root, 'public/manifest.json')
-  const base = (JSON.parse(readFileSync(manifestFile, 'utf8')) as { version: string }).version
+  const base = version ?? (JSON.parse(readFileSync(manifestFile, 'utf8')) as { version: string }).version
   const counter = counterFile ? resolve(root, counterFile) : resolve(root, '.dev-build-number')
   const previous = existsSync(counter) ? Number(readFileSync(counter, 'utf8').trim()) : 0
   const next = (Number.isInteger(previous) && previous > 0 ? previous : 0) + 1

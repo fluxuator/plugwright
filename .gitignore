@@ -4,3 +4,7 @@ coverage/
 *.tsbuildinfo
 .dev-build-number
 .DS_Store
+
+.output/
+.wxt/
+examples/*/dist/
