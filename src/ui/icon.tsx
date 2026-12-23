@@ -13,32 +13,30 @@ interface IconProps {
 }
 
 /** Decorative inline icon. Colour follows the surrounding text colour through currentColor. */
-export function Icon({ name, className = 'icon', strokeWidth = 2, 'data-pw': hook }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      data-pw={hook}
-      aria-hidden="true"
-      focusable="false"
-      fill="none"
-      stroke="currentColor"
-      stroke-width={strokeWidth}
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      {SHAPES[name].map((shape) => (
-        <ShapeNode key={JSON.stringify(shape)} shape={shape} />
-      ))}
-    </svg>
-  )
-}
+export const Icon = ({ name, className = 'icon', strokeWidth = 2, 'data-pw': hook }: IconProps) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={className}
+    data-pw={hook}
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+    stroke="currentColor"
+    stroke-width={strokeWidth}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    {SHAPES[name].map((shape) => (
+      <ShapeNode key={JSON.stringify(shape)} shape={shape} />
+    ))}
+  </svg>
+)
 
 interface ShapeNodeProps {
   shape: Shape
 }
 
-function ShapeNode({ shape }: ShapeNodeProps) {
+const ShapeNode = ({ shape }: ShapeNodeProps) => {
   switch (shape.tag) {
     case 'path':
       return <path {...shape.attrs} />

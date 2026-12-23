@@ -6,7 +6,7 @@ import { findBin, HELP, resolveCommand } from './commands.ts'
 const [command = 'help', ...args] = process.argv.slice(2)
 const cwd = process.cwd()
 
-function run(): void {
+const run = (): void => {
   if (command === 'help' || command === '--help' || command === '-h') {
     process.stdout.write(`${HELP}\n`)
 

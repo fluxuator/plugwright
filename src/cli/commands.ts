@@ -34,15 +34,13 @@ export const HELP = `Usage: pw <command> [options]
 
 Options go to the tool behind the command, for example: pw build -b firefox`
 
-function invoke(pkg: string, args: string[], bin = pkg): Invocation {
-  return {
-    pkg,
-    bin,
-    args,
-  }
-}
+const invoke = (pkg: string, args: string[], bin = pkg): Invocation => ({
+  pkg,
+  bin,
+  args,
+})
 
-function configArgs(cwd: string, args: string[]): string[] {
+const configArgs = (cwd: string, args: string[]): string[] => {
   if (args.some((arg) => arg === '-c' || arg === '--config' || arg.startsWith('--config='))) {
     return []
   }
@@ -53,7 +51,7 @@ function configArgs(cwd: string, args: string[]): string[] {
 }
 
 /** Maps a `pw` command to the tool that runs it, or returns undefined for an unknown command. */
-export function resolveCommand(command: string, args: string[], cwd: string): Invocation | undefined {
+export const resolveCommand = (command: string, args: string[], cwd: string): Invocation | undefined => {
   if (Object.hasOwn(BUILD_COMMANDS, command)) {
     return invoke('wxt', [...BUILD_COMMANDS[command], ...args, ...configArgs(cwd, args)])
   }
@@ -76,7 +74,7 @@ export function resolveCommand(command: string, args: string[], cwd: string): In
 }
 
 /** Finds the script of a tool installed in the project or in a parent folder. */
-export function findBin(pkg: string, bin: string, cwd: string): string {
+export const findBin = (pkg: string, bin: string, cwd: string): string => {
   for (let dir = cwd; ; dir = dirname(dir)) {
     const folder = join(dir, 'node_modules', pkg)
     const file = join(folder, 'package.json')

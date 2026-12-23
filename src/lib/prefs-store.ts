@@ -17,38 +17,33 @@ export interface CreatePrefStoreOptions<T extends object> {
   area?: StorageAreaName
 }
 
-export function isBoolean(value: unknown): value is boolean {
-  return typeof value === 'boolean'
-}
+export const isBoolean = (value: unknown): value is boolean => typeof value === 'boolean'
 
-export function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === 'string')
-}
+export const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string')
 
-export function asBoolean(value: unknown, fallback: boolean): boolean {
-  return typeof value === 'boolean' ? value : fallback
-}
+export const asBoolean = (value: unknown, fallback: boolean): boolean => (typeof value === 'boolean' ? value : fallback)
 
-export function asEnum<const T extends readonly string[]>(value: unknown, options: T, fallback: T[number]): T[number] {
-  return typeof value === 'string' && options.includes(value) ? value : fallback
-}
+export const asEnum = <const T extends readonly string[]>(
+  value: unknown,
+  options: T,
+  fallback: T[number]
+): T[number] => (typeof value === 'string' && options.includes(value) ? value : fallback)
 
-export function asStringArray(value: unknown, fallback: string[] = []): string[] {
-  return isStringArray(value) ? value : fallback
-}
+export const asStringArray = (value: unknown, fallback: string[] = []): string[] =>
+  isStringArray(value) ? value : fallback
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
 
 /** The first default item sets the item type. An empty default array holds strings; use `parse` for other types. */
-function coerceArray(fallback: unknown[], value: unknown): unknown[] {
+const coerceArray = (fallback: unknown[], value: unknown): unknown[] => {
   const itemType = fallback.length > 0 ? typeof fallback[0] : 'string'
 
   return Array.isArray(value) && value.every((item) => typeof item === itemType) ? (value as unknown[]) : [...fallback]
 }
 
-function coerceValue(fallback: unknown, value: unknown): unknown {
+const coerceValue = (fallback: unknown, value: unknown): unknown => {
   if (Array.isArray(fallback)) {
     return coerceArray(fallback, value)
   }
@@ -66,26 +61,22 @@ function coerceValue(fallback: unknown, value: unknown): unknown {
   return typeof value === typeof fallback ? value : fallback
 }
 
-function coerceRecord(defaults: Record<string, unknown>, stored: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(
-    Object.entries(defaults).map(([key, fallback]) => [key, coerceValue(fallback, stored[key])])
-  )
-}
+const coerceRecord = (defaults: Record<string, unknown>, stored: Record<string, unknown>): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(defaults).map(([key, fallback]) => [key, coerceValue(fallback, stored[key])]))
 
-function coerceByDefault<T extends object>(defaults: T, stored: Record<string, unknown>): T {
-  return coerceRecord(defaults as Record<string, unknown>, stored) as T
-}
+const coerceByDefault = <T extends object>(defaults: T, stored: Record<string, unknown>): T =>
+  coerceRecord(defaults as Record<string, unknown>, stored) as T
 
 /**
  * Creates a typed preference store over `chrome.storage`. Malformed or missing values fall back to defaults,
  * so older or damaged storage keeps working without a migration step.
  */
-export function createPrefStore<T extends object>({
+export const createPrefStore = <T extends object>({
   defaults,
   parse,
   adapter,
   area = 'local',
-}: CreatePrefStoreOptions<T>): PrefStore<T> {
+}: CreatePrefStoreOptions<T>): PrefStore<T> => {
   const resolveAdapter = (): ChromeAdapter => adapter ?? defaultChromeAdapter()
   const storage = (): StorageAreaLikeView => {
     const current = resolveAdapter().storage

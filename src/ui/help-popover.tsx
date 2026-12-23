@@ -36,7 +36,7 @@ export interface HelpPopoverProps {
  * A trigger that shows a dialog next to it. Escape and a click outside close it. The popover is absolutely
  * positioned, so an open popover never changes the height of the page it sits in.
  */
-export function HelpPopover({
+export const HelpPopover = ({
   id,
   dialogLabel,
   triggerClassName,
@@ -45,7 +45,7 @@ export function HelpPopover({
   heading,
   sheet = false,
   children,
-}: PropsWithChildren<HelpPopoverProps>) {
+}: PropsWithChildren<HelpPopoverProps>) => {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)

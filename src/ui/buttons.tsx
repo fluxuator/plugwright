@@ -27,26 +27,22 @@ interface ActionButtonProps {
 }
 
 /** The one popup action button: an icon, a label and a tone. Every state builds its actions from this. */
-export function ActionButton({ tone, icon, label, onClick }: ActionButtonProps) {
-  return (
-    <button type="button" className={`button ${TONE_CLASSES[tone]}`} onClick={onClick}>
-      <Icon name={icon} className="button-icon" />
-      {label}
-    </button>
-  )
-}
+export const ActionButton = ({ tone, icon, label, onClick }: ActionButtonProps) => (
+  <button type="button" className={`button ${TONE_CLASSES[tone]}`} onClick={onClick}>
+    <Icon name={icon} className="button-icon" />
+    {label}
+  </button>
+)
 
 /**
  * The shared bottom action area of the popup: the primary action a state needs (and at most one secondary action),
  * directly above the footer. Buttons fill the width. It sits outside any scrolling content and has no fixed height.
  */
-export function BottomActions({ children }: PropsWithChildren) {
-  return (
-    <div className={styles['popup-actions']} data-pw="popup-actions">
-      {children}
-    </div>
-  )
-}
+export const BottomActions = ({ children }: PropsWithChildren) => (
+  <div className={styles['popup-actions']} data-pw="popup-actions">
+    {children}
+  </div>
+)
 
 interface StateCircleProps {
   passive?: boolean
@@ -56,16 +52,14 @@ interface StateCircleProps {
  * A circular popup state visual: an illustration or an icon in one circle. Interactive states are buttons around it. Passive
  * states (Unsupported, Not allowed, Reload) use the same circle without elevation or hover.
  */
-export function StateCircle({ children, passive = false }: PropsWithChildren<StateCircleProps>) {
-  return (
-    <span
-      className={cn(styles['popup-state-circle'], passive && styles['popup-state-passive'])}
-      data-pw="popup-state-circle"
-    >
-      {children}
-    </span>
-  )
-}
+export const StateCircle = ({ children, passive = false }: PropsWithChildren<StateCircleProps>) => (
+  <span
+    className={cn(styles['popup-state-circle'], passive && styles['popup-state-passive'])}
+    data-pw="popup-state-circle"
+  >
+    {children}
+  </span>
+)
 
 /**
  * The one circular action of a popup state. The circle and the label are one button, so a click on either runs it and
@@ -107,7 +101,7 @@ const OVERLAY_GLYPHS: Record<OverlayGlyph, { viewBox: string; node: ComponentChi
 }
 
 /** True when the browser would draw the keyboard focus ring on the element. Where it cannot tell, focus counts. */
-function showsFocusRing(element: HTMLElement): boolean {
+const showsFocusRing = (element: HTMLElement): boolean => {
   try {
     return element.matches(':focus-visible')
   } catch {
@@ -145,7 +139,7 @@ interface PopupStateActionProps {
   onClick?: () => void
 }
 
-export function PopupStateAction({
+export const PopupStateAction = ({
   visual,
   label,
   description,
@@ -157,7 +151,7 @@ export function PopupStateAction({
   compact = false,
   reserveLabel,
   onClick,
-}: PopupStateActionProps) {
+}: PopupStateActionProps) => {
   // Hover and keyboard focus show the action. A mouse click leaves focus on the button without a ring, and that
   // alone must not keep the action on show after the pointer leaves.
   const [hovered, setHovered] = useState(false)

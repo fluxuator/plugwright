@@ -12,17 +12,15 @@ interface GitHubLinkProps {
 }
 
 /** Link to a public source repository. The label is both the tooltip and the accessible name. */
-export function GitHubLink({ href, className, iconClassName, label = 'View on GitHub' }: GitHubLinkProps) {
-  return (
-    <a
-      className={cn(styles['github-link'], className)}
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={label}
-      aria-label={label}
-    >
-      <Icon name="github" className={iconClassName} />
-    </a>
-  )
-}
+export const GitHubLink = ({ href, className, iconClassName, label = 'View on GitHub' }: GitHubLinkProps) => (
+  <a
+    className={cn(styles['github-link'], className)}
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    title={label}
+    aria-label={label}
+  >
+    <Icon name="github" className={iconClassName} />
+  </a>
+)

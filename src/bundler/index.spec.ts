@@ -7,16 +7,14 @@ import { defineExtension, requestedVersion } from './index.ts'
 
 const manifest: UserManifest = { name: 'Test', version: '1.2.3' }
 
-function env(browser: string): ConfigEnv {
-  return {
-    browser,
-    manifestVersion: 3,
-    mode: 'production',
-    command: 'build',
-  }
-}
+const env = (browser: string): ConfigEnv => ({
+  browser,
+  manifestVersion: 3,
+  mode: 'production',
+  command: 'build',
+})
 
-async function manifestFor(browser: string): Promise<UserManifest> {
+const manifestFor = async (browser: string): Promise<UserManifest> => {
   const { manifest: create } = defineExtension({ manifest })
 
   return typeof create === 'function' ? create(env(browser)) : {}

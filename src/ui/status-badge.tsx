@@ -10,14 +10,12 @@ interface StatusBadgeProps {
 }
 
 /** Soft tinted status pill with an icon and text. Informational, never interactive. */
-export function StatusBadge({ tone, icon, children }: PropsWithChildren<StatusBadgeProps>) {
-  return (
-    <span className={`chip tone-${tone}`}>
-      <Icon name={icon} className="chip-icon" />
-      <span>{children}</span>
-    </span>
-  )
-}
+export const StatusBadge = ({ tone, icon, children }: PropsWithChildren<StatusBadgeProps>) => (
+  <span className={`chip tone-${tone}`}>
+    <Icon name={icon} className="chip-icon" />
+    <span>{children}</span>
+  </span>
+)
 
 const INFO_ICON: Record<BadgeTone, IconName> = {
   neutral: 'help',
@@ -32,10 +30,8 @@ interface InfoChipProps {
 }
 
 /** Information badge with a tone. Each tone has its own icon, so meaning never depends on colour. */
-export function InfoChip({ text, tone = 'neutral' }: InfoChipProps) {
-  return (
-    <StatusBadge tone={tone} icon={INFO_ICON[tone]}>
-      {text}
-    </StatusBadge>
-  )
-}
+export const InfoChip = ({ text, tone = 'neutral' }: InfoChipProps) => (
+  <StatusBadge tone={tone} icon={INFO_ICON[tone]}>
+    {text}
+  </StatusBadge>
+)

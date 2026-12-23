@@ -8,7 +8,7 @@ export const SYSTEM_DARK_KEY = 'systemDark'
 export const REDUCED_MOTION_KEY = 'reducedMotion'
 export const THEME_KEY = 'theme'
 
-export function iconThemeFor(theme: Theme, systemDark: boolean | undefined): IconTheme {
+export const iconThemeFor = (theme: Theme, systemDark: boolean | undefined): IconTheme => {
   if (theme === 'light' || theme === 'dark') {
     return theme
   }
@@ -19,12 +19,10 @@ export function iconThemeFor(theme: Theme, systemDark: boolean | undefined): Ico
   return systemDark ? 'dark' : 'light'
 }
 
-export function isTheme(value: unknown): value is Theme {
-  return value === 'system' || value === 'light' || value === 'dark'
-}
+export const isTheme = (value: unknown): value is Theme => value === 'system' || value === 'light' || value === 'dark'
 
 /** Applies the theme preference. "system" removes the attribute so the CSS media query decides. */
-export function applyTheme(theme: Theme, root: HTMLElement = document.documentElement): void {
+export const applyTheme = (theme: Theme, root: HTMLElement = document.documentElement): void => {
   if (theme === 'system') {
     root.removeAttribute('data-theme')
   } else {
@@ -41,7 +39,7 @@ export interface MirrorSystemThemeOptions {
  * Extension pages report the OS dark-mode and reduced-motion flags, including live changes, so a service worker
  * can pick matching icons and visuals. The worker cannot read prefers-color-scheme itself.
  */
-export function mirrorSystemTheme(options: MirrorSystemThemeOptions = {}): () => void {
+export const mirrorSystemTheme = (options: MirrorSystemThemeOptions = {}): (() => void) => {
   const adapter = options.adapter ?? defaultChromeAdapter()
   const media = options.media ?? window
   const dark = media.matchMedia('(prefers-color-scheme: dark)')
@@ -67,7 +65,7 @@ export interface FollowThemeOptions {
 }
 
 /** Re-applies the theme when the preference changes in another extension page. Returns an unsubscribe function. */
-export function followThemePreference(options: FollowThemeOptions = {}): () => void {
+export const followThemePreference = (options: FollowThemeOptions = {}): (() => void) => {
   const adapter = options.adapter ?? defaultChromeAdapter()
   const root = options.root ?? document.documentElement
   const getTheme =

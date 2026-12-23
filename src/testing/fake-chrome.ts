@@ -25,7 +25,7 @@ export interface FakeChrome extends State {
 
 type Listener = (...args: unknown[]) => void
 
-function event() {
+const event = () => {
   const listeners = new Set<Listener>()
 
   return {
@@ -47,18 +47,20 @@ export interface FakeChromeInit {
 }
 
 /** A spy that resolves to a fixed value. */
-function resolves(): Mock<() => Promise<void>>
-function resolves<T>(value: T): Mock<() => Promise<T>>
-
-function resolves(value?: unknown) {
-  return vi.fn(() => Promise.resolve(value))
+interface Resolves {
+  (): Mock<() => Promise<void>>
+  <T>(value: T): Mock<() => Promise<T>>
 }
 
-function parsePattern(value: string): {
+const resolves = ((value?: unknown) => vi.fn(() => Promise.resolve(value))) as Resolves
+
+const parsePattern = (
+  value: string
+): {
   scheme: string
   host: string
   port: string
-} | null {
+} | null => {
   const match = /^(https?|\*):\/\/([^/]+)(?::(\d+))?(\/.*)?$/.exec(value.trim())
 
   if (!match) {
@@ -77,7 +79,7 @@ function parsePattern(value: string): {
 }
 
 /** Basic Chrome host-pattern containment, enough for typical permission specs. */
-export function defaultPatternMatches(target: string, grant: string): boolean {
+export const defaultPatternMatches = (target: string, grant: string): boolean => {
   const parsedTarget = parsePattern(target)
   const parsedGrant = parsePattern(grant)
 
@@ -102,7 +104,7 @@ export function defaultPatternMatches(target: string, grant: string): boolean {
   return parsedTarget.host === parsedGrant.host
 }
 
-function buildApi(state: State, matches: (target: string, grant: string) => boolean) {
+const buildApi = (state: State, matches: (target: string, grant: string) => boolean) => {
   const onChanged = event()
 
   const area = (name: 'local' | 'session' | 'sync') => {
@@ -229,7 +231,7 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
 
 export type FakeApi = ReturnType<typeof buildApi>
 
-export function fakeChrome(init: FakeChromeInit = {}): FakeChrome {
+export const fakeChrome = (init: FakeChromeInit = {}): FakeChrome => {
   const state: State = {
     local: init.local ?? {},
     session: init.session ?? {},

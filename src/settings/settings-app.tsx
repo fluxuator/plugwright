@@ -13,13 +13,13 @@ export interface SettingsAppProps {
 }
 
 /** The standard Settings page: header, product cards, support, privacy promise, Ko-fi and footer links. */
-export function SettingsApp({
+export const SettingsApp = ({
   app,
   version,
   diagnostics,
   diagnosticsNote,
   children,
-}: PropsWithChildren<SettingsAppProps>) {
+}: PropsWithChildren<SettingsAppProps>) => {
   const { github, issues, support, website, privacy, kofi } = app.links ?? {}
 
   return (

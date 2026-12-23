@@ -22,14 +22,14 @@ export interface MountSettingsOptions {
  * Starts a Settings page: applies the stored theme, follows later changes, tracks the input modality and renders the
  * standard page. The theme is the `theme` key in `chrome.storage.local`. Returns a function that unmounts the page.
  */
-export function mountSettings({
+export const mountSettings = ({
   app,
   content: Content,
   diagnostics,
   diagnosticsNote,
   target = document.querySelector<HTMLElement>('#app'),
   adapter = defaultChromeAdapter(),
-}: MountSettingsOptions): () => void {
+}: MountSettingsOptions): (() => void) => {
   if (!target) {
     throw new Error('mountSettings needs an element with id "app", or an explicit target')
   }

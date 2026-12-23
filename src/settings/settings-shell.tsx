@@ -20,7 +20,7 @@ export interface SettingsHeaderProps {
 }
 
 /** Shared Settings header: product logo, title, tagline, version and source link. */
-export function SettingsHeader({
+export const SettingsHeader = ({
   title,
   tagline,
   version,
@@ -29,38 +29,32 @@ export function SettingsHeader({
   githubLabel = 'View on GitHub',
   githubLinkClassName = 'settings-github',
   githubIconClassName = styles['settings-github-icon'],
-}: SettingsHeaderProps) {
-  return (
-    <header className={styles['settings-header']}>
-      {logo}
-      <div>
-        <h1>{title}</h1>
-        <p>{tagline}</p>
-      </div>
-      <div className={styles['header-meta']}>
-        <span className="version" title="Installed extension version">
-          v{version}
-        </span>
-        {githubHref && (
-          <GitHubLink
-            href={githubHref}
-            label={githubLabel}
-            className={githubLinkClassName}
-            iconClassName={githubIconClassName}
-          />
-        )}
-      </div>
-    </header>
-  )
-}
+}: SettingsHeaderProps) => (
+  <header className={styles['settings-header']}>
+    {logo}
+    <div>
+      <h1>{title}</h1>
+      <p>{tagline}</p>
+    </div>
+    <div className={styles['header-meta']}>
+      <span className="version" title="Installed extension version">
+        v{version}
+      </span>
+      {githubHref && (
+        <GitHubLink
+          href={githubHref}
+          label={githubLabel}
+          className={githubLinkClassName}
+          iconClassName={githubIconClassName}
+        />
+      )}
+    </div>
+  </header>
+)
 
-export function SettingsPage({ children }: PropsWithChildren) {
-  return <main className="settings">{children}</main>
-}
+export const SettingsPage = ({ children }: PropsWithChildren) => <main className="settings">{children}</main>
 
-export function SettingsColumn({ children }: PropsWithChildren) {
-  return <div className="column">{children}</div>
-}
+export const SettingsColumn = ({ children }: PropsWithChildren) => <div className="column">{children}</div>
 
 interface SettingsCardProps {
   title: string
@@ -68,17 +62,15 @@ interface SettingsCardProps {
   iconTone?: 'muted' | 'active' | 'inspect' | 'privacy'
 }
 
-export function SettingsCard({ title, icon, iconTone = 'muted', children }: PropsWithChildren<SettingsCardProps>) {
-  return (
-    <section className="card">
-      <div className="card-title">
-        {icon !== undefined && <Icon name={icon} className={`card-icon card-icon-${iconTone}`} />}
-        <span>{title}</span>
-      </div>
-      {children}
-    </section>
-  )
-}
+export const SettingsCard = ({ title, icon, iconTone = 'muted', children }: PropsWithChildren<SettingsCardProps>) => (
+  <section className="card">
+    <div className="card-title">
+      {icon !== undefined && <Icon name={icon} className={`card-icon card-icon-${iconTone}`} />}
+      <span>{title}</span>
+    </div>
+    {children}
+  </section>
+)
 
 interface TrustBlockProps {
   title: string
@@ -87,25 +79,23 @@ interface TrustBlockProps {
   icon?: IconName
 }
 
-export function TrustBlock({ title, text, checks, icon = 'shieldCheck' }: TrustBlockProps) {
-  return (
-    <section className={styles['trust']}>
-      <div className={styles['trust-heading']}>
-        <Icon name={icon} className={styles['trust-icon']} />
-        <h2>{title}</h2>
-      </div>
-      <p className={styles['trust-text']}>{text}</p>
-      <ul className={styles['trust-checks']}>
-        {checks.map((statement) => (
-          <li key={statement}>
-            <Icon name="check" className={styles['check-icon']} />
-            <span>{statement}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
+export const TrustBlock = ({ title, text, checks, icon = 'shieldCheck' }: TrustBlockProps) => (
+  <section className={styles['trust']}>
+    <div className={styles['trust-heading']}>
+      <Icon name={icon} className={styles['trust-icon']} />
+      <h2>{title}</h2>
+    </div>
+    <p className={styles['trust-text']}>{text}</p>
+    <ul className={styles['trust-checks']}>
+      {checks.map((statement) => (
+        <li key={statement}>
+          <Icon name="check" className={styles['check-icon']} />
+          <span>{statement}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)
 
 export interface FooterLink {
   href: string | null
@@ -122,7 +112,7 @@ interface SettingsFooterProps {
 }
 
 /** Footer links are listed only when their real destination is configured. */
-export function SettingsFooter({ links, navLabel = 'Project links' }: SettingsFooterProps) {
+export const SettingsFooter = ({ links, navLabel = 'Project links' }: SettingsFooterProps) => {
   const present = links.filter((link): link is PresentLink => link.href !== null)
 
   if (present.length === 0) {

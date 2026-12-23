@@ -17,7 +17,7 @@ const DELAYS = [
   { value: null, label: 'Never' },
 ]
 
-function Settings({ title, hint }: SettingProps) {
+const Settings = ({ title, hint }: SettingProps) => {
   const [enabled, setEnabled] = useState(true)
   const [delay, setDelay] = useState<number | null>(30)
 

@@ -6,7 +6,7 @@ import { act } from 'preact/test-utils'
  * pending work while the test still has its Chrome and DOM globals. Call from a Vitest setup file with
  * `sequence.hooks: 'list'`.
  */
-export function installFlushEffects(): void {
+export const installFlushEffects = (): void => {
   afterEach(async () => {
     void act(() => {
       cleanup()

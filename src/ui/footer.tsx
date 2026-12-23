@@ -13,19 +13,17 @@ interface FooterProps {
 }
 
 /** Shared privacy line, installed version and source link used by popup and panel footers. */
-export function Footer({ version, githubHref, privacyText, githubLabel = 'View source on GitHub' }: FooterProps) {
-  return (
-    <div className="footer">
-      <span className={styles['footer-privacy']}>
-        <Icon name="shieldCheck" className={cn(styles['footer-icon'], 'status-privacy')} />
-        <span>{privacyText}</span>
+export const Footer = ({ version, githubHref, privacyText, githubLabel = 'View source on GitHub' }: FooterProps) => (
+  <div className="footer">
+    <span className={styles['footer-privacy']}>
+      <Icon name="shieldCheck" className={cn(styles['footer-icon'], 'status-privacy')} />
+      <span>{privacyText}</span>
+    </span>
+    <span className={styles['footer-meta']}>
+      <span className="footer-version" title="Installed extension version">
+        v{version}
       </span>
-      <span className={styles['footer-meta']}>
-        <span className="footer-version" title="Installed extension version">
-          v{version}
-        </span>
-        <GitHubLink href={githubHref} label={githubLabel} iconClassName={styles['footer-icon']} />
-      </span>
-    </div>
-  )
-}
+      <GitHubLink href={githubHref} label={githubLabel} iconClassName={styles['footer-icon']} />
+    </span>
+  </div>
+)

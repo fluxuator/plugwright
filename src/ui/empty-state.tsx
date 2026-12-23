@@ -27,7 +27,7 @@ interface EmptyStateProps {
   visual?: ComponentChildren
 }
 
-export function EmptyState({
+export const EmptyState = ({
   icon,
   tone = 'neutral',
   title,
@@ -37,7 +37,7 @@ export function EmptyState({
   hint,
   variant = 'popup',
   visual,
-}: EmptyStateProps) {
+}: EmptyStateProps) => {
   const content = (
     <>
       <p className={styles['empty-title']} data-pw="empty-title">

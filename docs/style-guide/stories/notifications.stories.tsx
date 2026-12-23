@@ -14,7 +14,7 @@ interface NotificationProps {
 }
 
 /** Shows the line and reads it to a screen reader, as an extension does after a copy. */
-function Notification({ message, kind }: NotificationProps) {
+const Notification = ({ message, kind }: NotificationProps) => {
   const [shown, setShown] = useState(0)
 
   return (

@@ -7,7 +7,7 @@ interface SetLayoutInput {
   scrollHeight: number
 }
 
-function setLayout(element: HTMLElement, values: SetLayoutInput) {
+const setLayout = (element: HTMLElement, values: SetLayoutInput) => {
   Object.defineProperties(element, {
     scrollTop: {
       value: values.scrollTop,

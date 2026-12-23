@@ -47,7 +47,7 @@ describe('appearance helpers', () => {
   })
 })
 
-function media(matches: boolean) {
+const media = (matches: boolean) => {
   const listeners = new Set<() => void>()
 
   return {

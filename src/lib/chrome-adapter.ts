@@ -37,16 +37,14 @@ export interface ChromeLike extends Omit<Partial<ChromeAdapter>, 'storage'> {
 }
 
 /** A missing area reads as empty and ignores writes. */
-function wrapArea(area: StorageAreaLike | undefined): StorageAreaLike {
-  return {
-    get: (keys) => area?.get(keys) ?? Promise.resolve({}),
-    set: (items) => area?.set(items) ?? Promise.resolve(),
-    remove: area?.remove?.bind(area),
-  }
-}
+const wrapArea = (area: StorageAreaLike | undefined): StorageAreaLike => ({
+  get: (keys) => area?.get(keys) ?? Promise.resolve({}),
+  set: (items) => area?.set(items) ?? Promise.resolve(),
+  remove: area?.remove?.bind(area),
+})
 
 /** Builds the runtime adapter from a Chrome-like object. Defaults to the global `chrome` on first use. */
-export function createChromeAdapter(api: ChromeLike = globalThis.chrome): ChromeAdapter {
+export const createChromeAdapter = (api: ChromeLike = globalThis.chrome): ChromeAdapter => {
   const { storage, permissions, runtime } = api
 
   return {
@@ -65,6 +63,4 @@ export function createChromeAdapter(api: ChromeLike = globalThis.chrome): Chrome
 }
 
 /** Returns a fresh adapter bound to the current global `chrome`, so test stubs are always respected. */
-export function defaultChromeAdapter(): ChromeAdapter {
-  return createChromeAdapter()
-}
+export const defaultChromeAdapter = (): ChromeAdapter => createChromeAdapter()

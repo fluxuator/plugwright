@@ -24,7 +24,7 @@ export interface SupportCardProps {
  * Support and diagnostics. The report is built when the user asks, shown in full, and copied only on a second
  * click. Nothing is sent automatically.
  */
-export function SupportCard({ appName, issuesHref, supportHref, diagnostics, diagnosticsNote }: SupportCardProps) {
+export const SupportCard = ({ appName, issuesHref, supportHref, diagnostics, diagnosticsNote }: SupportCardProps) => {
   const [report, setReport] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [buildFailed, setBuildFailed] = useState(false)

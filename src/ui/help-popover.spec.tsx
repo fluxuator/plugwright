@@ -10,8 +10,8 @@ interface PopoverOptions {
   sheet?: boolean
 }
 
-function renderPopover(props: PopoverOptions = {}) {
-  return render(
+const renderPopover = (props: PopoverOptions = {}) =>
+  render(
     <HelpPopover
       id="sample-help"
       dialogLabel="About tokens"
@@ -23,7 +23,6 @@ function renderPopover(props: PopoverOptions = {}) {
       <p>Help content</p>
     </HelpPopover>
   )
-}
 
 describe('HelpPopover', () => {
   it('opens and closes from the trigger and labels the dialog', () => {

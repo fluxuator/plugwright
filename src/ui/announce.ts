@@ -4,8 +4,8 @@ export interface Announcer {
   announce(message: string): void
 }
 
-export function createAnnouncer(regionId = 'plugwright-live'): Announcer {
-  function region(): HTMLElement {
+export const createAnnouncer = (regionId = 'plugwright-live'): Announcer => {
+  const region = (): HTMLElement => {
     const existing = document.getElementById(regionId)
 
     if (existing) {
@@ -47,7 +47,7 @@ export function createAnnouncer(regionId = 'plugwright-live'): Announcer {
 let defaultAnnouncer: Announcer | undefined
 
 /** Replaces the message so a repeated result is announced again. */
-export function announce(message: string): void {
+export const announce = (message: string): void => {
   defaultAnnouncer ??= createAnnouncer()
   defaultAnnouncer.announce(message)
 }
