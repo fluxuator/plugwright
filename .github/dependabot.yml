@@ -14,6 +14,12 @@ updates:
     # (.github/workflows/dependabot-auto-merge.yml). A person merges each other group after review.
     # Groups match in order, so dev-patch must stay before dev-minor-and-patch.
     groups:
+      # These run with publish rights, so a person merges them. This group must stay first.
+      release-tools:
+        patterns:
+          - semantic-release
+          - "@semantic-release/*"
+          - conventional-changelog-*
       dev-patch:
         dependency-type: development
         update-types: [patch]
