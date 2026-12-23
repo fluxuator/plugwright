@@ -211,8 +211,12 @@ function buildApi(state: State, matches: (target: string, grant: string) => bool
       onCommand: event(),
     },
     devtools: {
-      inspectedWindow: { tabId: state.tabs[0]?.id ?? 1 },
-      panels: { create: resolves({}) },
+      inspectedWindow: {
+        tabId: state.tabs[0]?.id ?? 1,
+      },
+      panels: {
+        create: resolves({}),
+      },
     },
   }
 

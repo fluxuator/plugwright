@@ -60,7 +60,9 @@ describe('defineExtension', () => {
     const config = defineExtension({
       manifest,
       bundler: {
-        hooks: { 'build:manifestGenerated': custom },
+        hooks: {
+          'build:manifestGenerated': custom,
+        },
       },
     })
     const hook = (config.hooks as Record<string, (...args: unknown[]) => Promise<void>>)['build:manifestGenerated']

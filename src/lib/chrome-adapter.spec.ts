@@ -63,7 +63,9 @@ describe('createChromeAdapter', () => {
     const original = globalThis.chrome
     const fake = {
       storage: {
-        local: { get: vi.fn() },
+        local: {
+          get: vi.fn(),
+        },
         session: {},
         onChanged: {},
       },
