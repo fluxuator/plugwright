@@ -33,6 +33,6 @@ export const Icon = ({ name, className = 'icon', strokeWidth = 2, 'data-pw': hoo
     stroke-linecap="round"
     stroke-linejoin="round"
     // eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- our own SVG files, bundled at build time
-    dangerouslySetInnerHTML={{ __html: shapesOf(ICONS[name]) }}
+    dangerouslySetInnerHTML={{ __html: shapesOf(ICONS[name]) }} // nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml
   />
 )
