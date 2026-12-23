@@ -1,0 +1,4 @@
+{
+  "*.{js,mjs,ts,tsx}": "pnpm eslint --max-warnings=0 --fix --no-warn-ignored --report-unused-disable-directives",
+  "!*.{js,mjs,ts,tsx}": "pnpm prettier --write --ignore-unknown"
+}

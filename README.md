@@ -158,3 +158,19 @@ parameters, documentation and a theme switch.
 | `/lib`                        | `createPrefStore`, theme and Chrome adapter                 |
 | `/testing`                    | `fakeChrome` and Preact effect helpers                      |
 | `/theme.css`, `/settings.css` | Design tokens and styles in CSS layers. Your own CSS wins.  |
+
+## Releases
+
+`main` publishes itself. After each merge, [semantic-release](https://semantic-release.gitbook.io) reads the commit
+messages, selects the version, publishes the package to npm and writes the release notes in
+[GitHub Releases](https://github.com/fluxuator/plugwright/releases). The release notes are the changelog.
+
+Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org). A pull
+request merges as one commit, and its title is the message.
+
+| Title starts with                       | Release |
+| --------------------------------------- | ------- |
+| `feat`, `refactor`                      | Minor   |
+| `fix`, `perf`, `style`, `chore(deps)`   | Patch   |
+| `feat!`, or a `BREAKING CHANGE` footer  | Major   |
+| `docs`, `ci`, `test`, `chore(deps-dev)` | None    |

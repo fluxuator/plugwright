@@ -24,6 +24,7 @@
   "include": [
     "src",
     "docs/style-guide",
+    ".commitlintrc.ts",
     ".prettierrc.ts",
     "vitest.config.ts",
     "vite.build.config.ts",
