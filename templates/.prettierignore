@@ -1,5 +1,0 @@
-dist
-coverage
-pnpm-lock.yaml
-e2e/report
-e2e/test-results

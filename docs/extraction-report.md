@@ -147,6 +147,10 @@ components and are documented as part of the package API.
 
 ### Package infrastructure templates and CLI
 
+Removed on 2026-12-23: `templates/` and the `init`/`sync` CLI are replaced by importable config presets and
+reusable GitHub workflows, which are not built yet. The files remain in git history at commit `4e78526`.
+The original design was:
+
 The package also ships the repository conventions as templates plus a `plugwright` CLI:
 
 - Dotfiles: `.editorconfig`, `.nvmrc`, `.gitignore`, `.prettierignore`.

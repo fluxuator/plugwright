@@ -9,14 +9,10 @@
     "type": "git",
     "url": "git@github.com:fluxuator/plugwright.git"
   },
-  "bin": {
-    "plugwright": "./dist/cli.js"
-  },
   "files": [
     "dist",
     "src/theme.css",
     "src/settings.css",
-    "templates",
     "LICENSE",
     "README.md"
   ],
