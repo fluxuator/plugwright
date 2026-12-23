@@ -1,2 +1,7 @@
+saveExact: true
+
+minimumReleaseAge: 10080 # 7 days
+
 minimumReleaseAgeExclude:
-  - eslint-config-fluxuator@5.1.4
+  # Owner-maintained package, exempt from the release-age wait by decision of its maintainer.
+  - eslint-config-fluxuator
