@@ -22,6 +22,7 @@
   },
   "include": [
     "src",
+    "scripts",
     "examples/basic/src",
     "examples/basic/plugwright.config.ts",
     "vitest.config.ts",
