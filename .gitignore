@@ -8,3 +8,17 @@ coverage/
 .output/
 .wxt/
 examples/*/dist/
+
+# AI & Agents
+.claude/*.local.*
+.claude/worktrees
+.superpowers
+docs/superpowers
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Editor, logs and local environment
+.idea
+*.log
+.env
+.env.*
