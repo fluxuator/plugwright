@@ -2,6 +2,8 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 
 import { JsonLeafValue, JsonTree } from '#ui/json-tree.tsx'
 
+import styles from '../guide.module.scss'
+
 const VALUE = {
   sub: '1234567890',
   admin: true,
@@ -39,7 +41,7 @@ export const Tree: Story = {}
 
 export const Leaf: Story = {
   render: () => (
-    <div className="guide-row">
+    <div className={styles['guide-row']}>
       <JsonLeafValue value="text" />
       <JsonLeafValue value={42} />
       <JsonLeafValue value />

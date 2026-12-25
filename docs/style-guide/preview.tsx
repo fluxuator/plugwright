@@ -5,7 +5,6 @@ import { trackInputModality } from '#lib/input-modality.ts'
 
 import '#theme.css'
 import '#settings.css'
-import './guide.css'
 
 trackInputModality()
 

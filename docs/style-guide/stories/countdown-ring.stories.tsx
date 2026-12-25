@@ -2,6 +2,8 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 
 import { CountdownRing } from '#ui/countdown-ring.tsx'
 
+import styles from '../guide.module.scss'
+
 const meta = {
   title: 'Components/CountdownRing',
   component: CountdownRing,
@@ -28,7 +30,7 @@ export const Ring: Story = {}
 
 export const Tones: Story = {
   render: () => (
-    <div className="guide-row">
+    <div className={styles['guide-row']}>
       {[150_000, 45_000, 20_000, 5_000].map((remainingMs) => (
         <CountdownRing key={remainingMs} remainingMs={remainingMs} totalMs={180_000} />
       ))}

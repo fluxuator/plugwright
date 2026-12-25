@@ -1,5 +1,7 @@
 import { Meta, StoryObj } from '@storybook/preact-vite'
 
+import styles from '../guide.module.scss'
+
 const RULES = [
   {
     name: 'describeElement',
@@ -37,7 +39,7 @@ type Story = StoryObj<typeof meta>
 
 export const Rules: Story = {
   render: () => (
-    <table className="guide-table">
+    <table className={styles['guide-table']}>
       <thead>
         <tr>
           <th>Rule</th>

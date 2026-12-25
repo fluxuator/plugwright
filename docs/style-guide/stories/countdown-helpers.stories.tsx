@@ -8,6 +8,8 @@ import {
   remainingShare,
 } from '#ui/countdown.ts'
 
+import styles from '../guide.module.scss'
+
 const SAMPLES_MS = [150_000, 45_000, 20_000, 5_000, 0]
 
 const meta = {
@@ -31,7 +33,7 @@ type Story = StoryObj<typeof meta>
 
 export const Functions: Story = {
   render: () => (
-    <table className="guide-table">
+    <table className={styles['guide-table']}>
       <thead>
         <tr>
           <th>Time left</th>

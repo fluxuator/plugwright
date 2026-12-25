@@ -3,6 +3,8 @@ import { Meta, StoryObj } from '@storybook/preact-vite'
 import { CountBadge } from '#ui/count-badge.tsx'
 import { InfoChip } from '#ui/status-badge.tsx'
 
+import styles from '../guide.module.scss'
+
 const TONES = ['neutral', 'success', 'warning', 'error'] as const
 
 const meta = {
@@ -45,7 +47,7 @@ export const Chip: Story = {}
 
 export const AllTones: Story = {
   render: () => (
-    <div className="guide-row">
+    <div className={styles['guide-row']}>
       {TONES.map((tone) => (
         <InfoChip key={tone} tone={tone} text={tone} />
       ))}
