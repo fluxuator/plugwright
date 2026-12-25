@@ -22,6 +22,19 @@ export const originOf = (url: string | undefined | null): string | null => {
  */
 export const originPattern = (origin: string): string => `${origin}/*`
 
+/**
+ * The pattern that asks Chrome whether it may access an origin. The port is always written out: a grant for the default
+ * port, such as "https://example.com:443/*", does not contain the portless pattern, while a portless grant contains
+ * both.
+ */
+export const accessPattern = (origin: string): string => {
+  if (/:\d+$/.test(origin)) {
+    return originPattern(origin)
+  }
+
+  return originPattern(`${origin}:${origin.startsWith('http:') ? '80' : '443'}`)
+}
+
 /** Inverse of originPattern. Returns null for patterns that are not single-origin. */
 export const patternToOrigin = (pattern: string): string | null => {
   if (!pattern.endsWith('/*')) {

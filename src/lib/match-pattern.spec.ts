@@ -58,6 +58,14 @@ describe('parseSitePattern: normalization of ordinary input', () => {
     expect(result.ok && result.notes).toEqual(['Paths are ignored. A host permission covers the whole host.'])
   })
 
+  it('accepts an underscore in a host name, as Chrome does', () => {
+    expect(pattern('https://my_api.example.com')).toBe('https://my_api.example.com/*')
+  })
+
+  it('does not pause a host with an underscore because another site is paused', () => {
+    expect(isPausedFor(['https://other.test/*'], 'https://my_api.example.com')).toBe(false)
+  })
+
   it('keeps an explicit default port, because a pattern without a port covers every port', () => {
     expect(pattern('https://example.com:443')).toBe('https://example.com:443/*')
     expect(pattern('http://localhost:80')).toBe('http://localhost:80/*')

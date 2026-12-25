@@ -71,7 +71,7 @@ interface NormalizedHostname {
 
 /** Accepts a hostname in standard form. Non-ASCII names are converted to punycode by the URL parser. */
 /** Lowercase DNS labels separated by dots, no trailing dot. */
-const PLAIN_HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)*$/
+const PLAIN_HOSTNAME = /^[a-z0-9_-]+(\.[a-z0-9_-]+)*$/
 
 const normalizeHostname = (host: string): NormalizedHostname | null => {
   let hostname: string

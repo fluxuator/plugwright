@@ -1,4 +1,4 @@
-import { originOf, originPattern, patternToOrigin } from './origin.ts'
+import { accessPattern, originOf, originPattern, patternToOrigin } from './origin.ts'
 
 describe('originOf', () => {
   it('returns the origin of an http(s) URL', () => {
@@ -32,5 +32,15 @@ describe('originPattern and patternToOrigin', () => {
   it('rejects broad patterns', () => {
     expect(patternToOrigin('<all_urls>')).toBeNull()
     expect(patternToOrigin('https://*.a.test/*')).toBeNull()
+  })
+})
+
+describe(accessPattern, () => {
+  it.each([
+    ['https://example.com', 'https://example.com:443/*'],
+    ['http://localhost', 'http://localhost:80/*'],
+    ['https://example.com:8443', 'https://example.com:8443/*'],
+  ])('writes out the port of %s', (origin, expected) => {
+    expect(accessPattern(origin)).toBe(expected)
   })
 })
