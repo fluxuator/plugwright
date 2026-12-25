@@ -64,6 +64,39 @@ export const isSamePattern = (target: string, grants: string[]): boolean => {
   })
 }
 
-/** Pausing is stored as a pattern or origin. It applies to every target inside it. */
-export const isPausedFor = (paused: string[], target: string): boolean =>
-  paused.some((entry) => isWithinPattern(target, entry))
+/**
+ * Removes one trailing dot from the host of a target. "example.com." names the same host as "example.com", so a page
+ * on that spelling must not escape a pause on the other.
+ */
+const withoutTrailingDot = (target: string): string =>
+  target.replace(/^([^/:]*:\/\/)?([^/:]+)\.((?::\d+)?(?:\/.*)?)$/, '$1$2$3').replace(/^([^/:]+)\.$/, '$1')
+
+/**
+ * Pause check: fails closed. A pause entry without a port covers the host on every port, because a site that is
+ * paused stays paused wherever it is reached. A target that cannot be parsed counts as paused whenever anything is
+ * paused, so a spelling the parser does not know cannot slip past the pause.
+ */
+export const isPausedFor = (paused: string[], target: string): boolean => {
+  if (paused.length === 0) {
+    return false
+  }
+
+  const sub = siteOf(withoutTrailingDot(target))
+
+  if (sub === undefined) {
+    return true
+  }
+
+  return paused.some((entry) => {
+    const grant = siteOf(entry)
+
+    if (grant === undefined) {
+      return true
+    }
+    if (grant.port === undefined) {
+      return within({ ...sub, port: undefined }, { ...grant, port: undefined })
+    }
+
+    return within(sub, grant)
+  })
+}

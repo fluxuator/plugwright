@@ -68,6 +68,9 @@ interface NormalizedHostname {
 }
 
 /** Accepts a hostname in standard form. Non-ASCII names are converted to punycode by the URL parser. */
+/** Lowercase DNS labels separated by dots, no trailing dot. */
+const PLAIN_HOSTNAME = /^[a-z0-9-]+(\.[a-z0-9-]+)*$/
+
 const normalizeHostname = (host: string): NormalizedHostname | null => {
   let hostname: string
 
@@ -81,6 +84,11 @@ const normalizeHostname = (host: string): NormalizedHostname | null => {
 
   // ASCII input must already be in standard form, so "0x7f.1" or "a%2Fb" are rejected instead of rewritten.
   if (ascii && hostname !== host) {
+    return null
+  }
+  // Whatever the URL parser produced must be a plain DNS name. Unicode dots and separators can normalize into
+  // characters the matcher does not expect, so the output is checked again instead of trusted.
+  if (!PLAIN_HOSTNAME.test(hostname)) {
     return null
   }
 
@@ -120,6 +128,12 @@ export const parseSitePattern = (input: string): PatternResult => {
 
   const slash = rest.indexOf('/')
   const authority = slash === -1 ? rest : rest.slice(0, slash)
+
+  // Characters that start a different URL part once parsed. Rejected before parsing, so the host is never ambiguous.
+  if (/[\\?#]/.test(authority)) {
+    return reject('Remove the characters \\ ? # from the address.')
+  }
+
   const path = slash === -1 ? '' : rest.slice(slash)
 
   if (authority.includes('@')) {

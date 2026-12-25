@@ -159,6 +159,8 @@ describe('parseSitePattern: rejected input with specific messages', () => {
   it('rejects hostnames that the URL parser would rewrite or cannot read', () => {
     expect(rejection('https://0x7f.1')).toContain('not a valid hostname')
     expect(rejection('https://exa%2Fmple.com')).toContain('not a valid hostname')
+    expect(rejection('https://example.com\\evil.test')).toContain('Remove the characters')
+    expect(rejection('https://example.com?x')).toContain('Remove the characters')
   })
 
   it('rejects a scheme-like prefix that is not at the start', () => {
@@ -283,6 +285,29 @@ describe('isPausedFor', () => {
 
   it('is false when nothing is paused', () => {
     expect(isPausedFor([], 'https://example.com')).toBe(false)
+  })
+
+  it('still pauses a host spelled with a trailing dot', () => {
+    expect(isPausedFor(['https://example.com/*'], 'https://example.com./path')).toBe(true)
+    expect(isPausedFor(['https://example.com/*'], 'https://example.com.:8443/')).toBe(true)
+  })
+
+  it('pauses the host on every port when the paused entry has no port', () => {
+    expect(isPausedFor(['https://example.com/*'], 'https://example.com:8443/x')).toBe(true)
+  })
+
+  it('keeps a pause on one port to that port', () => {
+    expect(isPausedFor(['http://localhost:3000/*'], 'http://localhost:3001/')).toBe(false)
+    expect(isPausedFor(['http://localhost:3000/*'], 'http://localhost:3000/')).toBe(true)
+  })
+
+  it('fails closed on a target it cannot parse while anything is paused', () => {
+    expect(isPausedFor(['https://example.com/*'], 'https://[::1]/')).toBe(true)
+    expect(isPausedFor(['https://example.com/*'], 'not a url at all')).toBe(true)
+  })
+
+  it('does not pause an unparseable target when nothing is paused', () => {
+    expect(isPausedFor([], 'https://[::1]/')).toBe(false)
   })
 })
 
