@@ -39,3 +39,15 @@
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+.guide-table {
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 8px 24px 8px 0;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}

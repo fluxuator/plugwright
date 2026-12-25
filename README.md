@@ -150,14 +150,14 @@ parameters, documentation and a theme switch.
 
 ## Exports
 
-| Path                          | Content                                                     |
-| ----------------------------- | ----------------------------------------------------------- |
-| `/bundler`                    | `defineExtension`                                           |
-| `/settings`                   | `mountSettings`, `SettingsApp`, cards, controls, `usePrefs` |
-| `/ui`                         | Icons, buttons, badges, empty states, help popover          |
-| `/lib`                        | `createPrefStore`, theme and Chrome adapter                 |
-| `/testing`                    | `fakeChrome` and Preact effect helpers                      |
-| `/theme.css`, `/settings.css` | Design tokens and styles in CSS layers. Your own CSS wins.  |
+| Path                          | Content                                                                 |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `/bundler`                    | `defineExtension`                                                       |
+| `/settings`                   | `mountSettings`, `SettingsApp`, cards, controls, `usePrefs`             |
+| `/ui`                         | Icons, buttons, badges, empty states, help popover                      |
+| `/lib`                        | `createPrefStore`, theme and Chrome adapter                             |
+| `/testing`                    | `fakeChrome`, Preact effect helpers and geometry rules for visual tests |
+| `/theme.css`, `/settings.css` | Design tokens and styles in CSS layers. Your own CSS wins.              |
 
 ## Releases
 

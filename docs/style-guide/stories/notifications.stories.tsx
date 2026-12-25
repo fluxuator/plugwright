@@ -6,6 +6,8 @@ import { ActionButton } from '#ui/buttons.tsx'
 import { ErrorStatus, SuccessStatus } from '#ui/feedback-status.tsx'
 import { FieldError } from '#ui/field-error.tsx'
 
+import styles from '../guide.module.scss'
+
 interface NotificationProps {
   /** What happened */
   message: string
@@ -18,7 +20,7 @@ const Notification = ({ message, kind }: NotificationProps) => {
   const [shown, setShown] = useState(0)
 
   return (
-    <div className="guide-column">
+    <div className={styles['guide-column']}>
       <ActionButton
         tone="enable"
         icon="check"

@@ -4,6 +4,8 @@ import { Footer } from '#ui/footer.tsx'
 import { Icon } from '#ui/icon.tsx'
 import { IconName, ICONS } from '#ui/icons.ts'
 
+import styles from '../guide.module.scss'
+
 const NAMES = Object.keys(ICONS) as IconName[]
 const COLORS = [
   '--bg',
@@ -27,7 +29,7 @@ type Story = StoryObj<typeof meta>
 
 export const Icons: Story = {
   render: () => (
-    <ul className="guide-grid">
+    <ul className={styles['guide-grid']}>
       {NAMES.map((name) => (
         <li key={name}>
           <Icon name={name} />
@@ -40,10 +42,10 @@ export const Icons: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <ul className="guide-grid">
+    <ul className={styles['guide-grid']}>
       {COLORS.map((name) => (
         <li key={name}>
-          <span className="guide-swatch" style={{ background: `var(${name})` }} />
+          <span className={styles['guide-swatch']} style={{ background: `var(${name})` }} />
           {name}
         </li>
       ))}

@@ -1,0 +1,82 @@
+@layer plugwright.components {
+  /* A ring with the time left inside. Green, then amber in the final 30 seconds, red in the final 10. The colour eases
+     between tones, and the number is always shown, so colour is never the only signal. */
+  .countdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    transition: color 600ms ease;
+  }
+
+  .safe {
+    color: var(--color-success);
+  }
+
+  .warning {
+    color: var(--color-expiring);
+  }
+
+  .critical {
+    color: var(--color-error);
+  }
+
+  .countdown svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .track {
+    stroke: currentColor;
+    opacity: 0.18;
+  }
+
+  .arc {
+    stroke: currentColor;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+  }
+
+  /* Centred on the digits, not on the line box: the text box is trimmed to the cap height and the baseline. */
+  .text {
+    position: relative;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    text-box: trim-both cap alphabetic;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Values from 1:00 up are longer: a smaller font keeps them inside the ring. */
+  .textLong {
+    font-size: 8px;
+  }
+
+  .compact {
+    width: var(--control-compact);
+    height: var(--control-compact);
+  }
+
+  .compact .text {
+    font-size: 9px;
+  }
+
+  .compact .textLong {
+    font-size: 7px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .countdown,
+    .arc {
+      transition: none;
+    }
+  }
+}

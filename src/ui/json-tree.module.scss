@@ -1,0 +1,64 @@
+@layer plugwright.components {
+  /* Monospace and compact, coloured by value type. Text only, never markup. */
+  .node > summary {
+    cursor: pointer;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    line-height: 18px;
+    list-style: none;
+  }
+
+  .node > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A nested node sits 16px right of its parent. A leaf sits 16px right of the key of the node that holds it, so it
+     lines up under the nested node's key. */
+  .node > .node {
+    margin-left: 16px;
+  }
+
+  .leaf {
+    margin-left: 36px;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  .key {
+    color: var(--fg);
+  }
+
+  .string {
+    color: var(--green);
+  }
+
+  .number {
+    color: var(--cyan);
+  }
+
+  .boolean,
+  .null {
+    color: var(--violet);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  /* The shared chevron instead of the native disclosure triangle. It turns down when the node is open. */
+  .chevron {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: -1px;
+    color: var(--muted);
+    transition: transform var(--duration-standard) var(--ease-interact);
+  }
+
+  details[open] > summary > .chevron {
+    transform: rotate(90deg);
+  }
+}
