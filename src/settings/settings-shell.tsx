@@ -1,9 +1,9 @@
 import { ComponentChildren } from 'preact'
+import { PropsWithChildren } from 'preact/compat'
 
 import { GitHubLink } from '#ui/github-link.tsx'
 import { Icon } from '#ui/icon.tsx'
 import { IconName } from '#ui/icons.ts'
-import { PropsWithChildren } from '#ui/props.ts'
 
 import styles from './settings-shell.module.scss'
 
