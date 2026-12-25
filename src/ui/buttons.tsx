@@ -2,11 +2,11 @@
 
 import cn from 'clsx'
 import { ComponentChildren } from 'preact'
+import { PropsWithChildren } from 'preact/compat'
 import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
-import { PropsWithChildren } from './props.ts'
 
 import styles from './buttons.module.scss'
 

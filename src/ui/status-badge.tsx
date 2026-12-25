@@ -1,6 +1,7 @@
+import { PropsWithChildren } from 'preact/compat'
+
 import { Icon } from './icon.tsx'
 import { IconName } from './icons.ts'
-import { PropsWithChildren } from './props.ts'
 
 export type BadgeTone = 'neutral' | 'success' | 'warning' | 'error'
 

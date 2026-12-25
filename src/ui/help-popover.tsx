@@ -1,9 +1,9 @@
 import cn from 'clsx'
 import { ComponentChildren, createPortal } from 'preact'
+import { PropsWithChildren } from 'preact/compat'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 
 import { Icon } from './icon.tsx'
-import { PropsWithChildren } from './props.ts'
 
 import styles from './help-popover.module.scss'
 

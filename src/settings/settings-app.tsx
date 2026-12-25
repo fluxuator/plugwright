@@ -1,4 +1,4 @@
-import { PropsWithChildren } from '#ui/props.ts'
+import { PropsWithChildren } from 'preact/compat'
 
 import { AppInfo } from './app-info.ts'
 import { KofiLine } from './kofi-line.tsx'

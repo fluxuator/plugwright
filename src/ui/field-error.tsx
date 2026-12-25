@@ -1,5 +1,6 @@
+import { PropsWithChildren } from 'preact/compat'
+
 import { Icon } from './icon.tsx'
-import { PropsWithChildren } from './props.ts'
 
 import styles from './field-error.module.scss'
 

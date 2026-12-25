@@ -6,7 +6,7 @@
 - Turn off a lint rule next to the code with `eslint-disable` and a reason, not in `eslint.config.mjs`.
 - Import from another folder with `#` (`#lib/appearance.ts`), which starts at `src/`. Keep `./` inside a folder.
 - Do not write an object type inline (`(props: { id: string })`). Name it in an interface above its user.
-  Type `children` with `PropsWithChildren<Props>` from `src/ui/props.ts`.
+  Type `children` with `PropsWithChildren<Props>`, imported with `import type` from `preact/compat`.
 - Style a component in a `.module.scss` next to it. If you use a pattern twice, put it in `src/styles/_mixins.scss`.
 - Join class names with `cn`: `import cn from 'clsx'`.
 - Write functions as arrow functions, not `function` declarations.
