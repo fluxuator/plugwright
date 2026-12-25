@@ -16,7 +16,10 @@ export const originOf = (url: string | undefined | null): string | null => {
   }
 }
 
-/** Chrome permission pattern for one origin. Matches that origin only, not its subdomains. */
+/**
+ * Chrome permission pattern for one origin, without its subdomains. An origin on the default port has no port, and
+ * Chrome then matches every port of the host.
+ */
 export const originPattern = (origin: string): string => `${origin}/*`
 
 /** Inverse of originPattern. Returns null for patterns that are not single-origin. */

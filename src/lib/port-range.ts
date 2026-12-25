@@ -1,5 +1,5 @@
 /**
- * A port range shortcut, such as "localhost:8000-8005" or "http://localhost:8000-8005". It is a convenience
+ * A port range shortcut, such as "localhost:8000-8005", without a scheme. It is a convenience
  * of the extension, not a Chrome match pattern: Chrome has no port ranges, so each port becomes its own grant.
  * Both ends are inclusive. Input without a range is left to the normal match pattern and origin rules.
  */
@@ -7,11 +7,13 @@
 /** Most ports one range may name. A bigger range is refused, so one entry never stands for a long list of ports. */
 export const MAX_PORT_RANGE = 50
 
-/** A port range split into its host (hostname, optionally with a scheme for the single-host rules) and inclusive ends. */
+/** A port range split into its host (a bare hostname) and inclusive ends. */
 export interface PortRange {
   host: string
   start: number
   end: number
+  /** Set when a path followed the range. The path is not part of a host permission. */
+  hasPath?: boolean
 }
 
 export type PortRangeParse =
@@ -25,7 +27,7 @@ const PORT_BOUNDS_MESSAGE = 'Ports must be between 1 and 65535.'
 const RANGE_SIZE_MESSAGE = `A port range can have at most ${MAX_PORT_RANGE} ports.`
 
 /** The part after the last colon of the authority must contain a dash: that is what makes it a range. */
-const RANGE_SHAPE = /^((?:[a-z*][a-z0-9+.-]*:\/\/)?[^/?#]*?):([^/?#:]*-[^/?#:]*)(?:[/?#].*)?$/i
+const RANGE_SHAPE = /^((?:[a-z*][a-z0-9+.-]*:\/\/)?[^/?#]*?):([^/?#:]*-[^/?#:]*)([/?#].*)?$/i
 const PORT_PAIR = /^(\d+)-(\d+)$/
 
 /** Splits and checks a port range. Never throws. Refuses anything malformed rather than correcting it. */
@@ -64,6 +66,7 @@ export const parsePortRange = (input: string): PortRangeParse => {
       host,
       start,
       end,
+      ...(!['', '/', '/*'].includes(shape[3] || '') && { hasPath: true }),
     },
   }
 }

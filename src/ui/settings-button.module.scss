@@ -1,26 +1,29 @@
-/* Doubled class: beats the shared .button.icon rules, so the ghost background wins at rest and on hover. */
-.settings-button.settings-button {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border-color: transparent;
+@use '../styles/mixins';
 
-  &:not(:disabled):hover {
-    background: var(--ghost-hover);
+@layer plugwright.components {
+  /* Doubled class: beats the shared .button.icon rules, so the ghost background wins at rest and on hover. */
+  .settings-button.settings-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
     border-color: transparent;
+
+    &:not(:disabled):hover {
+      background: var(--ghost-hover);
+      border-color: transparent;
+    }
+
+    &:not(:disabled):active {
+      background: var(--ghost-pressed);
+    }
   }
 
-  &:not(:disabled):active {
-    background: var(--ghost-pressed);
+  .icon {
+    @include mixins.small-icon;
   }
-}
-
-.icon {
-  width: 16px;
-  height: 16px;
 }

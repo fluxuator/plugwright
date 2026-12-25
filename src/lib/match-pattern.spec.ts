@@ -58,11 +58,9 @@ describe('parseSitePattern: normalization of ordinary input', () => {
     expect(result.ok && result.notes).toEqual(['Paths are ignored. A host permission covers the whole host.'])
   })
 
-  it('drops the default port with a note, since it is implied', () => {
-    const result = parseSitePattern('https://example.com:443')
-
-    expect(result.ok && result.pattern).toBe('https://example.com/*')
-    expect(result.ok && result.notes.join(' ')).toContain('default for https')
+  it('keeps an explicit default port, because a pattern without a port covers every port', () => {
+    expect(pattern('https://example.com:443')).toBe('https://example.com:443/*')
+    expect(pattern('http://localhost:80')).toBe('http://localhost:80/*')
   })
 
   it('keeps a port on a wildcard host', () => {
@@ -202,10 +200,13 @@ describe('within: containment between patterns', () => {
 })
 
 describe('ports in containment', () => {
-  it('a grant for one port does not cover another port or the default port', () => {
-    expect(isWithinPattern('http://localhost:8766', 'http://localhost:8765/*')).toBe(false)
-    expect(isWithinPattern('http://localhost', 'http://localhost:8765/*')).toBe(false)
-    expect(isWithinPattern('http://localhost:8765', 'http://localhost/*')).toBe(false)
+  it('a grant for one port does not cover another port', () => {
+    expect(isWithinPattern('http://localhost:8765', 'http://localhost:3000/*')).toBe(false)
+    expect(isWithinPattern('http://localhost/*', 'http://localhost:80/*')).toBe(false)
+  })
+
+  it('a grant without a port covers every port', () => {
+    expect(isWithinPattern('http://localhost:8765', 'http://localhost/*')).toBe(true)
   })
 
   it('a grant for the same port covers it, whatever the path', () => {
@@ -218,8 +219,9 @@ describe('ports in containment', () => {
     expect(isWithinPattern('https://a.example.com', 'https://*.example.com:8443/*')).toBe(false)
   })
 
-  it('the default port matches a portless grant, so both forms compare equal', () => {
-    expect(isSamePattern('https://example.com:443', ['https://example.com/*'])).toBe(true)
+  it('an origin without a port is on the default port of its scheme', () => {
+    expect(isWithinPattern('https://example.com', 'https://example.com:443/*')).toBe(true)
+    expect(isWithinPattern('https://example.com', 'https://example.com:8443/*')).toBe(false)
   })
 })
 
@@ -372,5 +374,21 @@ describe('parseSitePatterns', () => {
     const result = parseSitePatterns('*://localhost:8000-8001')
 
     expect(result.ok).toBe(false)
+  })
+})
+
+describe('review regressions', () => {
+  it('refuses a wildcard over a top-level domain', () => {
+    expect(parseSitePattern('*.com')).toMatchObject({ ok: false })
+  })
+
+  it('never advises a scheme that the input would then refuse', () => {
+    expect(JSON.stringify(parseSitePatterns('localhost:8000-8001'))).not.toContain('Write')
+    expect(JSON.stringify(parseSitePattern('example.com:8000'))).not.toContain('*://')
+  })
+
+  it('reports a path after a port range and removes it from the field', () => {
+    expect(JSON.stringify(parseSitePatterns('localhost:8000-8001/admin'))).toContain('Paths are ignored')
+    expect(withoutPath('localhost:8000-8001/admin')).toBe('localhost:8000-8001')
   })
 })

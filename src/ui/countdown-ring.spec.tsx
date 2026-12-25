@@ -11,7 +11,7 @@ describe('CountdownRing', () => {
   it('uses the description as the tooltip and accessible name', () => {
     render(<CountdownRing remainingMs={51_000} totalMs={60_000} description={DESCRIPTION} />)
 
-    expect(screen.getByRole('img', { name: DESCRIPTION })).toHaveAttribute('title', DESCRIPTION)
+    expect(screen.getByRole('img', { name: `${DESCRIPTION}: 51s left` })).toHaveAttribute('title', DESCRIPTION)
   })
 
   it('names the ring by the time left when no description is given', () => {

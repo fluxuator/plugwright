@@ -2,6 +2,7 @@ import cn from 'clsx'
 
 import { CountBadge } from './count-badge.tsx'
 import { Icon } from './icon.tsx'
+import { RemoveButton } from './remove-button.tsx'
 
 import styles from './allowed-sites.module.scss'
 
@@ -77,33 +78,22 @@ const SiteRow = ({ site, related, onRemove, onTogglePaused, onRemoveRelated }: S
     <button
       type="button"
       className={styles.action}
-      aria-pressed={site.paused}
+      aria-label={`${site.paused ? 'Resume' : 'Pause'} ${site.pattern}`}
       onClick={() => onTogglePaused(site.pattern, !site.paused)}
     >
       {site.paused ? 'Resume' : 'Pause'}
     </button>
-    <button
-      type="button"
-      className={styles.action}
-      aria-label={`Remove ${site.pattern}`}
-      onClick={() => onRemove(site.pattern)}
-    >
-      Remove
-    </button>
+    <RemoveButton label={`Remove ${site.pattern}`} onRemove={() => onRemove(site.pattern)} />
     {related && site.related.length > 0 && (
       <ul className={styles.related} aria-label={`Related hosts of ${site.pattern}`}>
         {site.related.map((origin) => (
           <li key={origin} className={styles.relatedRow}>
             <span>{origin}</span>
             {onRemoveRelated && (
-              <button
-                type="button"
-                className={styles.action}
-                aria-label={`Remove related host ${origin}`}
-                onClick={() => onRemoveRelated(site.pattern, origin)}
-              >
-                Remove
-              </button>
+              <RemoveButton
+                label={`Remove related host ${origin}`}
+                onRemove={() => onRemoveRelated(site.pattern, origin)}
+              />
             )}
           </li>
         ))}

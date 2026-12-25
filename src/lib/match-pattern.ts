@@ -5,12 +5,17 @@
 
 import { parseSitePattern, SitePattern } from './site-pattern.ts'
 
-/** True when every origin matched by `sub` is also matched by `grant`. Ports must be the same. */
+const DEFAULT_PORT = {
+  http: '80',
+  https: '443',
+}
+
+/** True when every origin matched by `sub` is also matched by `grant`. A grant without a port covers every port. */
 export const within = (sub: SitePattern, grant: SitePattern): boolean => {
   if (grant.scheme !== '*' && sub.scheme !== grant.scheme) {
     return false
   }
-  if (sub.port !== grant.port) {
+  if (grant.port !== undefined && sub.port !== grant.port) {
     return false
   }
   if (!grant.wildcard) {
@@ -24,7 +29,19 @@ export const within = (sub: SitePattern, grant: SitePattern): boolean => {
 const siteOf = (target: string): SitePattern | undefined => {
   const parsed = parseSitePattern(target)
 
-  return parsed.ok ? parsed.site : undefined
+  if (!parsed.ok) {
+    return undefined
+  }
+
+  const { site } = parsed
+
+  // A pattern ends in "/*", and without a port it means every port. An origin or a URL without a port is on the
+  // default port of its scheme.
+  if (site.port !== undefined || site.scheme === '*' || target.trim().endsWith('/*')) {
+    return site
+  }
+
+  return { ...site, port: DEFAULT_PORT[site.scheme] }
 }
 
 /** True when `target` (pattern or origin) lies entirely inside `grant`. */
@@ -72,9 +89,8 @@ const withoutTrailingDot = (target: string): string =>
   target.replace(/^([^/:]*:\/\/)?([^/:]+)\.((?::\d+)?(?:\/.*)?)$/, '$1$2$3').replace(/^([^/:]+)\.$/, '$1')
 
 /**
- * Pause check: fails closed. A pause entry without a port covers the host on every port, because a site that is
- * paused stays paused wherever it is reached. A target that cannot be parsed counts as paused whenever anything is
- * paused, so a spelling the parser does not know cannot slip past the pause.
+ * Pause check: fails closed. A target or an entry that cannot be parsed counts as paused whenever anything is paused,
+ * so a spelling the parser does not know cannot slip past the pause.
  */
 export const isPausedFor = (paused: string[], target: string): boolean => {
   if (paused.length === 0) {
@@ -88,15 +104,9 @@ export const isPausedFor = (paused: string[], target: string): boolean => {
   }
 
   return paused.some((entry) => {
-    const grant = siteOf(entry)
+    // A paused origin without a port pauses the host on every port.
+    const parsed = parseSitePattern(entry)
 
-    if (grant === undefined) {
-      return true
-    }
-    if (grant.port === undefined) {
-      return within({ ...sub, port: undefined }, { ...grant, port: undefined })
-    }
-
-    return within(sub, grant)
+    return !parsed.ok || within(sub, parsed.site)
   })
 }

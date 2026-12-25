@@ -30,7 +30,7 @@ describe('AllowedSites', () => {
 
     render(<AllowedSites sites={SITES} onRemove={onRemove} onTogglePaused={onTogglePaused} />)
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Pause' })[0])
+    fireEvent.click(screen.getByRole('button', { name: 'Pause https://example.com/*' }))
     expect(onTogglePaused).toHaveBeenCalledWith('https://example.com/*', true)
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove https://paused.test/*' }))

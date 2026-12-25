@@ -25,7 +25,7 @@ export const Keycaps = ({ keys, emptyText = 'Not assigned' }: KeycapsProps) => {
           {key.label}
         </kbd>
       ))}
-      <span className={styles.visuallyHidden}>{keys.map((key) => key.spoken).join(' ')}</span>
+      <span className="sr-only">{keys.map((key) => key.spoken).join(' ')}</span>
     </span>
   )
 }

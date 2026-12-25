@@ -36,12 +36,44 @@ export const outlineBox = (el: Element): DOMRect | null => {
   return new DOMRect(rect.left - grow, rect.top - grow, rect.width + grow * 2, rect.height + grow * 2)
 }
 
-/** Every ancestor that clips its content, with the box it clips to (its padding box, without scrollbars). */
-export const clippingAncestors = (el: Element): { element: Element; box: DOMRect }[] => {
-  const found: { element: Element; box: DOMRect }[] = []
+interface ClippingAncestor {
+  element: Element
+  box: DOMRect
+}
 
-  for (let node = el.parentElement; node; node = node.parentElement) {
+/** True for a popover or modal dialog on the top layer, which no ancestor can clip. */
+const isTopLayer = (el: Element): boolean =>
+  [':modal', ':popover-open'].some((selector) => {
+    try {
+      return el.matches(selector)
+    } catch {
+      return false
+    }
+  })
+
+/** True when the element makes itself the containing block of its fixed descendants. */
+const holdsFixed = (style: CSSStyleDeclaration): boolean =>
+  [style.transform, style.perspective, style.filter].some((value) => Boolean(value) && value !== 'none')
+
+/**
+ * Every ancestor that clips the element, with the box it clips to (its padding box, without scrollbars). A fixed or
+ * absolute element escapes the ancestors below its containing block, and a top layer element escapes all of them.
+ */
+export const clippingAncestors = (el: Element): ClippingAncestor[] => {
+  const found: ClippingAncestor[] = []
+  let position = getComputedStyle(el).position
+
+  for (let child = el, node = el.parentElement; node && !isTopLayer(child); child = node, node = node.parentElement) {
     const style = getComputedStyle(node)
+    const contains =
+      position === 'fixed'
+        ? holdsFixed(style)
+        : position !== 'absolute' || holdsFixed(style) || !['', 'static'].includes(style.position)
+
+    if (!contains) {
+      continue
+    }
+    position = style.position
 
     if (CLIPPING.has(style.overflowX) || CLIPPING.has(style.overflowY)) {
       const rect = node.getBoundingClientRect()
@@ -111,7 +143,7 @@ export const fullyVisible = (el: Element): Problem[] => {
 }
 
 const FOCUSABLE =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+  'button:not([disabled]), summary, [contenteditable]:not([contenteditable="false"]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
 
 /**
  * Focuses each focusable control under `root` and checks its outline. Focus is put back where it was. Only controls
@@ -127,8 +159,11 @@ export const focusOutlinesWithin = (root: Element): Problem[] => {
       problems.push(...outlineNotClipped(el))
     }
   }
-  if (previous instanceof HTMLElement) {
+  if (previous instanceof HTMLElement && previous !== document.body) {
     previous.focus()
+  } else if (document.activeElement instanceof HTMLElement) {
+    // Focusing the body does nothing, so the last control is blurred instead.
+    document.activeElement.blur()
   }
 
   return problems

@@ -19,3 +19,20 @@
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+
+/// The 16px icon inside a button or a heading.
+@mixin small-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/// A small secondary line, such as an empty state inside a list.
+@mixin muted-note {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@mixin mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+}

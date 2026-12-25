@@ -10,7 +10,7 @@ const RING_LENGTH = 2 * Math.PI * RING_RADIUS
 interface CountdownRingProps {
   remainingMs: number
   totalMs: number
-  /** What the ring counts down: its tooltip and accessible name. Without it the name is the time left. */
+  /** What the ring counts down: its tooltip and accessible name. The name always ends with the time left. */
   description?: string
   /** `compact` is the toolbar size, the height of the compact controls beside it. */
   size?: 'default' | 'compact'
@@ -25,7 +25,7 @@ export const CountdownRing = ({ remainingMs, totalMs, description, size = 'defau
     <span
       className={cn(styles.countdown, styles[tone], size === 'compact' && styles.compact)}
       role="img"
-      aria-label={description ?? `${label} left`}
+      aria-label={description ? `${description}: ${label} left` : `${label} left`}
       title={description}
       data-tone={tone}
     >

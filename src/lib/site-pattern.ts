@@ -5,11 +5,11 @@
  *   https://example.com/*     HTTPS only
  *   *://example.com/*         HTTP and HTTPS
  *   https://*.example.com/*   the domain and its subdomains
- *   *://localhost/*           any local host, default port
+ *   *://localhost/*           any local host, any port
  *   http://localhost:3000/*   one specific port (Chrome needs an explicit http or https scheme for ports)
  * Ordinary URLs and bare hostnames are accepted and normalized into the same form.
  * Paths are not part of a host permission, so they are dropped and reported as a note.
- * Ports are part of it: a grant for one port does not cover another port.
+ * A pattern without a port covers every port. A pattern with a port, the default one included, covers only that port.
  */
 
 import { defaultSchemeFor } from './origin.ts'
@@ -23,7 +23,7 @@ export interface SitePattern {
   host: string
   /** True for *.host, which covers the host itself and every subdomain. */
   wildcard: boolean
-  /** Explicit non-default port, as written. Undefined means the scheme's default port. */
+  /** Explicit port, as written, the default port included. Undefined means every port. */
   port?: string
 }
 
@@ -51,8 +51,10 @@ export type PatternResult = ParsedPattern | RejectedPattern
 
 const PATH_NOTE = 'Paths are ignored. A host permission covers the whole host.'
 
+const HTTP_DEFAULT_NOTE = 'You gave no scheme, so the extension uses HTTP for localhost.'
+const HTTPS_DEFAULT_NOTE = 'You gave no scheme, so the extension uses HTTPS only.'
+
 const SCHEME_PREFIX = /^([a-z*][a-z0-9+.-]*):\/\//i
-const DEFAULT_PORT: Record<'http' | 'https', string> = { http: '80', https: '443' }
 
 const reject = (error: string): RejectedPattern => ({ ok: false, error })
 
@@ -179,6 +181,9 @@ export const parseSitePattern = (input: string): PatternResult => {
     }
     host = host.slice(2)
     wildcard = true
+    if (!host.includes('.') && host !== 'localhost') {
+      return reject('A wildcard needs a full domain, such as *.example.com.')
+    }
   }
 
   if (host === '') {
@@ -199,17 +204,13 @@ export const parseSitePattern = (input: string): PatternResult => {
 
   if (scheme === undefined) {
     scheme = defaultSchemeFor(hostname.hostname)
-    notes.push(
-      scheme === 'http'
-        ? 'You gave no scheme, so the extension uses HTTP for localhost. Write https:// for HTTPS.'
-        : 'You gave no scheme, so the extension uses HTTPS only. Write *:// to include HTTP.'
-    )
-  }
 
-  // The default port is implied, so it is dropped. Both forms match the same origin in the browser.
-  if (port !== undefined && scheme !== '*' && DEFAULT_PORT[scheme] === port) {
-    notes.push(`Port ${port} is the default for ${scheme}, so it is not part of the pattern.`)
-    port = undefined
+    // `*://` is refused with a port, so the advice for HTTPS depends on whether there is one.
+    const httpsAdvice = port === undefined ? 'Write *:// to include HTTP.' : 'Write http:// for HTTP.'
+
+    notes.push(
+      scheme === 'http' ? `${HTTP_DEFAULT_NOTE} Write https:// for HTTPS.` : `${HTTPS_DEFAULT_NOTE} ${httpsAdvice}`
+    )
   }
 
   const site: SitePattern = {
@@ -263,7 +264,14 @@ export const parseSitePatterns = (input: string): ParsedPatterns | RejectedPatte
       seen.add(result.pattern)
       patterns.push(result.pattern)
     }
-    result.notes.forEach((note) => notes.add(note))
+    // A range refuses a scheme, so the single-pattern advice to write one does not apply to it.
+    result.notes.forEach((note) =>
+      notes.add([HTTP_DEFAULT_NOTE, HTTPS_DEFAULT_NOTE].find((prefix) => note.startsWith(prefix)) ?? note)
+    )
+  }
+
+  if (parsed.range.hasPath) {
+    notes.add(PATH_NOTE)
   }
 
   return {
@@ -278,6 +286,14 @@ export const parseSitePatterns = (input: string): ParsedPatterns | RejectedPatte
  * covers the whole host, so the path is removed where the user can see it, instead of staying in the field.
  */
 export const withoutPath = (input: string): string | null => {
+  const parsed = parsePortRange(input)
+
+  if (parsed.kind === 'range') {
+    const { host, start, end, hasPath } = parsed.range
+
+    return hasPath && parseSitePatterns(input).ok ? `${host}:${start}-${end}` : null
+  }
+
   const result = parseSitePattern(input)
 
   return result.ok && result.notes.includes(PATH_NOTE) ? result.pattern : null
