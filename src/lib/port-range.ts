@@ -27,7 +27,7 @@ const PORT_BOUNDS_MESSAGE = 'Ports must be between 1 and 65535.'
 const RANGE_SIZE_MESSAGE = `A port range can have at most ${MAX_PORT_RANGE} ports.`
 
 /** The part after the last colon of the authority must contain a dash: that is what makes it a range. */
-const RANGE_SHAPE = /^((?:[a-z*][a-z0-9+.-]*:\/\/)?[^/?#]*?):([^/?#:]*-[^/?#:]*)([/?#].*)?$/i
+const RANGE_SHAPE = /^((?:[a-z*][a-z0-9+.-]*:\/\/)?[^/?#]*?):([^/?#:-]*-[^/?#:]*)([/?#].*)?$/i
 const PORT_PAIR = /^(\d+)-(\d+)$/
 
 /** Splits and checks a port range. Never throws. Refuses anything malformed rather than correcting it. */
