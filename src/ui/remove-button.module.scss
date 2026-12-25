@@ -1,0 +1,27 @@
+.remove-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-icon);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-error);
+    background: var(--surface);
+  }
+
+  &:active {
+    background: var(--surface-pressed);
+  }
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
