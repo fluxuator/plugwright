@@ -10,6 +10,9 @@ const DEFAULT_PORT = {
   https: '443',
 }
 
+/** A pattern's whole path is "/*". A URL whose path, query or hash merely ends that way is not one. */
+const MATCH_PATTERN = /^(?:[^/?#]*:\/\/)?[^/?#]+\/\*$/
+
 /** True when every origin matched by `sub` is also matched by `grant`. A grant without a port covers every port. */
 export const within = (sub: SitePattern, grant: SitePattern): boolean => {
   if (grant.scheme !== '*' && sub.scheme !== grant.scheme) {
@@ -37,7 +40,7 @@ const siteOf = (target: string): SitePattern | undefined => {
 
   // A pattern ends in "/*", and without a port it means every port. An origin or a URL without a port is on the
   // default port of its scheme.
-  if (site.port !== undefined || site.scheme === '*' || target.trim().endsWith('/*')) {
+  if (site.port !== undefined || site.scheme === '*' || MATCH_PATTERN.test(target.trim())) {
     return site
   }
 
@@ -107,6 +110,7 @@ export const isPausedFor = (paused: string[], target: string): boolean => {
     // A paused origin without a port pauses the host on every port.
     const parsed = parseSitePattern(entry)
 
-    return !parsed.ok || within(sub, parsed.site)
+    // A target without a known port, such as a pattern for every port, overlaps a pause on any port.
+    return !parsed.ok || within(sub, sub.port === undefined ? { ...parsed.site, port: undefined } : parsed.site)
   })
 }

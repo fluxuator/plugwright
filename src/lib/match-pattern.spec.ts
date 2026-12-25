@@ -392,3 +392,18 @@ describe('review regressions', () => {
     expect(withoutPath('localhost:8000-8001/admin')).toBe('localhost:8000-8001')
   })
 })
+
+describe('isPausedFor: URLs that look like patterns', () => {
+  const paused = ['https://example.com:443/*']
+
+  it.each(['https://example.com/app/*', 'https://example.com/?q=/*', 'https://example.com/#/*'])(
+    'reads %s as a URL on the default port',
+    (url) => {
+      expect(isPausedFor(paused, url)).toBe(true)
+    }
+  )
+
+  it('pauses a pattern for every port when any of its ports is paused', () => {
+    expect(isPausedFor(['https://example.com:8443/*'], 'https://example.com/*')).toBe(true)
+  })
+})
