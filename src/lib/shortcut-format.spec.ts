@@ -33,4 +33,8 @@ describe(currentPlatform, () => {
 
     expect(currentPlatform()).toBe('mac')
   })
+
+  it.each(['mac', 'other'] as const)('keeps a key named like an object member as text on %s', (platform) => {
+    expect(formatShortcut('constructor', platform)).toEqual([{ label: 'constructor', spoken: 'constructor' }])
+  })
 })
