@@ -1,0 +1,129 @@
+name: Store publish
+description: >
+  Uploads the ZIP of a release to the Chrome Web Store as a draft. It never submits for review. The calling job runs
+  from main, in a protected environment, with contents, pull-requests and attestations read access.
+
+inputs:
+  version:
+    description: Release version to upload, for example 1.2.0
+    required: true
+  zip-prefix:
+    description: The release asset is <zip-prefix>-<version>.zip
+    required: true
+  changelog-url:
+    description: Full list of changes, linked at the end of the "what's new" text
+    required: true
+  client-id:
+    description: OAuth client id
+    required: true
+  client-secret:
+    description: OAuth client secret
+    required: true
+  refresh-token:
+    description: OAuth refresh token
+    required: true
+  publisher-id:
+    description: Chrome Web Store publisher id
+    required: true
+  extension-id:
+    description: Chrome Web Store item id
+    required: true
+  github-token:
+    description: Token that reads the release, its attestation and its pull requests
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        # The whole history and every tag, so the "what's new" text can list the changes since the live version.
+        fetch-depth: 0
+
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      with:
+        node-version: 26
+        package-manager-cache: false
+
+    - name: Check the branch
+      shell: bash
+      env:
+        REF: ${{ github.ref }}
+      run: |
+        if [ "$REF" != "refs/heads/main" ]; then
+          echo "Start this workflow from main." >&2
+          exit 1
+        fi
+
+    - name: Download the release ZIP
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        PREFIX: ${{ inputs.zip-prefix }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "Version must look like 1.2.3, got: $VERSION" >&2
+          exit 1
+        fi
+        echo "Uploading version $VERSION." | tee -a "$GITHUB_STEP_SUMMARY"
+        gh release download "$VERSION" --pattern "$PREFIX-$VERSION.zip" --dir release-zip
+        echo "ZIP_PATH=release-zip/$PREFIX-$VERSION.zip" >> "$GITHUB_ENV"
+
+    - name: Check the ZIP was built by the Release workflow
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: >
+        gh attestation verify "$ZIP_PATH" --repo "$GITHUB_REPOSITORY"
+        --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+
+    - name: Check the ZIP matches the version
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        zip_version="$(unzip -p "$ZIP_PATH" manifest.json | jq -r .version)"
+        if [ "$zip_version" != "$VERSION" ]; then
+          echo "ZIP manifest says $zip_version, expected $VERSION" >&2
+          exit 1
+        fi
+
+    - name: What's new text for the listing
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        CHANGELOG_URL: ${{ inputs.changelog-url }}
+        CWS_EXTENSION_ID: ${{ inputs.extension-id }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      # Never blocks the upload: the text is a help for the hand-written listing, not part of the ZIP.
+      continue-on-error: true
+      run: |
+        set -euo pipefail
+        live="$(node "$GITHUB_ACTION_PATH/live-version.ts")"
+        echo "Live in the store: $live. Changes up to $VERSION." | tee -a "$GITHUB_STEP_SUMMARY"
+        node "$GITHUB_ACTION_PATH/whats-new.ts" "$live" 1500 "$VERSION" > whats-new.txt
+        {
+          echo '### Text for the store listing'
+          echo '```'
+          cat whats-new.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Keep the text
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: whats-new
+        path: whats-new.txt
+        if-no-files-found: ignore
+
+    - name: Upload
+      shell: bash
+      env:
+        CWS_CLIENT_ID: ${{ inputs.client-id }}
+        CWS_CLIENT_SECRET: ${{ inputs.client-secret }}
+        CWS_REFRESH_TOKEN: ${{ inputs.refresh-token }}
+        CWS_EXTENSION_ID: ${{ inputs.extension-id }}
+        CWS_PUBLISHER_ID: ${{ inputs.publisher-id }}
+      run: node "$GITHUB_ACTION_PATH/publish.ts" "$ZIP_PATH"
