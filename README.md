@@ -167,6 +167,8 @@ parameters, documentation and a theme switch.
 | `/testing`                    | `fakeChrome`, Preact effect helpers and geometry rules for visual tests |
 | `/theme.css`, `/settings.css` | Design tokens and styles in CSS layers. Your own CSS wins.              |
 
+`formatShortcut` from `/lib` returns text for every key, one named like an object member (`constructor`) included.
+
 ## Releases
 
 `main` publishes itself. After each merge, [semantic-release](https://semantic-release.gitbook.io) reads the commit
