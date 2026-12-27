@@ -83,7 +83,8 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-      id-token: write # npm trusted publishing, so there is no npm token
+      id-token: write # npm trusted publishing and signing the attestation, so there is no npm token
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -113,3 +114,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_IGNORE_SCRIPTS: true
+
+      # semantic-release leaves a tarball only when it published a version.
+      - name: Check that the release tarball is the published package
+        if: hashFiles('release/*.tgz') != ''
+        run: |
+          version=$(git tag --points-at HEAD)
+          local_integrity="sha512-$(openssl dgst -sha512 -binary release/*.tgz | base64 -w0)"
+          for attempt in $(seq 10); do
+            published=$(npm view "@fluxuator/plugwright@$version" dist.integrity || true)
+            [ -n "$published" ] && break
+            sleep 15
+          done
+          if [ "$published" != "$local_integrity" ]; then
+            echo "::error::The tarball differs from the package on npm"
+            exit 1
+          fi
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        id: attest
+        if: hashFiles('release/*.tgz') != ''
+        with:
+          subject-path: release/*.tgz
+
+      - name: Attach the signed provenance to the GitHub release
+        if: hashFiles('release/*.tgz') != ''
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tarball=$(echo release/*.tgz)
+          cp "$BUNDLE" "${tarball%.tgz}.intoto.jsonl"
+          gh release upload "$(git tag --points-at HEAD)" "${tarball%.tgz}.intoto.jsonl"

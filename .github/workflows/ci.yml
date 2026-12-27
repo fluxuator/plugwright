@@ -41,7 +41,13 @@ jobs:
         run: pnpm check-types
 
       - name: Test
-        run: pnpm test
+        run: pnpm test:coverage
+
+      # Dependabot and fork pull requests get no secret, so a failed upload must not fail the checks.
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
       - name: Build the package
         run: pnpm build

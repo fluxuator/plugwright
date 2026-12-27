@@ -3,6 +3,7 @@
 # Plugwright
 
 [![CI](https://img.shields.io/github/actions/workflow/status/fluxuator/plugwright/ci.yml?branch=main&label=CI)](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/codecov/c/github/fluxuator/plugwright?label=coverage)](https://codecov.io/gh/fluxuator/plugwright)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxuator/plugwright/badge)](https://securityscorecards.dev/viewer/?uri=github.com/fluxuator/plugwright)
 [![Latest release](https://img.shields.io/github/v/release/fluxuator/plugwright)](https://github.com/fluxuator/plugwright/releases/latest)
 
