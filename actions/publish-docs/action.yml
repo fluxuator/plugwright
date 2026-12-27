@@ -104,8 +104,9 @@ runs:
           exit 0
         fi
 
-        # The website shows this version. It is written only after the store listing confirmed it.
-        printf '{\n  "version": "%s",\n  "checkedAt": "%s"\n}\n' "$version" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        # The website shows this version and, with "listed", the store button. Both are written only after the store
+        # listing confirmed the item.
+        printf '{\n  "version": "%s",\n  "listed": true,\n  "checkedAt": "%s"\n}\n' "$version" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
           > "website/$WEBSITE_DIR/version.json"
 
         if [[ -z "$CHANGELOG" ]]; then
