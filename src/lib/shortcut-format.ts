@@ -16,28 +16,28 @@ export interface Keycap {
   spoken: string
 }
 
-const MAC_SYMBOL: Record<string, string> = {
-  Alt: '⌥',
-  Shift: '⇧',
-  Ctrl: '⌃',
-  MacCtrl: '⌃',
-  Command: '⌘',
-  MacCommand: '⌘',
-}
+const MAC_SYMBOL = new Map([
+  ['Alt', '⌥'],
+  ['Shift', '⇧'],
+  ['Ctrl', '⌃'],
+  ['MacCtrl', '⌃'],
+  ['Command', '⌘'],
+  ['MacCommand', '⌘'],
+])
 
-const MAC_SPOKEN: Record<string, string> = {
-  Alt: 'Option',
-  Shift: 'Shift',
-  Ctrl: 'Control',
-  MacCtrl: 'Control',
-  Command: 'Command',
-  MacCommand: 'Command',
-}
+const MAC_SPOKEN = new Map([
+  ['Alt', 'Option'],
+  ['Shift', 'Shift'],
+  ['Ctrl', 'Control'],
+  ['MacCtrl', 'Control'],
+  ['Command', 'Command'],
+  ['MacCommand', 'Command'],
+])
 
-const OTHER_NAME: Record<string, string> = {
-  MacCtrl: 'Ctrl',
-  MacCommand: 'Command',
-}
+const OTHER_NAME = new Map([
+  ['MacCtrl', 'Ctrl'],
+  ['MacCommand', 'Command'],
+])
 
 /**
  * Chrome reports macOS shortcuts with symbols ("⌥⇧J") and other platforms with words ("Alt+Shift+J"). Both are
@@ -75,10 +75,10 @@ export const formatShortcut = (shortcut: string, platform: Platform): Keycap[] |
 
   return parts.map((part) => {
     if (platform === 'mac') {
-      return { label: MAC_SYMBOL[part] ?? part, spoken: MAC_SPOKEN[part] ?? part }
+      return { label: MAC_SYMBOL.get(part) ?? part, spoken: MAC_SPOKEN.get(part) ?? part }
     }
 
-    const name = OTHER_NAME[part] ?? part
+    const name = OTHER_NAME.get(part) ?? part
 
     return { label: name, spoken: name }
   })
