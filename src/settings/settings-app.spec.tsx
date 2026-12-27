@@ -8,6 +8,7 @@ import { fakeChrome } from '#testing/fake-chrome.ts'
 
 import { mountSettings } from './mount-settings.tsx'
 import { SettingsApp } from './settings-app.tsx'
+import { SettingsFooter } from './settings-shell.tsx'
 import { SupportCard } from './support-card.tsx'
 import { usePrefs } from './use-prefs.ts'
 
@@ -59,6 +60,48 @@ describe('SettingsApp', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
     expect(screen.queryByRole('contentinfo')).not.toBeInTheDocument()
     expect(screen.queryByText('Support')).not.toBeInTheDocument()
+  })
+})
+
+describe('SettingsFooter', () => {
+  it('shows a button among the links for text that has no page yet', async () => {
+    const onSelect = vi.fn()
+
+    render(
+      <SettingsFooter
+        links={[
+          { href: 'https://example.test', text: 'Website' },
+          {
+            href: null,
+            onSelect,
+            text: 'Privacy policy',
+          },
+        ]}
+      />
+    )
+
+    const button = screen.getByRole('button', { name: 'Privacy policy' })
+
+    await userEvent.click(button)
+    expect(onSelect).toHaveBeenCalledOnce()
+    expect(screen.getByRole('navigation')).toContainElement(button)
+  })
+
+  it('prefers the page over the button', () => {
+    render(
+      <SettingsFooter
+        links={[
+          {
+            href: 'https://example.test',
+            onSelect: vi.fn(),
+            text: 'Privacy policy',
+          },
+        ]}
+      />
+    )
+
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })
 

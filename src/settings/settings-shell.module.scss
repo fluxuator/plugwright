@@ -111,7 +111,7 @@
     color: var(--muted);
   }
 
-  .footer-links a + a::before {
+  .footer-links > * + *::before {
     content: '·';
     display: inline-block;
     margin: 0 10px;
@@ -119,13 +119,23 @@
     text-decoration: none;
   }
 
-  .footer-links a {
+  .footer-links > * {
     color: var(--fg);
     text-underline-offset: 3px;
     border-radius: var(--radius-inline);
   }
 
-  .footer-links a:hover {
+  /* A button among the links looks like one. */
+  .footer-links button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .footer-links > *:hover {
     text-decoration-thickness: 2px;
   }
 }
