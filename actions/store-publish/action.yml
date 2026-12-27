@@ -70,13 +70,14 @@ runs:
         gh release download "$VERSION" --pattern "$PREFIX-$VERSION.zip" --dir release-zip
         echo "ZIP_PATH=release-zip/$PREFIX-$VERSION.zip" >> "$GITHUB_ENV"
 
-    - name: Check the ZIP was built by the Release workflow
+    - name: Check the ZIP was built by the Release workflow from main
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.github-token }}
       run: >
         gh attestation verify "$ZIP_PATH" --repo "$GITHUB_REPOSITORY"
         --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+        --source-ref refs/heads/main --deny-self-hosted-runners
 
     - name: Check the ZIP matches the version
       shell: bash
