@@ -22,6 +22,7 @@
     "types": ["chrome", "node", "vitest/globals", "vite/client"]
   },
   "include": [
+    "actions",
     "src",
     "docs/style-guide",
     ".commitlintrc.ts",
