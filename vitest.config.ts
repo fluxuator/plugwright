@@ -22,6 +22,6 @@ export default defineConfig({
     sequence: {
       hooks: 'list',
     },
-    include: ['src/**/*.spec.{ts,tsx}'],
+    include: ['src/**/*.spec.{ts,tsx}', 'actions/**/*.spec.ts'],
   },
 })
