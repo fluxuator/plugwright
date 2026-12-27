@@ -17,7 +17,7 @@ const SITES: AllowedSite[] = [
   },
 ]
 
-describe('AllowedSites', () => {
+describe(AllowedSites, () => {
   it('shows the empty text when no site is allowed', () => {
     render(<AllowedSites sites={[]} onRemove={vi.fn()} onTogglePaused={vi.fn()} />)
 

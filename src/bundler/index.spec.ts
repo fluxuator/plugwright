@@ -20,7 +20,7 @@ const manifestFor = async (browser: string): Promise<UserManifest> => {
   return typeof create === 'function' ? create(env(browser)) : {}
 }
 
-describe('defineExtension', () => {
+describe(defineExtension, () => {
   it('sets the minimum Chrome version only for Chromium browsers', async () => {
     await expect(manifestFor('chrome')).resolves.toEqual({ ...manifest, minimum_chrome_version: '120' })
     await expect(manifestFor('firefox')).resolves.toEqual(manifest)
@@ -73,7 +73,7 @@ describe('defineExtension', () => {
   })
 })
 
-describe('requestedVersion', () => {
+describe(requestedVersion, () => {
   let root: string
 
   beforeEach(() => {

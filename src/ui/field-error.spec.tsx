@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/preact'
 
 import { FieldError } from './field-error.tsx'
 
-describe('FieldError', () => {
+describe(FieldError, () => {
   it('renders an alert line with the id and icon', () => {
     const { container } = render(<FieldError id="field-error">Enter a valid origin</FieldError>)
 

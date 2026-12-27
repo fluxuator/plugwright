@@ -8,12 +8,13 @@ import { fakeChrome } from '#testing/fake-chrome.ts'
 
 import { mountSettings } from './mount-settings.tsx'
 import { SettingsApp } from './settings-app.tsx'
+import { SettingsFooter } from './settings-shell.tsx'
 import { SupportCard } from './support-card.tsx'
 import { usePrefs } from './use-prefs.ts'
 
 const app = { name: 'Demo', tagline: 'A demo.' }
 
-describe('SettingsApp', () => {
+describe(SettingsApp, () => {
   it('shows every configured widget', () => {
     render(
       <SettingsApp
@@ -62,7 +63,49 @@ describe('SettingsApp', () => {
   })
 })
 
-describe('SupportCard', () => {
+describe(SettingsFooter, () => {
+  it('shows a button among the links for text that has no page yet', async () => {
+    const onSelect = vi.fn()
+
+    render(
+      <SettingsFooter
+        links={[
+          { href: 'https://example.test', text: 'Website' },
+          {
+            href: null,
+            onSelect,
+            text: 'Privacy policy',
+          },
+        ]}
+      />
+    )
+
+    const button = screen.getByRole('button', { name: 'Privacy policy' })
+
+    await userEvent.click(button)
+    expect(onSelect).toHaveBeenCalledOnce()
+    expect(screen.getByRole('navigation')).toContainElement(button)
+  })
+
+  it('prefers the page over the button', () => {
+    render(
+      <SettingsFooter
+        links={[
+          {
+            href: 'https://example.test',
+            onSelect: vi.fn(),
+            text: 'Privacy policy',
+          },
+        ]}
+      />
+    )
+
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+})
+
+describe(SupportCard, () => {
   it('shows the report first and copies it on the second click', async () => {
     const user = userEvent.setup()
 
@@ -85,7 +128,7 @@ describe('SupportCard', () => {
   })
 })
 
-describe('mountSettings', () => {
+describe(mountSettings, () => {
   it('renders the page with the stored theme, follows preferences and cleans up', async () => {
     const adapter = createChromeAdapter(
       fakeChrome({

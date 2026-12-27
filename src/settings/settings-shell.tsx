@@ -100,10 +100,8 @@ export const TrustBlock = ({ title, text, checks, icon = 'shieldCheck' }: TrustB
 export interface FooterLink {
   href: string | null
   text: string
-}
-
-interface PresentLink extends FooterLink {
-  href: string
+  /** Shown as a button while there is no page to link to, for example to open the text in a dialog. */
+  onSelect?: () => void
 }
 
 interface SettingsFooterProps {
@@ -111,9 +109,9 @@ interface SettingsFooterProps {
   navLabel?: string
 }
 
-/** The footer shows a link only if it has a destination. */
+/** The footer shows an entry only if it has a destination or an action. */
 export const SettingsFooter = ({ links, navLabel = 'Project links' }: SettingsFooterProps) => {
-  const present = links.filter((link): link is PresentLink => link.href !== null)
+  const present = links.filter((link) => link.href !== null || link.onSelect !== undefined)
 
   if (present.length === 0) {
     return null
@@ -122,11 +120,17 @@ export const SettingsFooter = ({ links, navLabel = 'Project links' }: SettingsFo
   return (
     <footer className={styles['settings-footer']}>
       <nav className={styles['footer-links']} data-pw="footer-links" aria-label={navLabel}>
-        {present.map((link) => (
-          <a key={link.text} href={link.href} target="_blank" rel="noopener noreferrer">
-            {link.text}
-          </a>
-        ))}
+        {present.map((link) =>
+          link.href === null ? (
+            <button key={link.text} type="button" onClick={link.onSelect}>
+              {link.text}
+            </button>
+          ) : (
+            <a key={link.text} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.text}
+            </a>
+          )
+        )}
       </nav>
     </footer>
   )

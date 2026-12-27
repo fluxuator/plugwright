@@ -6,7 +6,7 @@ import { formatShortcut } from '#lib/shortcut-format.ts'
 
 import { Keycaps } from './keycaps.tsx'
 
-describe('Keycaps', () => {
+describe(Keycaps, () => {
   it('shows the not-assigned text when there are no keys', () => {
     render(<Keycaps keys={null} />)
 

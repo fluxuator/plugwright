@@ -24,7 +24,7 @@ const renderPopover = (props: PopoverOptions = {}) =>
     </HelpPopover>
   )
 
-describe('HelpPopover', () => {
+describe(HelpPopover, () => {
   it('opens and closes from the trigger and labels the dialog', () => {
     renderPopover()
 

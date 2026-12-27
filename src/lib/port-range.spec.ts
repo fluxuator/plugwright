@@ -1,6 +1,6 @@
 import { MAX_PORT_RANGE, parsePortRange, rangePorts } from './port-range.ts'
 
-describe('parsePortRange', () => {
+describe(parsePortRange, () => {
   it('reads host:start-end with both ends inclusive', () => {
     expect(parsePortRange('localhost:8000-8005')).toEqual({
       kind: 'range',
@@ -61,7 +61,7 @@ describe('parsePortRange', () => {
   })
 })
 
-describe('rangePorts', () => {
+describe(rangePorts, () => {
   it('lists every port, both ends included', () => {
     expect(rangePorts({ start: 8000, end: 8005 })).toEqual([8000, 8001, 8002, 8003, 8004, 8005])
   })

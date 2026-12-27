@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { clippingAncestors, describeElement, focusOutlinesWithin, Problem } from './visual-rules.ts'
 
-describe('describeElement', () => {
+describe(describeElement, () => {
   it('names the element with its id and classes', () => {
     const el = document.createElement('div')
 
@@ -16,7 +16,7 @@ describe('describeElement', () => {
   })
 })
 
-describe('focusOutlinesWithin', () => {
+describe(focusOutlinesWithin, () => {
   it('returns no problems for a root without focusable elements', () => {
     const root = document.createElement('main')
 
@@ -26,7 +26,7 @@ describe('focusOutlinesWithin', () => {
   })
 })
 
-describe('clippingAncestors', () => {
+describe(clippingAncestors, () => {
   const nest = (position: string) => {
     const card = document.createElement('div')
     const child = document.createElement('div')

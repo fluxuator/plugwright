@@ -1,6 +1,6 @@
 import { accessPattern, originOf, originPattern, patternToOrigin } from './origin.ts'
 
-describe('originOf', () => {
+describe(originOf, () => {
   it('returns the origin of an http(s) URL', () => {
     expect(originOf('https://a.test:8443/some/path?q=1')).toBe('https://a.test:8443')
   })

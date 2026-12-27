@@ -41,7 +41,7 @@ const defaults: Prefs = {
   nested: { count: 1 },
 }
 
-describe('createPrefStore', () => {
+describe(createPrefStore, () => {
   it('reads defaults and coerces malformed stored values', async () => {
     const fake = fakeChrome({
       local: {

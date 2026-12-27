@@ -1,6 +1,6 @@
 import { createChromeAdapter, defaultChromeAdapter } from './chrome-adapter.ts'
 
-describe('createChromeAdapter', () => {
+describe(createChromeAdapter, () => {
   it('forwards storage calls to local and session areas', async () => {
     const get = vi.fn((keys?: unknown) => Promise.resolve({ key: keys }))
     const set = vi.fn(() => Promise.resolve())

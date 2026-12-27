@@ -5,7 +5,7 @@ import { render } from '@testing-library/preact'
 
 import { Icon } from './icon.tsx'
 
-describe('Icon', () => {
+describe(Icon, () => {
   it('draws a decorative inline svg using the shapes of its file', () => {
     const { container } = render(<Icon name="check" />)
     const svg = container.querySelector('svg')

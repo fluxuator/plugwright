@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/preact'
 
 import { JsonTree } from './json-tree.tsx'
 
-describe('JsonTree', () => {
+describe(JsonTree, () => {
   it('shows a primitive value with its label and quotes strings', () => {
     render(<JsonTree value="admin" label="role" />)
 

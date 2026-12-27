@@ -35,7 +35,7 @@ describe('ActionButton and layout helpers', () => {
   })
 })
 
-describe('PopupStateAction', () => {
+describe(PopupStateAction, () => {
   it('renders passive informational content without a button', () => {
     const { container } = render(
       <PopupStateAction passive visual={<span>Icon</span>} label="No tokens" description="Open a page" />

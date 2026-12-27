@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/preact'
 import { Footer } from './footer.tsx'
 import { GitHubLink } from './github-link.tsx'
 
-describe('GitHubLink', () => {
+describe(GitHubLink, () => {
   it('opens the repository in a new tab with an accessible name', () => {
     render(<GitHubLink href="https://example.test/repo" className="extra" iconClassName="icon-extra" />)
 
@@ -20,7 +20,7 @@ describe('GitHubLink', () => {
   })
 })
 
-describe('Footer', () => {
+describe(Footer, () => {
   it('shows the product-provided privacy text, version and source link', () => {
     render(
       <Footer version="1.2.3" githubHref="https://example.test/repo" privacyText="Stays local" githubLabel="Source" />
