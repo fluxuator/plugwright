@@ -283,7 +283,7 @@ describe('duplicate detection', () => {
   })
 })
 
-describe('isPausedFor', () => {
+describe(isPausedFor, () => {
   it('pauses only the targets inside the paused entry', () => {
     expect(isPausedFor(['https://example.com'], 'https://example.com/*')).toBe(true)
     expect(isPausedFor(['https://example.com'], 'https://sub.example.com')).toBe(false)
@@ -339,7 +339,7 @@ describe(withoutPath, () => {
   )
 })
 
-describe('parseSitePatterns', () => {
+describe(parseSitePatterns, () => {
   it('gives one pattern for a single website', () => {
     const result = parseSitePatterns('https://example.com')
 

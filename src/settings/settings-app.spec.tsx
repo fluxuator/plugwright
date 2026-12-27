@@ -14,7 +14,7 @@ import { usePrefs } from './use-prefs.ts'
 
 const app = { name: 'Demo', tagline: 'A demo.' }
 
-describe('SettingsApp', () => {
+describe(SettingsApp, () => {
   it('shows every configured widget', () => {
     render(
       <SettingsApp
@@ -63,7 +63,7 @@ describe('SettingsApp', () => {
   })
 })
 
-describe('SettingsFooter', () => {
+describe(SettingsFooter, () => {
   it('shows a button among the links for text that has no page yet', async () => {
     const onSelect = vi.fn()
 
@@ -105,7 +105,7 @@ describe('SettingsFooter', () => {
   })
 })
 
-describe('SupportCard', () => {
+describe(SupportCard, () => {
   it('shows the report first and copies it on the second click', async () => {
     const user = userEvent.setup()
 
@@ -128,7 +128,7 @@ describe('SupportCard', () => {
   })
 })
 
-describe('mountSettings', () => {
+describe(mountSettings, () => {
   it('renders the page with the stored theme, follows preferences and cleans up', async () => {
     const adapter = createChromeAdapter(
       fakeChrome({

@@ -1,6 +1,6 @@
 import { currentPlatform, formatShortcut } from './shortcut-format.ts'
 
-describe('formatShortcut', () => {
+describe(formatShortcut, () => {
   it('turns words into macOS symbols with spoken names', () => {
     expect(formatShortcut('Alt+Shift+J', 'mac')).toEqual([
       { label: '⌥', spoken: 'Option' },
@@ -27,7 +27,7 @@ describe('formatShortcut', () => {
   })
 })
 
-describe('currentPlatform', () => {
+describe(currentPlatform, () => {
   it('reads the platform from the user agent', () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)')
 

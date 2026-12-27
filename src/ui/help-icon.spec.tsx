@@ -5,7 +5,7 @@ import { render } from '@testing-library/preact'
 
 import { HelpIcon } from './help-icon.tsx'
 
-describe('HelpIcon', () => {
+describe(HelpIcon, () => {
   it('renders the help glyph at the lighter stroke with a size class', () => {
     const { container } = render(<HelpIcon size="section" />)
     const svg = container.querySelector('svg')

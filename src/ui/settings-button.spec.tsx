@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/preact'
 
 import { SettingsButton } from './settings-button.tsx'
 
-describe('SettingsButton', () => {
+describe(SettingsButton, () => {
   it('is named by its label and opens settings on click', () => {
     const onOpen = vi.fn()
 

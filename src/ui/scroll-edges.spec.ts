@@ -25,7 +25,7 @@ const setLayout = (element: HTMLElement, values: SetLayoutInput) => {
   })
 }
 
-describe('syncScrollEdges', () => {
+describe(syncScrollEdges, () => {
   it('toggles fade attributes on the parent frame from scroll position', () => {
     const frame = document.createElement('div')
     const list = document.createElement('div')

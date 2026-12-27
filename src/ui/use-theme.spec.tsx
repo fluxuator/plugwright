@@ -26,7 +26,7 @@ const systemIsDark = (matches: boolean): void => {
 
 const root = document.documentElement
 
-describe('useTheme', () => {
+describe(useTheme, () => {
   it.each([
     ['dark', false, 'dark', true],
     ['light', true, 'light', false],

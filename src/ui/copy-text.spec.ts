@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { copyText } from './copy-text.ts'
 
-describe('copyText', () => {
+describe(copyText, () => {
   it('resolves true after a successful clipboard write', async () => {
     const writeText = vi.fn(() => Promise.resolve())
 

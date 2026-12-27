@@ -59,7 +59,7 @@ const media = (matches: boolean) => {
   }
 }
 
-describe('mirrorSystemTheme', () => {
+describe(mirrorSystemTheme, () => {
   it('reports dark mode and reduced motion and updates live', async () => {
     const fake = fakeChrome()
     const adapter = createChromeAdapter(fake.chrome)
@@ -85,7 +85,7 @@ describe('mirrorSystemTheme', () => {
   })
 })
 
-describe('followThemePreference', () => {
+describe(followThemePreference, () => {
   it('applies theme changes from local storage and stops listening', async () => {
     const fake = fakeChrome({
       local: { theme: 'system' },

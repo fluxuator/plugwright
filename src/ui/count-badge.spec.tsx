@@ -7,7 +7,7 @@ import { CountBadge } from './count-badge.tsx'
 
 import styles from './count-badge.module.scss'
 
-describe('CountBadge', () => {
+describe(CountBadge, () => {
   it('renders the count in a neutral badge', () => {
     const { container } = render(<CountBadge count={12} />)
 

@@ -7,7 +7,7 @@ import { CountdownRing } from './countdown-ring.tsx'
 
 const DESCRIPTION = 'Time until the copied token is cleared from the clipboard'
 
-describe('CountdownRing', () => {
+describe(CountdownRing, () => {
   it('uses the description as the tooltip and accessible name', () => {
     render(<CountdownRing remainingMs={51_000} totalMs={60_000} description={DESCRIPTION} />)
 

@@ -37,7 +37,7 @@ const open = async (input: Parameters<Ask>[0]): Promise<void> => {
   await userEvent.click(screen.getByRole('button', { name: 'Open' }))
 }
 
-describe('useConfirm', () => {
+describe(useConfirm, () => {
   it.each([
     ['Remove', true],
     ['Cancel', false],

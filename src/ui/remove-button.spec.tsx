@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/preact'
 
 import { RemoveButton } from './remove-button.tsx'
 
-describe('RemoveButton', () => {
+describe(RemoveButton, () => {
   it('names the button and runs the handler on click', () => {
     const onRemove = vi.fn()
 

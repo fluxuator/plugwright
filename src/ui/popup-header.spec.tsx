@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/preact'
 
 import { PopupHeader } from './popup-header.tsx'
 
-describe('PopupHeader', () => {
+describe(PopupHeader, () => {
   it('shows the product name and opens its settings from the gear', () => {
     const onOpenSettings = vi.fn()
 

@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/preact'
 
 import { EmptyState } from './empty-state.tsx'
 
-describe('EmptyState', () => {
+describe(EmptyState, () => {
   it('renders the popup variant with badge, title, description, actions and hint', () => {
     const { container } = render(
       <EmptyState
