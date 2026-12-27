@@ -109,7 +109,7 @@ jobs:
 
       # The checks and the build ran without publish rights, so npm must not run the package scripts again here.
       - name: Release
-        run: node_modules/.bin/semantic-release
+        run: npx --no-install semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_IGNORE_SCRIPTS: true
