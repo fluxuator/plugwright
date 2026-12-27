@@ -27,3 +27,17 @@ describe('stylesheets', () => {
     expect(layers).toEqual(['plugwright.components'])
   })
 })
+
+describe('support privacy note', () => {
+  it('centres its icon on the first line of the text, whatever the line height', () => {
+    const margins: string[] = []
+
+    parse(read('settings.css')).walkRules('.support-privacy-icon', (rule) => {
+      rule.walkDecls('margin-top', (declaration) => {
+        margins.push(declaration.value)
+      })
+    })
+
+    expect(margins).toEqual(['calc((1lh - 14px) / 2)'])
+  })
+})
