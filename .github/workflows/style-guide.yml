@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build the style guide
+    name: Build site
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -41,7 +41,7 @@ jobs:
           path: storybook-static
 
   deploy:
-    name: Publish to GitHub Pages
+    name: Deploy site
     needs: build
     runs-on: ubuntu-latest
     permissions:
