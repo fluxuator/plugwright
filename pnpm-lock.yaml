@@ -202,8 +202,8 @@ importers:
         specifier: 5.30.9
         version: 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@fluxuator/eslint-config':
-        specifier: 6.0.1
-        version: 6.0.1(c7285a61d59009791306f3f4dafad12d)
+        specifier: 6.0.2
+        version: 6.0.2(c7285a61d59009791306f3f4dafad12d)
       '@semantic-release/commit-analyzer':
         specifier: 14.0.0
         version: 14.0.0(@semantic-release/core@1.0.0(supports-color@8.1.1))(supports-color@8.1.1)
@@ -811,8 +811,8 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fluxuator/eslint-config@6.0.1':
-    resolution: {integrity: sha512-FnowqKdxovsy5Xak3VDcQQUtT9/D8WX5DUokdOgooI5pcz1kQQZGCJnrWvDBxMLiL8gt8HWpAkqMTAtJdoxgLQ==}
+  '@fluxuator/eslint-config@6.0.2':
+    resolution: {integrity: sha512-pkZ5M/az8SZg2urHMdLT5rA137IflNUi8kbiG1yF0iB7bPxmthvAGxVOWagLGHkgoJLQ09NXa6p1w1Yba8f+lw==}
     engines: {node: '>=24'}
     peerDependencies:
       '@eslint-react/eslint-plugin': ^5
@@ -4873,7 +4873,7 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fluxuator/eslint-config@6.0.1(c7285a61d59009791306f3f4dafad12d)':
+  '@fluxuator/eslint-config@6.0.2(c7285a61d59009791306f3f4dafad12d)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
       '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
