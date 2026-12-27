@@ -1,0 +1,171 @@
+name: Publish docs
+description: >
+  Publishes the public documents of a project to the website repository. The documents in the project are the source
+  of truth. The website repository builds and deploys on push.
+
+inputs:
+  product:
+    description: Product name, for the commit message
+    required: true
+  slug:
+    description: Product slug, for the commit message and author
+    required: true
+  website-repository:
+    description: owner/name of the website repository
+    required: true
+  website-dir:
+    description: Folder of the product documents in the website repository
+    required: true
+  documents:
+    description: Lines of "source:target". Only these files are published
+    required: true
+  deploy-key:
+    description: Deploy key of the website repository, with write access
+    required: true
+  policy:
+    description: Source path of the privacy policy. Its "Last updated" line gets the date of its last change
+    default: PRIVACY.md
+  extension-id:
+    description: Chrome Web Store item id. Without it version.json and the changelog are not written
+    default: ""
+  changelog:
+    description: Source path of the changelog, published for the version that is live in the store
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Check the publish key
+      shell: bash
+      env:
+        DEPLOY_KEY: ${{ inputs.deploy-key }}
+      run: |
+        if [[ -z "$DEPLOY_KEY" ]]; then
+          echo "::error::The deploy key of the website repository is not set."
+          exit 1
+        fi
+
+    - name: Check out the project
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        ref: main
+        fetch-depth: 0
+        path: source
+        persist-credentials: false
+
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      with:
+        node-version: 26
+        package-manager-cache: false
+
+    - name: Check out the website repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        repository: ${{ inputs.website-repository }}
+        ref: main
+        path: website
+        # The branch rules of the website let this key push without a pull request.
+        ssh-key: ${{ inputs.deploy-key }}
+        # The credential is needed for the push below. It lives only in this job's workspace.
+        persist-credentials: true
+
+    - name: Copy the listed documents
+      shell: bash
+      env:
+        DOCUMENTS: ${{ inputs.documents }}
+        WEBSITE_DIR: ${{ inputs.website-dir }}
+        POLICY: ${{ inputs.policy }}
+      run: |
+        set -euo pipefail
+        node "$GITHUB_ACTION_PATH/copy-documents.ts" source "website/$WEBSITE_DIR"
+
+        # The date of the policy is the day it last changed on main. Only the website copy gets it.
+        policy_target="$(printf '%s\n' "$DOCUMENTS" | awk -F: -v policy="$POLICY" '$1 == policy { print $2 }')"
+        if [[ -n "$policy_target" ]]; then
+          policy_date="$(git -C source log -1 --format=%cs -- "$POLICY")"
+          node "$GITHUB_ACTION_PATH/stamp-policy-date.ts" "website/$WEBSITE_DIR/$policy_target" "$policy_date"
+        fi
+
+    - name: Write the live store version
+      shell: bash
+      env:
+        CWS_EXTENSION_ID: ${{ inputs.extension-id }}
+        WEBSITE_DIR: ${{ inputs.website-dir }}
+        CHANGELOG: ${{ inputs.changelog }}
+      run: |
+        set -euo pipefail
+
+        if [[ -z "$CWS_EXTENSION_ID" ]]; then
+          echo "::warning::No extension id. The published version is not changed."
+          exit 0
+        fi
+        if ! version="$(node "$GITHUB_ACTION_PATH/../store-publish/live-version.ts")"; then
+          echo "::warning::Could not verify the live Chrome Web Store version. Keeping the published version."
+          exit 0
+        fi
+
+        # The website shows this version. It is written only after the store listing confirmed it.
+        printf '{\n  "version": "%s",\n  "checkedAt": "%s"\n}\n' "$version" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+          > "website/$WEBSITE_DIR/version.json"
+
+        if [[ -z "$CHANGELOG" ]]; then
+          exit 0
+        fi
+
+        # A newer release may still wait for store review. Read the tag that the public listing shows.
+        changelog="$(mktemp)"
+        trap 'rm -f "$changelog"' EXIT
+        if ! git -C source show "refs/tags/${version}:${CHANGELOG}" > "$changelog"; then
+          echo "::warning::No changelog for live store version ${version}. Keeping the published changelog."
+          exit 0
+        fi
+        if grep -q '<!--' "$changelog"; then
+          echo "::error::${CHANGELOG} holds an HTML comment. Remove it before publishing."
+          exit 1
+        fi
+
+        # Links and commit hashes go: older entries use hashes that the public repository does not have.
+        sed -E -i \
+          -e 's# \(\[[0-9a-f]{7,40}\]\(https://github\.com/[^)]*\)\)##g' \
+          -e 's#\[([^]]*)\]\(https://github\.com/[^)]*\)#\1#g' \
+          "$changelog"
+        if grep -q 'github\.com' "$changelog"; then
+          echo "::error::The changelog still links to GitHub after cleaning."
+          exit 1
+        fi
+        cp "$changelog" "website/$WEBSITE_DIR/changelog.md"
+
+    - name: Commit and push when something changed
+      shell: bash
+      env:
+        PRODUCT: ${{ inputs.product }}
+        SLUG: ${{ inputs.slug }}
+        WEBSITE_DIR: ${{ inputs.website-dir }}
+        SOURCE_SHA: ${{ github.sha }}
+      run: |
+        set -euo pipefail
+        cd website
+        git add --all -- "$WEBSITE_DIR"
+        if git diff --cached --quiet; then
+          echo "The published documents are already up to date."
+          exit 0
+        fi
+
+        git config user.name "$SLUG-docs-publisher"
+        git config user.email "$SLUG-docs-publisher@users.noreply.github.com"
+        git commit \
+          --message "docs($SLUG): publish $PRODUCT documentation" \
+          --message "Automated by the Publish docs workflow in the $PRODUCT repository, source commit $SOURCE_SHA."
+
+        # Never forced. If the website moved on meanwhile, rebase this one commit on top and try again.
+        for attempt in 1 2 3; do
+          if git push origin "HEAD:main"; then
+            echo "Published to the website repository, folder $WEBSITE_DIR."
+            exit 0
+          fi
+          echo "::warning::Push attempt $attempt failed. Rebasing on the latest main."
+          git pull --rebase origin main
+        done
+
+        echo "::error::Could not push. Check that the deploy key has write access and may push to main."
+        exit 1

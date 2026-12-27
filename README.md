@@ -184,3 +184,12 @@ request merges as one commit, and its title is the message.
 | `fix`, `perf`, `style`, `chore(deps)`   | Patch   |
 | `feat!`, or a `BREAKING CHANGE` footer  | Major   |
 | `docs`, `ci`, `test`, `chore(deps-dev)` | None    |
+
+## Publishing actions
+
+Two composite actions for the projects that use this toolkit. Pin them by commit SHA.
+
+| Action                  | What it does                                                                        | Inputs                                                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `actions/store-publish` | Uploads a release ZIP to the Chrome Web Store as a draft. Never submits for review. | `version`, `zip-prefix`, `changelog-url`, `client-id`, `client-secret`, `refresh-token`, `publisher-id`, `extension-id`, `github-token` |
+| `actions/publish-docs`  | Publishes listed documents to the website repository.                               | `product`, `slug`, `website-repository`, `website-dir`, `documents`, `deploy-key`, optional `policy`, `extension-id`, `changelog`       |
