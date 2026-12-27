@@ -48,4 +48,10 @@ describe(copyDocuments, () => {
     }).toThrow('docs/website/support.md holds an HTML comment')
     expect(existsSync(join(target, 'privacy.md'))).toBe(false)
   })
+
+  it('fails when no document is listed', () => {
+    expect(() => {
+      copyDocuments(root, target, ' \n')
+    }).toThrow('No documents are listed')
+  })
 })

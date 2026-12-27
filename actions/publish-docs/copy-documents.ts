@@ -30,6 +30,11 @@ export const copyDocuments = (sourceDir: string, targetDir: string, lines: strin
       }
     })
 
+  // GitHub does not enforce a required input, and an empty list would leave old pages online.
+  if (documents.length === 0) {
+    throw new Error('No documents are listed')
+  }
+
   mkdirSync(targetDir, { recursive: true })
   for (const { path, target } of documents) {
     copyFileSync(path, join(targetDir, target))
