@@ -1,0 +1,12 @@
+@layer plugwright.components {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+  }
+}

@@ -1,0 +1,19 @@
+@layer plugwright.components {
+  .dialog {
+    max-width: min(420px, 95vw);
+    color: inherit;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .dialog::backdrop {
+    background: #12192866;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+  }
+}
