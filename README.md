@@ -2,11 +2,17 @@
 
 # Plugwright
 
-[![CI](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml/badge.svg)](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/fluxuator/plugwright/ci.yml?branch=main&label=CI)](https://github.com/fluxuator/plugwright/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/fluxuator/plugwright/badge)](https://securityscorecards.dev/viewer/?uri=github.com/fluxuator/plugwright)
+[![Latest release](https://img.shields.io/github/v/release/fluxuator/plugwright)](https://github.com/fluxuator/plugwright/releases/latest)
+
 [![npm version](https://img.shields.io/npm/v/%40fluxuator%2Fplugwright)](https://www.npmjs.com/package/@fluxuator/plugwright)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 26 or later](https://img.shields.io/badge/node-%3E%3D26-brightgreen.svg)](.nvmrc)
+[![Preact 11](https://img.shields.io/badge/preact-11-673ab8.svg)](https://preactjs.com)
+[![WXT 0.21](https://img.shields.io/badge/WXT-0.21-67d55e.svg)](https://wxt.dev)
+[![ES modules](https://img.shields.io/badge/module-ESM-f7df1e.svg)](package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
 Shared foundation for browser extensions: build setup, `pw` command, UI kit and a ready Settings page. The build runs
