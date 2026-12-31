@@ -42,6 +42,7 @@ updates:
     # Workflow actions never ship in the package.
     commit-message:
       prefix: ci
+      include: scope
     groups:
       actions:
         update-types: [minor, patch]
