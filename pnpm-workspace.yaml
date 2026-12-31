@@ -6,8 +6,8 @@ minimumReleaseAgeExclude:
   # Owner-maintained package, exempt from the release-age wait by decision of its maintainer.
   - "@fluxuator/eslint-config"
   # Security fixes for GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g; the patched releases are newer than the 7-day gate.
-  - "minimatch"
-  - "@isaacs/nonrecursive-glob-match"
+  - "minimatch@11.0.31"
+  - "@isaacs/nonrecursive-glob-match@1.1.14"
 
 # Install scripts that never run. The build works without them.
 allowBuilds:
@@ -19,5 +19,5 @@ allowBuilds:
 overrides:
   "htmlparser2@10>domutils": ^4.1.0
   # Patches GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g.
-  "minimatch": ^11.0.31
-  "@isaacs/nonrecursive-glob-match": ^1.1.11
+  "minimatch": 11.0.31
+  "@isaacs/nonrecursive-glob-match": 1.1.14

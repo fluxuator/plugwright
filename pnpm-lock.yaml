@@ -183,8 +183,8 @@ settings:
 
 overrides:
   htmlparser2@10>domutils: ^4.1.0
-  minimatch: ^11.0.31
-  '@isaacs/nonrecursive-glob-match': ^1.1.11
+  minimatch: 11.0.31
+  '@isaacs/nonrecursive-glob-match': 1.1.14
 
 importers:
 
